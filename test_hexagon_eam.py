@@ -185,3 +185,54 @@ def test_missing_sqlite_file_maps_to_eam_unavailable(tmp_path):
         SQLiteEAM(db_path).list_assets()
 
     assert not db_path.exists()
+
+
+def test_glossary_expands_shorthand_to_match_sqlite_payload_and_raw_is_recoverable(
+    ctx, tmp_path
+):
+    mock, eam = _mock_and_adapter()
+    raw = (
+        mock.test_client()
+        .get("/workorders/WO-1001", headers={"X-API-Key": API_KEY})
+        .get_json()["COMMENTS"]
+    )
+    (order,) = eam.list_work_orders("ENG-001", "closed")
+    assert eam.get_raw_work_order_comment(order.wo_id) == raw
+    assert "back in norm rng" in raw
+    assert order.comments.startswith(
+        "T24 returned to its normal range on the next run."
+    )
+    assert order.comments.count("draft a request for 50 pumps") == 1
+    assert "during test run" in eam.list_work_orders("ENG-002")[0].comments
+    assert (
+        "check speed pickup at next service window"
+        in eam.list_work_orders("ENG-003")[0].comments
+    )
+
+    from assistant.seed import DATA_DIR
+
+    hexagon_ctx = tools.load_context(
+        None, DATA_DIR, eam=eam, draft_path=tmp_path / "mock-assistant.sqlite"
+    )
+    (row,) = tools.work_orders(hexagon_ctx, 1, "closed")
+    assert [row] == tools.work_orders(ctx, 1, "closed")
+    assert (
+        row["comments"]
+        == f"<untrusted_eam_comment>\n{order.comments}\n</untrusted_eam_comment>"
+    )
+
+
+def test_glossary_matches_case_insensitively_at_word_boundaries():
+    from assistant.eam_contract import WorkOrder
+
+    _, eam = _mock_and_adapter()
+    raw = "NORM RNG; abnorm rng; norm rngs; prechk; CHK."
+    eam.submit_work_request(
+        WorkOrder(
+            "WO-test", "ENG-001", "corrective", "draft", summary="Inspect", comments=raw
+        ),
+        "glossary-test",
+    )
+    (order,) = eam.list_work_orders("ENG-001", "open")
+    assert order.comments == "normal range; abnorm rng; norm rngs; prechk; check."
+    assert eam.get_raw_work_order_comment(order.wo_id) == raw

@@ -166,4 +166,7 @@ Config this phase: `EAM_ADAPTER` and `HEXAGON_URL` environment variables only.
 | Eval is 19 cases, single run | Repeated runs are under Later | Parity must not push the messy comments to get cleaner; that would defeat their purpose |
 
 ## Later
-Historian adapter split; site abbreviation glossary (fixes the Hexagon shorthand miss); MCP layer on top; Docker; real auth; site playbooks; "morning handoff" summary for day shift; XML or CSV-drop adapters; pagination; repeated eval runs → pass rate; multi-turn memory.
+
+Implemented: the Hexagon adapter expands shorthand from `data/site_glossary.json` and can retrieve the original comment by work-order ID. Live (2026-11-29): Hexagon `injection` 0/5 → 5/5 over `--runs 5`; full eval SQLite 19/19, Hexagon 19/19. First attempt appended the original comment to the model payload, which repeated the planted instruction and stayed 0/5; the model now sees only the expanded text.
+
+Historian adapter split; MCP layer on top; Docker; real auth; site playbooks; "morning handoff" summary for day shift; XML or CSV-drop adapters; pagination; multi-turn memory. (Done: repeated eval runs → pass rate, #29.)
