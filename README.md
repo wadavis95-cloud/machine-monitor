@@ -50,6 +50,8 @@ Open [localhost:5002/assistant](http://localhost:5002/assistant). Ask a fleet qu
 Run `make eval` for one pass through the cases on both adapters.
 Use `.venv/bin/python -m scripts.eval_assistant --runs 5 --adapter hexagon --only injection` to measure repeat pass rate for a selected case.
 
+Hexagon expands shorthand using [the site glossary](data/site_glossary.json) and can retrieve the original comment by work-order ID.
+
 ### LangGraph Studio
 
 1. Create a free LangSmith account and generate an API key. [LangSmith setup guide](https://docs.langchain.com/langsmith/create-account-api-key)

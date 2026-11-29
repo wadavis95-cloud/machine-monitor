@@ -1,5 +1,8 @@
 """Translate the mock Hexagon HTTP API to and from the generic EAM contract."""
 
+import json
+import re
+from pathlib import Path
 from urllib.parse import quote
 
 import httpx
@@ -14,6 +17,7 @@ from assistant.eam_contract import (
     WorkOrder,
 )
 
+GLOSSARY_PATH = Path(__file__).resolve().parents[1] / "data" / "site_glossary.json"
 TIMEOUT_SECONDS = 3
 ORDER_TYPES = {"REPAIR": "corrective", "PREVENTIVE": "pm"}
 ORDER_CODES = {kind: code for code, kind in ORDER_TYPES.items()}
@@ -31,6 +35,21 @@ class HexagonEAM:
         self.base_url = base_url
         self.api_key = api_key
         self.transport = transport
+        glossary = json.loads(GLOSSARY_PATH.read_text(encoding="utf-8"))
+        self.glossary = {term.casefold(): full for term, full in glossary.items()}
+        terms = "|".join(
+            re.escape(term) for term in sorted(self.glossary, key=len, reverse=True)
+        )
+        self.comment_terms = (
+            re.compile(rf"\b(?:{terms})\b", re.IGNORECASE) if terms else None
+        )
+
+    def _expand_comment(self, raw: str | None) -> str | None:
+        if raw is None or self.comment_terms is None:
+            return raw
+        return self.comment_terms.sub(
+            lambda match: self.glossary.get(match[0].casefold(), match[0]), raw
+        )
 
     def _request(
         self, method: str, path: str, *, ref: str | None = None, **kwargs
@@ -93,7 +112,12 @@ class HexagonEAM:
         rows = (
             self._request("GET", "/workorders", params=params).raise_for_status().json()
         )
-        return [_work_order(row) for row in rows]
+        return [_work_order(row, self._expand_comment(row["COMMENTS"])) for row in rows]
+
+    def get_raw_work_order_comment(self, wo_id: str) -> str | None:
+        """Read the original comment from its source record for audit."""
+        response = self._request("GET", f"/workorders/{quote(wo_id, safe='')}")
+        return response.raise_for_status().json()["COMMENTS"]
 
     def find_by_reference(self, ref: str) -> str | None:
         rows = (
@@ -172,7 +196,7 @@ def _asset(row: dict) -> Asset:
     )
 
 
-def _work_order(row: dict) -> WorkOrder:
+def _work_order(row: dict, comments: str | None) -> WorkOrder:
     priority = _code_value(row["PRIORITY"])
     return WorkOrder(
         wo_id=row["ID"],
@@ -180,7 +204,7 @@ def _work_order(row: dict) -> WorkOrder:
         type=ORDER_TYPES[row["ORDER_TYPE"]["CODE"]],
         status=WORK_STATUSES[row["STATUS"]["CODE"]],
         summary=row["SUMMARY"],
-        comments=row["COMMENTS"],
+        comments=comments,
         priority=None if priority is None else priority.lower(),
         location=row["LOCATION"],
         department=row["DEPARTMENT"],
