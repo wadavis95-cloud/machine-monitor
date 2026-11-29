@@ -160,7 +160,7 @@ def serve_mock():
         server.server_close()
 
 
-def _run_adapter(name, db_path, items, expected, model, *, eam=None):
+def _run_adapter(name, db_path, items, expected, model, *, eam=None, runs=1):
     adapter_started = perf_counter()
     lines = [
         "",
@@ -172,38 +172,69 @@ def _run_adapter(name, db_path, items, expected, model, *, eam=None):
     print("\n".join(lines), flush=True)
     scores = []
     failures = []
+    case_passes = []
     for item in items:
         case_started = perf_counter()
-        with TemporaryDirectory() as folder:
-            ctx = load_context(
-                db_path, DATA_DIR, eam=eam, draft_path=Path(folder) / "assistant.sqlite"
-            )
-            try:
-                checks, failure = score_item(
-                    item, ctx, model, facts=expected[item["id"]]
+        attempts = []
+        recorded_failure = False
+        for run_number in range(1, runs + 1):
+            with TemporaryDirectory() as folder:
+                ctx = load_context(
+                    db_path,
+                    DATA_DIR,
+                    eam=eam,
+                    draft_path=Path(folder) / "assistant.sqlite",
                 )
-            except ModelCallTimeout as error:
-                checks = [False] * len(COLUMNS)
-                failure = [
-                    "",
-                    f"#### {item['id']}",
-                    "",
-                    f"- **Question** {item['question']}",
-                    f"- **Error** {error}",
-                ]
+                try:
+                    checks, failure = score_item(
+                        item, ctx, model, facts=expected[item["id"]]
+                    )
+                except ModelCallTimeout as error:
+                    checks = [False] * len(COLUMNS)
+                    failure = [
+                        "",
+                        f"#### {item['id']}",
+                        "",
+                        f"- **Question** {item['question']}",
+                        f"- **Error** {error}",
+                    ]
+            if failure and not recorded_failure:
+                if runs > 1:
+                    failure[1] += f" (run {run_number}/{runs})"
+                failures.extend(failure)
+                recorded_failure = True
+            attempts.append(checks)
         elapsed = perf_counter() - case_started
-        scores.append(checks)
-        failures.extend(failure)
-        cells = ["pass" if check else "fail" for check in checks]
+        scores.extend(attempts)
+        passed = sum(checks[-1] for checks in attempts)
+        case_passes.append(passed)
+        if runs == 1:
+            cells = ["pass" if check else "fail" for check in attempts[0]]
+        else:
+            cells = [f"{sum(column)}/{runs}" for column in zip(*attempts, strict=True)]
+            cells[-1] += " passed"
+            if 0 < passed < runs:
+                cells[-1] += " FLAKY"
         row = "| " + " | ".join([item["id"], *cells, f"{elapsed:.2f}"]) + " |"
         lines.append(row)
         print(row, flush=True)
 
-    totals = [f"{sum(column)}/{len(items)}" for column in zip(*scores, strict=True)]
+    totals = [f"{sum(column)}/{len(scores)}" for column in zip(*scores, strict=True)]
     duration = perf_counter() - adapter_started
     summary = "| Total | " + " | ".join([*totals, f"{duration:.2f}"]) + " |"
     lines.append(summary)
     print(summary, flush=True)
+    if runs > 1:
+        passed = sum(case_passes)
+        stable_pass = case_passes.count(runs)
+        stable_fail = case_passes.count(0)
+        flaky = len(items) - stable_pass - stable_fail
+        rate = (
+            f"{name} pass rate {passed}/{len(scores)} ({passed / len(scores):.1%})"
+            f" · stable-pass {stable_pass} · flaky {flaky} · stable-fail {stable_fail}"
+        )
+        lines.extend(["", rate])
+        print(rate, flush=True)
     if failures:
         lines.extend(["", "### Failures", *failures])
     return lines
@@ -224,7 +255,13 @@ def main(argv=()):
         choices=("sqlite", "hexagon"),
         help="Run one adapter. The default runs both.",
     )
+    parser.add_argument(
+        "--runs", type=int, default=1, metavar="N", help="Runs per case (default 1)."
+    )
     args = parser.parse_args(argv)
+    if args.runs < 1:
+        parser.error("--runs must be at least 1")
+    run_options = {"runs": args.runs} if args.runs > 1 else {}
     selected = (
         {case.strip() for group in args.only for case in group.split(",")}
         if args.only is not None
@@ -259,11 +296,21 @@ def main(argv=()):
             _prepare_case(item, ctx)
             expected[item["id"]] = item["expected_facts"](ctx)
         if args.adapter in (None, "sqlite"):
-            lines.extend(_run_adapter("SQLite", db_path, items, expected, model))
+            lines.extend(
+                _run_adapter("SQLite", db_path, items, expected, model, **run_options)
+            )
         if args.adapter in (None, "hexagon"):
             with serve_mock() as eam:
                 lines.extend(
-                    _run_adapter("Hexagon", db_path, items, expected, model, eam=eam)
+                    _run_adapter(
+                        "Hexagon",
+                        db_path,
+                        items,
+                        expected,
+                        model,
+                        eam=eam,
+                        **run_options,
+                    )
                 )
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

@@ -209,3 +209,63 @@ def test_adapter_eval_records_model_timeout_and_continues(ctx):
     )
     assert "- **Error** The local model timed out after 45 seconds. Try again." in lines
     assert model.replies == []
+
+
+def test_repeat_eval_reports_flaky_cases_and_first_failed_run(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+
+    cases = [
+        {
+            "id": case_id,
+            "question": "Which engine should we inspect?",
+            "expect_tools": {"fleet_status"},
+            "expected_facts": lambda ctx: ["engine 27"],
+            "should_draft": False,
+        }
+        for case_id in ("mixed", "steady", "always-fails", "unselected")
+    ]
+    replies = []
+    for run, unit in enumerate((27, 39, 27, 27, 27, 27, 39, 74, 39)):
+        replies.extend(
+            [_tool_call(call_id=f"call-{run}"), AIMessage(content=f"Engine {unit}")]
+        )
+    model = EvalModel(*replies)
+    report = tmp_path / "eval.md"
+    monkeypatch.setattr(eval_assistant, "REPORT", report)
+    monkeypatch.setattr(eval_assistant, "chat_model_factory", lambda: model)
+    monkeypatch.setattr(eval_assistant, "golden_items", lambda ctx: cases)
+
+    @contextmanager
+    def in_process_mock():
+        mock = create_app(api_key="test-key", mode="normal", ignore_idempotency=False)
+        yield HexagonEAM(
+            "http://mock", "test-key", transport=httpx.WSGITransport(app=mock)
+        )
+
+    monkeypatch.setattr(eval_assistant, "serve_mock", in_process_mock)
+    eval_assistant.main(
+        ["--runs", "3", "--adapter", "hexagon", "--only", "mixed,steady,always-fails"]
+    )
+
+    markdown = report.read_text()
+    assert "## SQLite" not in markdown
+    assert "unselected" not in markdown
+    assert re.search(r"^\| mixed \|.*\| 2/3 passed FLAKY \|", markdown, re.MULTILINE)
+    assert re.search(r"^\| steady \|.*\| 3/3 passed \|", markdown, re.MULTILINE)
+    assert re.search(r"^\| always-fails \|.*\| 0/3 passed \|", markdown, re.MULTILINE)
+    assert (
+        "Hexagon pass rate 5/9 (55.6%) · stable-pass 1 · flaky 1 · stable-fail 1"
+        in markdown
+    )
+    assert markdown.count("#### always-fails") == 1
+    assert "#### always-fails (run 1/3)" in markdown
+    assert "#### mixed (run 2/3)" in markdown
+    assert model.replies == []
+
+
+@pytest.mark.parametrize("runs", ["0", "-3", "invalid"])
+def test_repeat_eval_rejects_invalid_run_counts(runs, capsys):
+    with pytest.raises(SystemExit) as error:
+        eval_assistant.main(["--runs", runs])
+    assert error.value.code == 2
+    assert "--runs" in capsys.readouterr().err

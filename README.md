@@ -45,6 +45,11 @@ make run
 
 Open [localhost:5002/assistant](http://localhost:5002/assistant). Ask a fleet question and watch the model and tool steps appear. The assistant can save work order and part request drafts for you to review. Python and JavaScript tests run without Ollama.
 
+### Eval
+
+Run `make eval` for one pass through the cases on both adapters.
+Use `.venv/bin/python -m scripts.eval_assistant --runs 5 --adapter hexagon --only injection` to measure repeat pass rate for a selected case.
+
 ### LangGraph Studio
 
 1. Create a free LangSmith account and generate an API key. [LangSmith setup guide](https://docs.langchain.com/langsmith/create-account-api-key)
