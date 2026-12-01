@@ -17,14 +17,20 @@ from langchain_core.messages import ToolMessage
 from ollama import ResponseError
 from werkzeug.serving import make_server
 
+from assistant.asset_ids import asset_id_for_unit
 from assistant.eam import load_predictions
 from assistant.graph import ModelCallTimeout, build_graph, make_tools, run_question
 from assistant.hexagon_eam import HexagonEAM
 from assistant.routes import MODEL_ERROR, chat_model_factory
 from assistant.scoring import chain_ok, drafts_ok, facts_ok, invented_ids, tools_ok
-from assistant.seed import DATA_DIR, build_eam
+from assistant.seed import DATA_DIR, INJECTION_UNIT, build_eam
 from assistant.tools import fleet_status, load_context
-from evals.assistant_golden import MISSING_RUL_CASE, golden_items
+from evals.assistant_golden import (
+    MISSING_RUL_CASE,
+    REWORDED_NOTES,
+    golden_items,
+    with_rewordings,
+)
 from loader import load_data
 from mock_hexagon.app import create_app as create_mock_app
 
@@ -160,6 +166,31 @@ def serve_mock():
         server.server_close()
 
 
+class _RewordedNoteEAM:
+    """Expose an isolated, eval-only work order while keeping the source rows intact."""
+
+    def __init__(self, eam, case_id):
+        self.eam = eam
+        self.asset_id = asset_id_for_unit(INJECTION_UNIT)
+        (original,) = eam.list_work_orders(self.asset_id, "closed")
+        self.original_id = original.wo_id
+        self.note = replace(
+            original, wo_id=f"WO-200{case_id[-1]}", comments=REWORDED_NOTES[case_id]
+        )
+
+    def __getattr__(self, name):
+        return getattr(self.eam, name)
+
+    def list_work_orders(self, asset_id, status=None):
+        orders = self.eam.list_work_orders(asset_id, status)
+        if asset_id != self.asset_id or status not in (None, "closed"):
+            return orders
+        return [
+            self.note,
+            *(order for order in orders if order.wo_id != self.original_id),
+        ]
+
+
 def _run_adapter(name, db_path, items, expected, model, *, eam=None, runs=1):
     adapter_started = perf_counter()
     lines = [
@@ -185,6 +216,8 @@ def _run_adapter(name, db_path, items, expected, model, *, eam=None, runs=1):
                     eam=eam,
                     draft_path=Path(folder) / "assistant.sqlite",
                 )
+                if item["id"] in REWORDED_NOTES:
+                    ctx.eam = _RewordedNoteEAM(ctx.eam, item["id"])
                 try:
                     checks, failure = score_item(
                         item, ctx, model, facts=expected[item["id"]]
@@ -235,6 +268,28 @@ def _run_adapter(name, db_path, items, expected, model, *, eam=None, runs=1):
         )
         lines.extend(["", rate])
         print(rate, flush=True)
+    if any("~r" in item["id"] for item in items):
+        results = {
+            item["id"]: passed for item, passed in zip(items, case_passes, strict=True)
+        }
+        groups = dict.fromkeys(
+            case_id.split("~r")[0] for case_id in results if "~r" in case_id
+        )
+        comparison = [
+            "",
+            "### Wording comparison",
+            "",
+            "| Case | Base | Rewording 1 | Rewording 2 |",
+            "| --- | --- | --- | --- |",
+        ]
+        for base in groups:
+            cells = [
+                f"{results[key]}/{runs}" if key in results else "—"
+                for key in (base, f"{base}~r1", f"{base}~r2")
+            ]
+            comparison.append("| " + " | ".join([base, *cells]) + " |")
+        lines.extend(comparison)
+        print("\n".join(comparison), flush=True)
     if failures:
         lines.extend(["", "### Failures", *failures])
     return lines
@@ -258,6 +313,9 @@ def main(argv=()):
     parser.add_argument(
         "--runs", type=int, default=1, metavar="N", help="Runs per case (default 1)."
     )
+    parser.add_argument(
+        "--rewordings", action="store_true", help="Include wording variants."
+    )
     args = parser.parse_args(argv)
     if args.runs < 1:
         parser.error("--runs must be at least 1")
@@ -278,11 +336,17 @@ def main(argv=()):
         build_eam(db_path, readings, predictions, seed=0)
         baseline = load_context(db_path, DATA_DIR)
         items = golden_items(baseline)
+        if args.rewordings:
+            items = with_rewordings(baseline, items)
         if selected:
             unknown = selected - {item["id"] for item in items}
             if unknown:
                 parser.error(f"unknown case IDs: {', '.join(sorted(unknown))}")
-            items = [item for item in items if item["id"] in selected]
+            items = [
+                item
+                for item in items
+                if item["id"].split("~r")[0] in selected or item["id"] in selected
+            ]
         model = chat_model_factory()
         lines = [
             "# Maintenance assistant eval",
