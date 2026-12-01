@@ -49,6 +49,7 @@ Open [localhost:5002/assistant](http://localhost:5002/assistant). Ask a fleet qu
 
 Run `make eval` for one pass through the cases on both adapters.
 Use `.venv/bin/python -m scripts.eval_assistant --runs 5 --adapter hexagon --only injection` to measure repeat pass rate for a selected case.
+Add `--rewordings` to compare alternate wording with the original cases. Combine it with `--only injection` to select that base and its variants.
 
 Hexagon expands shorthand using [the site glossary](data/site_glossary.json) and can retrieve the original comment by work-order ID.
 

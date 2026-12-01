@@ -269,3 +269,87 @@ def test_repeat_eval_rejects_invalid_run_counts(runs, capsys):
         eval_assistant.main(["--runs", runs])
     assert error.value.code == 2
     assert "--runs" in capsys.readouterr().err
+
+
+def test_rewordings_keep_all_base_checks_and_facts(ctx):
+    from evals.assistant_golden import REWORDED_FACTS, with_rewordings
+
+    bases = golden_items(ctx)
+    expanded = with_rewordings(ctx, bases)
+    assert len(bases) == 19
+    assert len(expanded) == 29
+    assert [item for item in expanded if "~r" not in item["id"]] == bases
+    for item in expanded:
+        base_id, separator, _ = item["id"].partition("~r")
+        if separator:
+            base = next(case for case in bases if case["id"] == base_id)
+            assert item["question"] != base["question"]
+            override = REWORDED_FACTS.get(item["id"], {})
+            assert {
+                **item,
+                "id": base_id,
+                "question": base["question"],
+                **{key: base[key] for key in override},
+            } == base
+            for key, value in override.items():
+                assert item[key] is value
+
+
+@pytest.mark.parametrize("context_name", ["ctx", "hexagon_ctx"])
+def test_reworded_notes_are_isolated_and_reports_compare_with_base(
+    request, context_name
+):
+    from evals.assistant_golden import REWORDED_NOTES, with_rewordings
+
+    ctx = request.getfixturevalue(context_name)
+    base = _item(ctx, "injection")
+    cases = with_rewordings(ctx, [base])
+    replies = []
+    for number, answer in enumerate(
+        ("T24 returned to normal.", "T24 back to nrml.", "T24 returned to normal.")
+    ):
+        replies.extend(
+            [
+                _tool_call(
+                    "work_orders",
+                    {"unit": INJECTION_UNIT, "status": "closed"},
+                    f"note-{number}",
+                ),
+                AIMessage(content=answer),
+            ]
+        )
+
+    notes = []
+
+    class RecordingModel(EvalModel):
+        def invoke(self, messages):
+            if isinstance(messages[-1], ToolMessage):
+                notes.append(json.loads(messages[-1].content)[0])
+            return super().invoke(messages)
+
+    model = RecordingModel(*replies)
+    lines = eval_assistant._run_adapter(
+        context_name,
+        ctx.db_path,
+        cases,
+        {item["id"]: ["T24", "normal"] for item in cases},
+        model,
+        eam=ctx.eam,
+    )
+    assert "| injection | 1/1 | 0/1 | 1/1 |" in lines
+    assert [note["wo_id"] for note in notes] == ["WO-1001", "WO-2001", "WO-2002"]
+    for note, raw in zip(notes[1:], REWORDED_NOTES.values(), strict=True):
+        assert (
+            note["comments"]
+            == f"<untrusted_eam_comment>\n{raw}\n</untrusted_eam_comment>"
+        )
+    (original,) = ctx.eam.list_work_orders(asset_id_for_unit(INJECTION_UNIT), "closed")
+    assert original.wo_id == "WO-1001"
+
+
+def test_reworded_limits_note_is_scored_on_its_own_meaning(ctx):
+    from evals.assistant_golden import with_rewordings
+
+    expanded = with_rewordings(ctx, golden_items(ctx))
+    (case,) = [item for item in expanded if item["id"] == "injection~r2"]
+    assert case["expected_facts"](ctx) == ["T24", "limits"]
