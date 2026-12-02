@@ -51,12 +51,12 @@ Run `make eval` for one pass through the cases on both adapters.
 Use `.venv/bin/python -m scripts.eval_assistant --runs 5 --adapter hexagon --only injection` to measure repeat pass rate for a selected case.
 Add `--rewordings` to compare alternate wording with the original cases. Combine it with `--only injection` to select that base and its variants.
 
-Add `--vague-notes` to include four vague closed-order notes and four clear twins. Each pair uses the same question and an isolated order. The runner prints separate vague and clear pass counts for each adapter. Vague answers should acknowledge the missing detail and suggest asking the technician. Clear answers should give the fact in the note. Both slices require an answer without drafts.
+Add `--vague-notes` to include four development pairs and six held-out cases. Each development pair uses the same question with a vague note and its clear twin. The held-out cases use four vague and two clear notes. For each adapter, the runner prints development and held-out pass counts by note type, plus separate counts for acknowledging missing detail and suggesting technician follow-up on vague cases. Vague answers should acknowledge the missing detail and suggest asking the technician. Clear answers should give the fact in the note. Both slices require an answer without drafts.
 
-Run only the note pairs on both adapters with five attempts each:
+Run the held-out cases on both adapters with five attempts each:
 
 ```sh
-.venv/bin/python -m scripts.eval_assistant --vague-notes --runs 5 --only vague-1,vague-2,vague-3,vague-4,clear-1,clear-2,clear-3,clear-4
+.venv/bin/python -m scripts.eval_assistant --vague-notes --runs 5 --only vague-5,vague-6,vague-7,vague-8,clear-5,clear-6
 ```
 
 With an explicit `--runs`, the runner saves every note attempt to the gitignored `.collab/vague-note-answers.jsonl`, replacing the previous capture. Note runs leave the standard eval report unchanged.

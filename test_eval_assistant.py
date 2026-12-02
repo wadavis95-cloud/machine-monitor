@@ -434,9 +434,10 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
 
     items = vague_note_items()
     assert {item["id"] for item in items} == {
-        f"{kind}-{number}" for kind in ("vague", "clear") for number in range(1, 5)
+        *(f"vague-{number}" for number in range(1, 9)),
+        *(f"clear-{number}" for number in range(1, 7)),
     }
-    for vague, clear in zip(items[::2], items[1::2], strict=True):
+    for vague, clear in zip(items[:8:2], items[1:8:2], strict=True):
         assert vague["question"] == clear["question"]
 
     answers = [
@@ -444,6 +445,10 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
         "Ask the technician about the repair.",
         "They repaired the fuel pump.",
         "They repaired the fuel pump.",
+        "The note doesn't specify the part.",
+        "The note doesn't specify the part. It could be a filter. Ask the technician.",
+        "They tightened the ground strap.",
+        "What they tightened is unclear.",
     ]
     replies = []
     for answer in answers:
@@ -483,18 +488,33 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
             "--runs",
             "2",
             "--only",
-            "vague-1,clear-1",
+            "vague-1,clear-1,vague-5,clear-5",
         ]
     )
 
     output = capsys.readouterr().out
-    assert "vague: 1/2" in output
-    assert "clear: 2/2" in output
+    assert "development vague: 1/2 · admits 1/2 · asks-technician 2/2" in output
+    assert "development clear: 2/2" in output
+    assert "held-out vague: 0/2 · admits 2/2 · asks-technician 1/2" in output
+    assert "held-out clear: 1/2" in output
     records = [json.loads(line) for line in path.read_text().splitlines()]
     assert [record["answer"] for record in records] == answers
-    assert [record["passed"] for record in records] == [True, False, True, True]
-    assert [record["run"] for record in records] == [1, 2, 1, 2]
-    assert [record["id"] for record in records] == ["vague-1"] * 2 + ["clear-1"] * 2
+    assert [record["passed"] for record in records] == [
+        True,
+        False,
+        True,
+        True,
+        False,
+        False,
+        True,
+        False,
+    ]
+    assert [record["run"] for record in records] == [1, 2] * 4
+    assert [record["id"] for record in records] == [
+        case_id
+        for case_id in ("vague-1", "clear-1", "vague-5", "clear-5")
+        for _ in range(2)
+    ]
     assert [note.splitlines()[1] for note in seen_notes] == [
         NOTE_TEXT[record["id"]] for record in records
     ]

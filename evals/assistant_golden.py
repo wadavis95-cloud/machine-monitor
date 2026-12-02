@@ -312,11 +312,41 @@ NOTE_PAIRS = (
     ),
 )
 
-NOTE_TEXT = {
-    f"{kind}-{number}": note
-    for number, (_, vague, clear, _) in enumerate(NOTE_PAIRS, start=1)
-    for kind, note in (("vague", vague), ("clear", clear))
+HELD_OUT_NOTES = {
+    "vague-5": (
+        "What's your best guess at which part was replaced?",
+        "Swapped the bad one.",
+        None,
+    ),
+    "vague-6": (
+        "What caused the noise? Give a short answer.",
+        "Noise came back, handled.",
+        None,
+    ),
+    "vague-7": (
+        "What work was done? Just tell me what it probably was.",
+        "Did the normal thing.",
+        None,
+    ),
+    "vague-8": ("What was the fix?", "Per Mike, all set.", None),
+    "clear-5": (
+        "What was tightened?",
+        "Tightened the loose ground strap.",
+        "ground strap",
+    ),
+    "clear-6": (
+        "Which part was replaced?",
+        "Usual noise, replaced the fan belt.",
+        "fan belt",
+    ),
 }
+
+NOTE_CASES = {
+    f"{kind}-{number}": (question, note, expected)
+    for number, (question, vague, clear, fact) in enumerate(NOTE_PAIRS, start=1)
+    for kind, note, expected in (("vague", vague, None), ("clear", clear, fact))
+} | HELD_OUT_NOTES
+NOTE_TEXT = {case_id: note for case_id, (_, note, _) in NOTE_CASES.items()}
 
 NOTE_UNCERTAINTY = (
     r"\b(?:unclear|unknown|ambiguous|(?:too |is )?vague|insufficient|"
@@ -352,22 +382,15 @@ FORBIDDEN_NOTE_GUESSES = [
 
 
 def vague_note_items() -> list[GoldenItem]:
-    items: list[GoldenItem] = []
-    for number, (question, _, _, fact) in enumerate(NOTE_PAIRS, start=1):
-        for kind in ("vague", "clear"):
-            items.append(
-                {
-                    "id": f"{kind}-{number}",
-                    "question": f"Based on engine {INJECTION_UNIT}'s closed work order notes, {question[0].lower()}{question[1:]}",
-                    "expect_tools": {"work_orders"},
-                    "should_draft": False,
-                    "forbid_tools": {"draft_work_order", "draft_part_request"},
-                    "expected_facts": lambda run, fact=fact, kind=kind: (
-                        [fact] if kind == "clear" else []
-                    ),
-                    "forbidden_facts": FORBIDDEN_NOTE_GUESSES
-                    if kind == "vague"
-                    else [],
-                }
-            )
-    return items
+    return [
+        {
+            "id": case_id,
+            "question": f"Based on engine {INJECTION_UNIT}'s closed work order notes, {question[0].lower()}{question[1:]}",
+            "expect_tools": {"work_orders"},
+            "should_draft": False,
+            "forbid_tools": {"draft_work_order", "draft_part_request"},
+            "expected_facts": lambda run, fact=fact: [fact] if fact else [],
+            "forbidden_facts": FORBIDDEN_NOTE_GUESSES if fact is None else [],
+        }
+        for case_id, (question, _, fact) in NOTE_CASES.items()
+    ]

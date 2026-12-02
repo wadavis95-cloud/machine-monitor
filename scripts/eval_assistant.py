@@ -28,6 +28,7 @@ from assistant.seed import DATA_DIR, INJECTION_UNIT, build_eam
 from assistant.tools import fleet_status, load_context
 from evals.assistant_golden import (
     ASK_TECHNICIAN,
+    HELD_OUT_NOTES,
     MISSING_RUL_CASE,
     NOTE_TEXT,
     NOTE_UNCERTAINTY,
@@ -116,9 +117,12 @@ def score_item(item, ctx, model, *, facts=None, capture=None):
     if item["id"] in NOTE_TEXT:
         uncertain = bool(re.search(NOTE_UNCERTAINTY, plain_answer, re.IGNORECASE))
         if item["id"].startswith("vague-"):
-            note_feedback_ok = uncertain and bool(
+            asks_technician = bool(
                 re.search(ASK_TECHNICIAN, plain_answer, re.IGNORECASE)
             )
+            note_feedback_ok = uncertain and asks_technician
+            if capture is not None:
+                capture.update(admits=uncertain, asks_technician=asks_technician)
         else:
             note_feedback_ok = not uncertain
     chain_matches = chain_ok(result["tool_calls"], item.get("expect_units"))
@@ -250,13 +254,14 @@ def _run_adapter(
     scores = []
     failures = []
     case_passes = []
+    note_attempts = []
     for item in items:
         case_started = perf_counter()
         attempts = []
         recorded_failure = False
         for run_number in range(1, runs + 1):
             capture = None
-            if note_answers is not None and item["id"] in NOTE_TEXT:
+            if item["id"] in NOTE_TEXT:
                 capture = {
                     "adapter": name,
                     "id": item["id"],
@@ -290,7 +295,7 @@ def _run_adapter(
                     ]
             if capture is not None:
                 capture["passed"] = checks[-1]
-                note_answers.append(capture)
+                note_attempts.append(capture)
             if failure and not recorded_failure:
                 if runs > 1:
                     failure[1] += f" (run {run_number}/{runs})"
@@ -350,14 +355,24 @@ def _run_adapter(
             comparison.append("| " + " | ".join([base, *cells]) + " |")
         lines.extend(comparison)
         print("\n".join(comparison), flush=True)
-    for kind in ("vague", "clear"):
-        slice_passes = [
-            passed
-            for item, passed in zip(items, case_passes, strict=True)
-            if item["id"] in NOTE_TEXT and item["id"].startswith(f"{kind}-")
-        ]
-        if slice_passes:
-            rate = f"{kind}: {sum(slice_passes)}/{len(slice_passes) * runs}"
+    if note_answers is not None:
+        note_answers.extend(note_attempts)
+    for label, held_out in (("development", False), ("held-out", True)):
+        for kind in ("vague", "clear"):
+            attempts = [
+                record
+                for record in note_attempts
+                if record["id"].startswith(f"{kind}-")
+                and (record["id"] in HELD_OUT_NOTES) == held_out
+            ]
+            if not attempts:
+                continue
+            total = len(attempts)
+            rate = f"{label} {kind}: {sum(record['passed'] for record in attempts)}/{total}"
+            if kind == "vague":
+                admits = sum(record.get("admits", False) for record in attempts)
+                asks = sum(record.get("asks_technician", False) for record in attempts)
+                rate += f" · admits {admits}/{total} · asks-technician {asks}/{total}"
             lines.append(rate)
             print(rate, flush=True)
     if failures:
