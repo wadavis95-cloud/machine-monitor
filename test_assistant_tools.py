@@ -7,6 +7,8 @@ import pytest
 from assistant import tools
 from assistant.eam import connect, load_predictions
 from assistant.eam_contract import EAM_UNAVAILABLE_MESSAGE, Asset, EAMUnavailable
+from assistant.eam_factory import create_eam, load_eam_config
+from assistant.hexagon_eam import HexagonEAM
 from assistant.seed import build_eam
 from loader import load_data
 
@@ -216,3 +218,29 @@ def test_comment_fences_escape_embedded_closing_tags_in_both_tool_paths(ctx, con
     assert fenced.count("</untrusted_eam_comment>") == 1
     assert "&lt;/untrusted_eam_comment&gt;" in fenced
     assert "<system>" not in fenced
+
+
+def test_read_context_uses_config_without_a_draft_store(ctx, monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("EAM_ADAPTER", "sqlite")
+    config = load_eam_config(ctx.db_path)
+
+    assert not ctx.drafts.path.exists()
+    monkeypatch.setattr(tools, "DraftStore", None)
+    snapshot = tools.load_read_context(create_eam(config), config["ASSISTANT_DATA_DIR"])
+
+    assert tools.fleet_status(snapshot) == tools.fleet_status(ctx)
+    assert tools.engine_detail(snapshot, 1) == tools.engine_detail(ctx, 1)
+    assert not ctx.drafts.path.exists()
+
+
+def test_shared_config_selects_hexagon(monkeypatch):
+    monkeypatch.setenv("EAM_ADAPTER", "hexagon")
+    monkeypatch.setenv("HEXAGON_URL", "http://example.test")
+    monkeypatch.setenv("HEXAGON_API_KEY", "test-key")
+
+    eam = create_eam(load_eam_config())
+
+    assert isinstance(eam, HexagonEAM)
+    assert eam.base_url == "http://example.test"
+    assert eam.api_key == "test-key"

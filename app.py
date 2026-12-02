@@ -1,5 +1,4 @@
 import logging
-import os
 from pathlib import Path
 from threading import Lock
 from time import monotonic, perf_counter
@@ -9,11 +8,11 @@ from flask import Flask, abort, g, jsonify, render_template, request
 
 from assistant.drafts import draft_path_for
 from assistant.eam import load_predictions
+from assistant.eam_factory import DATA_DIR, load_eam_config
 from assistant.flags import t24_band
 from assistant.routes import assistant_routes
 from loader import load_data
 
-DATA_DIR = Path(__file__).parent / "data"
 logger = logging.getLogger(__name__)
 
 
@@ -24,23 +23,19 @@ def create_app(
     *,
     assistant_db_path: Path | None = None,
 ):
-    adapter_name = os.environ.get("EAM_ADAPTER", "sqlite")
+    eam_config = load_eam_config(eam_path)
     if assistant_db_path is None:
         if eam_path is not None:
             assistant_db_path = draft_path_for(eam_path)
-        elif adapter_name == "hexagon":
+        elif eam_config["EAM_ADAPTER"] == "hexagon":
             assistant_db_path = DATA_DIR / "assistant.sqlite"
     elif eam_path is not None and assistant_db_path.resolve() == eam_path.resolve():
         raise ValueError("The assistant and EAM databases must use separate files.")
     app = Flask(__name__, static_folder=None)
     app.logger.setLevel(logging.INFO)
     app.config.update(
-        EAM_PATH=eam_path,
-        EAM_ADAPTER=adapter_name,
-        HEXAGON_URL=os.environ.get("HEXAGON_URL", "http://127.0.0.1:5003"),
-        HEXAGON_API_KEY=os.environ.get("HEXAGON_API_KEY", "demo-key"),
+        **eam_config,
         ASSISTANT_DB_PATH=assistant_db_path,
-        ASSISTANT_DATA_DIR=DATA_DIR,
         CHAT_MODEL_FACTORY=chat_model_factory,
     )
     app.extensions["assistant_runs"] = ({}, Lock())
