@@ -14,6 +14,7 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
 from assistant import tools as fleet_tools
+from assistant.output_guard import redact_copied_comments
 
 SYSTEM_PROMPT: str = (
     "- Use only field names and values returned by tools. "
@@ -127,6 +128,18 @@ def build_graph(
         except Exception as error:
             report_step("model", "model", {}, str(error), started, "error")
             raise
+        if not reply.tool_calls:
+            answer = redact_copied_comments(
+                reply.text,
+                (
+                    message.content
+                    for message in state["messages"]
+                    if isinstance(message, ToolMessage)
+                    and isinstance(message.content, str)
+                ),
+            )
+            if answer != reply.text:
+                reply = reply.model_copy(update={"content": answer})
         report_step("model", "model", {}, reply.text, started)
         return {"messages": [reply], "drafts": drafts}
 
