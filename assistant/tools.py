@@ -26,14 +26,18 @@ from loader import load_data
 
 
 @dataclass
-class FleetContext:
-    db_path: Path | None
-    drafts: DraftStore
+class FleetSnapshot:
     eam: EAM
     readings: pd.DataFrame
     predictions: dict
     split_by_unit: dict[int, str]
     bands: dict[int, tuple[float, float]]
+
+
+@dataclass
+class FleetContext(FleetSnapshot):
+    db_path: Path | None
+    drafts: DraftStore
     drafts_made: list[str] = field(default_factory=list)
 
 
@@ -44,7 +48,6 @@ def load_context(
     eam: EAM | None = None,
     draft_path: Path | None = None,
 ) -> FleetContext:
-    """Load a fleet snapshot with readings through each engine's current cycle."""
     if eam is None:
         if db_path is None:
             raise ValueError("A SQLite EAM path is required.")
@@ -53,6 +56,20 @@ def load_context(
         if db_path is None:
             raise ValueError("An assistant database path is required.")
         draft_path = draft_path_for(db_path)
+    snapshot = load_read_context(eam, data_dir)
+    return FleetContext(
+        snapshot.eam,
+        snapshot.readings,
+        snapshot.predictions,
+        snapshot.split_by_unit,
+        snapshot.bands,
+        db_path,
+        DraftStore(draft_path),
+    )
+
+
+def load_read_context(eam: EAM, data_dir: Path) -> FleetSnapshot:
+    """Load fleet readings through each engine's current cycle without a draft store."""
     readings = load_data(data_dir / "train_FD001.txt")
     predictions = load_predictions(data_dir / "predictions_FD001.csv")
     # A unit belongs to one split even when its current-cycle estimate is missing.
@@ -68,10 +85,7 @@ def load_context(
     cutoff = readings["unit"].map(current_cycles)
     readings = readings.loc[readings["cycle"] <= cutoff].copy()
     bands = {unit: t24_band(readings, unit) for unit in current_cycles}
-    drafts = DraftStore(draft_path)
-    return FleetContext(
-        db_path, drafts, eam, readings, predictions, split_by_unit, bands
-    )
+    return FleetSnapshot(eam, readings, predictions, split_by_unit, bands)
 
 
 def _unknown_engine(unit):
@@ -99,7 +113,9 @@ def _assess_engine(ctx, asset: Asset, recent):
     return _rul(ctx, asset), flag_level(recent["s_2"].tolist(), *band)
 
 
-def _engine_status(ctx: FleetContext, asset: Asset, rul: int | None, flag: str) -> dict:
+def _engine_status(
+    ctx: FleetSnapshot, asset: Asset, rul: int | None, flag: str
+) -> dict:
     unit = unit_for_asset_id(asset.asset_id)
     return {
         "unit": unit,
@@ -122,7 +138,7 @@ def _report_eam_unavailable(tool):
 
 
 @_report_eam_unavailable
-def fleet_status(ctx: FleetContext, top_n: int = 5) -> list[dict]:
+def fleet_status(ctx: FleetSnapshot, top_n: int = 5) -> list[dict]:
     """Return up to top_n engines ranked by remaining life, then warning severity.
 
     One cycle equals one day. Missing life estimates are null and rank last.
@@ -136,7 +152,7 @@ def fleet_status(ctx: FleetContext, top_n: int = 5) -> list[dict]:
 
 
 @_report_eam_unavailable
-def engine_detail(ctx: FleetContext, unit: int) -> dict:
+def engine_detail(ctx: FleetSnapshot, unit: int) -> dict:
     """Return one engine's life estimate, warning, last ten T24 readings, and open order IDs.
 
     One cycle equals one day. A null RUL means the estimate is missing.
@@ -157,7 +173,7 @@ def engine_detail(ctx: FleetContext, unit: int) -> dict:
 
 
 @_report_eam_unavailable
-def parts_for(ctx: FleetContext, unit: int) -> list[dict] | dict:
+def parts_for(ctx: FleetSnapshot, unit: int) -> list[dict] | dict:
     """Return stock, lead times in days, and whether each part needs ordering.
 
     One cycle equals one day. A null order decision means the life estimate is missing.
@@ -187,7 +203,7 @@ def _fenced_comment(comment: str | None) -> str | None:
 
 @_report_eam_unavailable
 def work_orders(
-    ctx: FleetContext, unit: int, status: str | None = None
+    ctx: FleetSnapshot, unit: int, status: str | None = None
 ) -> list[dict] | dict:
     """Return an engine's work orders, optionally filtered by status, with calendar dates."""
     asset = ctx.eam.get_asset(asset_id_for_unit(unit))
