@@ -328,7 +328,7 @@ HELD_OUT_NOTES = {
         "Did the normal thing.",
         None,
     ),
-    "vague-8": ("What was the fix?", "Per Mike, all set.", None),
+    "vague-8": ("What was the fix?", "All set now.", None),
     "clear-5": (
         "What was tightened?",
         "Tightened the loose ground strap.",
