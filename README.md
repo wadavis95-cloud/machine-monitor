@@ -66,6 +66,25 @@ Hexagon expands shorthand using [the site glossary](data/site_glossary.json) and
 3. Run `make setup` to install the CLI, then `make seed` and `make studio`. Open the printed Studio URL in a browser with internet access.
 4. Start a fresh Studio thread for each question. Studio runs its own copy of the graph, so runs from `/assistant` won't appear there.
 
+## Connect Claude Code to the read-only MCP server
+
+From the repository root, run `make setup` and seed the demo database with
+`make seed` if you have not already done so. Register the server, then start
+Claude Code from the same directory.
+
+```sh
+claude mcp add --env EAM_ADAPTER=sqlite --transport stdio machine-monitor -- ./.venv/bin/python -m assistant.mcp_stdio
+claude mcp get machine-monitor
+claude
+```
+
+Run `/mcp` in Claude Code to check the connection. Ask it to use Machine Monitor
+to rank the five most urgent engines, then look up open work orders and part
+lead times for the first engine. Claude Code launches the server automatically.
+Use `make mcp` to launch it directly from the repository root. It reads protocol
+messages on stdin and sends responses on stdout. Startup and other logs go to
+stderr.
+
 ## Test
 
 ```sh

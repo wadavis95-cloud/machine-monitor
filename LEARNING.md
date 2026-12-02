@@ -105,3 +105,4 @@ Concepts from this project, in plain words. Review it now and then. Repetition b
 | Dependency pin | A repair sheet specifies the exact part revision so the next repair uses the same part. | "I pinned the MCP SDK to an exact version so installs use the release I tested." |
 | Read-only context | A technician can check machine readings without opening the work-order queue. | "I shared fleet snapshot loading while keeping draft-store setup in the assistant's context." |
 | Response deadline | A dispatcher stops waiting for a slow lookup, while the clerk stays busy until that lookup ends. | "I set a deadline for the MCP reply and held the worker slot until the underlying read finished." |
+| Protocol output and logs | A radio operator keeps chatter off the channel that carries dispatch instructions. | "I tested that the stdio server writes only protocol messages to stdout and sends startup logs to stderr." |

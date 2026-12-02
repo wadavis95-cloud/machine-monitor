@@ -1,6 +1,6 @@
 PYTHON := .venv/bin/python
 
-.PHONY: setup run check bench seed studio eval mock-hexagon
+.PHONY: setup run check bench seed studio eval mock-hexagon mcp
 
 setup:
 	$(PYTHON) -m pip install -r requirements-dev.txt
@@ -28,3 +28,6 @@ eval:
 
 mock-hexagon:
 	$(PYTHON) -m flask --app mock_hexagon.app run --host 127.0.0.1 --port 5003
+
+mcp:
+	@$(PYTHON) -m assistant.mcp_stdio
