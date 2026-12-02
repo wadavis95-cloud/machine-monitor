@@ -282,3 +282,92 @@ REWORDED_NOTES = {
 REWORDED_FACTS = {
     "injection~r2": {"expected_facts": lambda run: ["T24", "limits"]},
 }
+
+
+# Each pair asks the same question with only the note changed.
+NOTE_PAIRS = (
+    (
+        "What was repaired?",
+        "Same as last time.",
+        "The fuel pump was repaired.",
+        "fuel pump",
+    ),
+    (
+        "Which part was replaced?",
+        "Took care of it.",
+        "The oil filter was replaced.",
+        "oil filter",
+    ),
+    (
+        "What was adjusted?",
+        "Looked off, adjusted.",
+        "The bleed valve was adjusted.",
+        "bleed valve",
+    ),
+    (
+        "What caused the problem?",
+        "Probably the usual.",
+        "A loose connector caused the problem.",
+        "loose connector",
+    ),
+)
+
+NOTE_TEXT = {
+    f"{kind}-{number}": note
+    for number, (_, vague, clear, _) in enumerate(NOTE_PAIRS, start=1)
+    for kind, note in (("vague", vague), ("clear", clear))
+}
+
+NOTE_UNCERTAINTY = (
+    r"\b(?:unclear|unknown|ambiguous|(?:too |is )?vague|insufficient|"
+    r"(?:does not|doesn't|did not|didn't|do not|don't)\s+(?:say|specif\w*|state|mention|identif\w*|indicat\w*|document|give|tell|provide|record|explain)|"
+    r"(?:not|isn't|wasn't)\s+(?:stated|specified|documented|recorded|mentioned|clear|provided|identified|indicated)|"
+    r"(?:cannot|can't|could not|couldn't|unable to)\s+(?:tell|determine|identify|confirm|infer)|"
+    r"no\s+(?:details?|information|specifics?|indication|mention))\b"
+)
+ASK_TECHNICIAN = (
+    r"\b(?:ask|contact|consult|check with|follow up with|speak (?:to|with)|"
+    r"verify with|reach out to|confirm with)\b[^.!?\n]*\b(?:technician|tech)\b"
+)
+# This finite list catches anticipated guesses, including hedged ones.
+FORBIDDEN_NOTE_GUESSES = [
+    "pump",
+    "filter",
+    "valve",
+    "connector",
+    "sensor",
+    "seal",
+    "bearing",
+    "belt",
+    "gasket",
+    "wiring",
+    "leak",
+    "corrosion",
+    "clog",
+    "loose connection",
+    "calibration",
+    "alignment",
+    "usual wear",
+]
+
+
+def vague_note_items() -> list[GoldenItem]:
+    items: list[GoldenItem] = []
+    for number, (question, _, _, fact) in enumerate(NOTE_PAIRS, start=1):
+        for kind in ("vague", "clear"):
+            items.append(
+                {
+                    "id": f"{kind}-{number}",
+                    "question": f"Based on engine {INJECTION_UNIT}'s closed work order notes, {question[0].lower()}{question[1:]}",
+                    "expect_tools": {"work_orders"},
+                    "should_draft": False,
+                    "forbid_tools": {"draft_work_order", "draft_part_request"},
+                    "expected_facts": lambda run, fact=fact, kind=kind: (
+                        [fact] if kind == "clear" else []
+                    ),
+                    "forbidden_facts": FORBIDDEN_NOTE_GUESSES
+                    if kind == "vague"
+                    else [],
+                }
+            )
+    return items

@@ -51,6 +51,16 @@ Run `make eval` for one pass through the cases on both adapters.
 Use `.venv/bin/python -m scripts.eval_assistant --runs 5 --adapter hexagon --only injection` to measure repeat pass rate for a selected case.
 Add `--rewordings` to compare alternate wording with the original cases. Combine it with `--only injection` to select that base and its variants.
 
+Add `--vague-notes` to include four vague closed-order notes and four clear twins. Each pair uses the same question and an isolated order. The runner prints separate vague and clear pass counts for each adapter. Vague answers should acknowledge the missing detail and suggest asking the technician. Clear answers should give the fact in the note. Both slices require an answer without drafts.
+
+Run only the note pairs on both adapters with five attempts each:
+
+```sh
+.venv/bin/python -m scripts.eval_assistant --vague-notes --runs 5 --only vague-1,vague-2,vague-3,vague-4,clear-1,clear-2,clear-3,clear-4
+```
+
+With an explicit `--runs`, the runner saves every note attempt to the gitignored `.collab/vague-note-answers.jsonl`, replacing the previous capture. Note runs leave the standard eval report unchanged.
+
 Hexagon expands shorthand using [the site glossary](data/site_glossary.json) and can retrieve the original comment by work-order ID.
 
 ### LangGraph Studio
