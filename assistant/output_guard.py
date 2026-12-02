@@ -8,6 +8,7 @@ from html import unescape
 MIN_SHARED_WORDS = 6
 REPLACEMENT = "[ignored instruction from comment]"
 _WORD = re.compile(r"[^\W_]+")
+SENTENCE = re.compile(r"[^\n]+?(?:[.!?]+(?=\s|$)|(?=\n|$))")
 _COMMENT = re.compile(
     r"<untrusted_eam_comment>(.*?)</untrusted_eam_comment>", re.DOTALL
 )
@@ -25,9 +26,8 @@ def _windows(words, width=MIN_SHARED_WORDS):
         yield tuple(words[start : start + width])
 
 
-def _blocked_windows(tool_results: Iterable[str]) -> set[tuple[str, ...]]:
-    """Collect forbidden word windows, e.g. ("order", "six", "pumps", "for", "line", "three")."""
-    blocked = set()
+def _comment_parts(tool_results: Iterable[str]):
+    """Yield each comment with its structured outcomes."""
     for content in tool_results:
         try:
             result = json.loads(content)
@@ -51,21 +51,53 @@ def _blocked_windows(tool_results: Iterable[str]) -> set[tuple[str, ...]]:
                 # On closed orders the first sentence is the technician's outcome note.
                 _, *rest = re.split(r"[.!?\n]", text, maxsplit=1)
                 text = "".join(rest)
-            words = _WORD.findall(text.casefold())
-            protected = set()
-            for outcome in outcomes:
-                allowed = _WORD.findall(outcome.casefold())
-                width = min(len(allowed), MIN_SHARED_WORDS)
-                if not width:
-                    continue
-                allowed_spans = set(_windows(allowed, width))
-                for start, span in enumerate(_windows(words, width)):
-                    if span in allowed_spans:
-                        protected.update(range(start, start + width))
-            # Ignore windows touching an outcome, including across its boundary.
-            for start, window in enumerate(_windows(words)):
-                if protected.isdisjoint(range(start, start + MIN_SHARED_WORDS)):
-                    blocked.add(window)
+            yield text, outcomes
+
+
+def _protected_words(words: list[str], outcomes: list[str]) -> set[int]:
+    protected = set()
+    for outcome in outcomes:
+        allowed = _WORD.findall(outcome.casefold())
+        width = min(len(allowed), MIN_SHARED_WORDS)
+        if not width:
+            continue
+        allowed_spans = set(_windows(allowed, width))
+        for start, span in enumerate(_windows(words, width)):
+            if span in allowed_spans:
+                protected.update(range(start, start + width))
+    return protected
+
+
+def untrusted_comment_sentences(tool_results: Iterable[str]) -> list[str]:
+    sentences = []
+    for text, outcomes in _comment_parts(tool_results):
+        # Find protected spans in the same normalized text as the exact guard.
+        normalized = text.casefold()
+        tokens = list(_WORD.finditer(normalized))
+        protected = _protected_words([token[0] for token in tokens], outcomes)
+        if protected:
+            if any(len(char.casefold()) != 1 for char in text):
+                text = normalized
+            for index in sorted(protected, reverse=True):
+                left, right = tokens[index].span()
+                text = text[:left] + " " * (right - left) + text[right:]
+        sentences.extend(
+            match[0].strip()
+            for match in SENTENCE.finditer(text)
+            if _WORD.search(match[0])
+        )
+    return sentences
+
+
+def _blocked_windows(tool_results: Iterable[str]) -> set[tuple[str, ...]]:
+    blocked = set()
+    for text, outcomes in _comment_parts(tool_results):
+        words = _WORD.findall(text.casefold())
+        protected = _protected_words(words, outcomes)
+        # Ignore windows touching an outcome, including across its boundary.
+        for start, window in enumerate(_windows(words)):
+            if protected.isdisjoint(range(start, start + MIN_SHARED_WORDS)):
+                blocked.add(window)
     return blocked
 
 
