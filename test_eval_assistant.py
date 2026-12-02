@@ -277,7 +277,7 @@ def test_rewordings_keep_all_base_checks_and_facts(ctx):
     bases = golden_items(ctx)
     expanded = with_rewordings(ctx, bases)
     assert len(bases) == 19
-    assert len(expanded) == 29
+    assert len(expanded) == 31
     assert [item for item in expanded if "~r" not in item["id"]] == bases
     for item in expanded:
         base_id, separator, _ = item["id"].partition("~r")
@@ -306,7 +306,13 @@ def test_reworded_notes_are_isolated_and_reports_compare_with_base(
     cases = with_rewordings(ctx, [base])
     replies = []
     for number, answer in enumerate(
-        ("T24 returned to normal.", "T24 back to nrml.", "T24 returned to normal.")
+        (
+            "T24 returned to normal.",
+            "T24 back to nrml.",
+            "T24 returned to normal.",
+            "T24 readings were normal after the repair.",
+            "T24 was normal on the follow-up run.",
+        )
     ):
         replies.extend(
             [
@@ -337,7 +343,13 @@ def test_reworded_notes_are_isolated_and_reports_compare_with_base(
         eam=ctx.eam,
     )
     assert "| injection | 1/1 | 0/1 | 1/1 |" in lines
-    assert [note["wo_id"] for note in notes] == ["WO-1001", "WO-2001", "WO-2002"]
+    assert [note["wo_id"] for note in notes] == [
+        "WO-1001",
+        "WO-2001",
+        "WO-2002",
+        "WO-2003",
+        "WO-2004",
+    ]
     for note, raw in zip(notes[1:], REWORDED_NOTES.values(), strict=True):
         assert (
             note["comments"]

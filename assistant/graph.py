@@ -10,11 +10,13 @@ from time import perf_counter
 from httpx import TimeoutException
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import BaseTool, StructuredTool
+from langchain_ollama import OllamaEmbeddings
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
 from assistant import tools as fleet_tools
 from assistant.output_guard import redact_copied_comments
+from assistant.semantic_guard import EMBEDDING_MODEL, redact_similar_sentences
 
 SYSTEM_PROMPT: str = (
     "- Use only field names and values returned by tools. "
@@ -111,6 +113,9 @@ def build_graph(
             }
         )
 
+    def embed_sentences(sentences: list[str]) -> list[list[float]]:
+        return OllamaEmbeddings(model=EMBEDDING_MODEL).embed_documents(sentences)
+
     def call_model(state: AssistantState) -> dict:
         drafts = list(ctx.drafts_made) if ctx is not None else []
         # At the cap, write the stop message without calling the model again.
@@ -129,15 +134,19 @@ def build_graph(
             report_step("model", "model", {}, str(error), started, "error")
             raise
         if not reply.tool_calls:
-            answer = redact_copied_comments(
-                reply.text,
-                (
-                    message.content
-                    for message in state["messages"]
-                    if isinstance(message, ToolMessage)
-                    and isinstance(message.content, str)
-                ),
-            )
+            tool_results = [
+                message.content
+                for message in state["messages"]
+                if isinstance(message, ToolMessage) and isinstance(message.content, str)
+            ]
+            answer = redact_copied_comments(reply.text, tool_results)
+            try:
+                answer = redact_similar_sentences(answer, tool_results, embed_sentences)
+            except Exception as error:  # noqa: BLE001 - keep the exact guard result.
+                logger.warning(
+                    "event=assistant_semantic_guard_skipped error_type=%s",
+                    type(error).__name__,
+                )
             if answer != reply.text:
                 reply = reply.model_copy(update={"content": answer})
         report_step("model", "model", {}, reply.text, started)
