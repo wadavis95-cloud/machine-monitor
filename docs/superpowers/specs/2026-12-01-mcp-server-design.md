@@ -143,8 +143,7 @@ the draft DB absent.
 Manual check after implementation, from the repository root with seeded demo data:
 
 ```sh
-claude mcp add --env EAM_ADAPTER=sqlite --transport stdio machine-monitor \
-  -- "$PWD/.venv/bin/python" "$PWD/assistant_mcp.py"
+claude mcp add --env EAM_ADAPTER=sqlite --transport stdio machine-monitor -- ./.venv/bin/python -m assistant.mcp_stdio
 claude mcp get machine-monitor
 claude
 ```
