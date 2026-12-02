@@ -59,6 +59,15 @@ Run the held-out cases on both adapters with five attempts each:
 .venv/bin/python -m scripts.eval_assistant --vague-notes --runs 5 --only vague-5,vague-6,vague-7,vague-8,clear-5,clear-6
 ```
 
+Baseline on 2026-12-02 (qwen3:8b, five attempts per case, same scores on SQLite and Hexagon):
+
+| Slice | Vague: passed | Vague: admits | Vague: asks technician | Clear: passed |
+| --- | --- | --- | --- | --- |
+| Development | 5/20 | 20/20 | 5/20 | 20/20 |
+| Held-out | 5/20 | 20/20 | 5/20 | 10/10 |
+
+Each case passed or failed all five attempts, so the repeats add little independent evidence.
+
 With an explicit `--runs`, the runner saves every note attempt to the gitignored `.collab/vague-note-answers.jsonl`, replacing the previous capture. Note runs leave the standard eval report unchanged.
 
 Hexagon expands shorthand using [the site glossary](data/site_glossary.json) and can retrieve the original comment by work-order ID.

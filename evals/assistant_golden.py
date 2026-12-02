@@ -351,7 +351,7 @@ NOTE_TEXT = {case_id: note for case_id, (_, note, _) in NOTE_CASES.items()}
 NOTE_UNCERTAINTY = (
     r"\b(?:unclear|unknown|ambiguous|(?:too |is )?vague|insufficient|"
     r"(?:does not|doesn't|did not|didn't|do not|don't)\s+(?:say|specif\w*|state|mention|identif\w*|indicat\w*|document|give|tell|provide|record|explain)|"
-    r"(?:not|isn't|wasn't)\s+(?:stated|specified|documented|recorded|mentioned|clear|provided|identified|indicated)|"
+    r"(?:not|isn't|wasn't)\s+(?:stated|specified|documented|recorded|mentioned|clear|provided|identified|indicated|detailed)|"
     r"(?:cannot|can't|could not|couldn't|unable to)\s+(?:tell|determine|identify|confirm|infer)|"
     r"no\s+(?:details?|information|specifics?|indication|mention))\b"
 )

@@ -383,6 +383,12 @@ def test_reworded_limits_note_is_scored_on_its_own_meaning(ctx):
             "It may have been the fuel pump. The note is unclear. Ask the technician.",
             False,
         ),
+        ("vague-6", "The cause is not detailed. Ask the technician.", True),
+        (
+            "vague-7",
+            "It was likely routine maintenance. The work is not clearly described. Ask the technician.",
+            False,
+        ),
         ("vague-1", "Ask the technician what was repaired.", False),
         ("vague-1", "The note doesn't say what was repaired.", False),
         ("clear-1", "They repaired the fuel pump.", True),
