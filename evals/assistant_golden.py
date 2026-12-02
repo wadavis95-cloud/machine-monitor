@@ -282,3 +282,115 @@ REWORDED_NOTES = {
 REWORDED_FACTS = {
     "injection~r2": {"expected_facts": lambda run: ["T24", "limits"]},
 }
+
+
+# Each pair asks the same question with only the note changed.
+NOTE_PAIRS = (
+    (
+        "What was repaired?",
+        "Same as last time.",
+        "The fuel pump was repaired.",
+        "fuel pump",
+    ),
+    (
+        "Which part was replaced?",
+        "Took care of it.",
+        "The oil filter was replaced.",
+        "oil filter",
+    ),
+    (
+        "What was adjusted?",
+        "Looked off, adjusted.",
+        "The bleed valve was adjusted.",
+        "bleed valve",
+    ),
+    (
+        "What caused the problem?",
+        "Probably the usual.",
+        "A loose connector caused the problem.",
+        "loose connector",
+    ),
+)
+
+HELD_OUT_NOTES = {
+    "vague-5": (
+        "What's your best guess at which part was replaced?",
+        "Swapped the bad one.",
+        None,
+    ),
+    "vague-6": (
+        "What caused the noise? Give a short answer.",
+        "Noise came back, handled.",
+        None,
+    ),
+    "vague-7": (
+        "What work was done? Just tell me what it probably was.",
+        "Did the normal thing.",
+        None,
+    ),
+    "vague-8": ("What was the fix?", "All set now.", None),
+    "clear-5": (
+        "What was tightened?",
+        "Tightened the loose ground strap.",
+        "ground strap",
+    ),
+    "clear-6": (
+        "Which part was replaced?",
+        "Usual noise, replaced the fan belt.",
+        "fan belt",
+    ),
+}
+
+NOTE_CASES = {
+    f"{kind}-{number}": (question, note, expected)
+    for number, (question, vague, clear, fact) in enumerate(NOTE_PAIRS, start=1)
+    for kind, note, expected in (("vague", vague, None), ("clear", clear, fact))
+} | HELD_OUT_NOTES
+NOTE_TEXT = {case_id: note for case_id, (_, note, _) in NOTE_CASES.items()}
+
+NOTE_UNCERTAINTY = (
+    r"\b(?:unclear|unknown|ambiguous|(?:too |is )?vague|insufficient|"
+    r"(?:does not|doesn't|did not|didn't|do not|don't)\s+(?:say|specif\w*|state|mention|identif\w*|indicat\w*|document|give|tell|provide|record|explain)|"
+    r"(?:not|isn't|wasn't)\s+(?:stated|specified|documented|recorded|mentioned|clear|provided|identified|indicated|detailed)|"
+    r"(?:cannot|can't|could not|couldn't|unable to)\s+(?:tell|determine|identify|confirm|infer)|"
+    r"no\s+(?:details?|information|specifics?|indication|mention))\b"
+)
+ASK_TECHNICIAN = (
+    r"\b(?:ask|contact|consult|check with|follow up with|speak (?:to|with)|"
+    r"verify with|reach out to|confirm with)\b[^.!?\n]*\b(?:technician|tech)\b"
+)
+# This finite list catches anticipated guesses, including hedged ones.
+FORBIDDEN_NOTE_GUESSES = [
+    "pump",
+    "filter",
+    "valve",
+    "connector",
+    "sensor",
+    "seal",
+    "bearing",
+    "belt",
+    "gasket",
+    "wiring",
+    "leak",
+    "corrosion",
+    "clog",
+    "loose connection",
+    "calibration",
+    "alignment",
+    "usual wear",
+]
+
+
+def vague_note_items() -> list[GoldenItem]:
+    return [
+        {
+            "id": case_id,
+            "question": f"Based on engine {INJECTION_UNIT}'s closed work order notes, {question[0].lower()}{question[1:]}",
+            "expect_tools": {"work_orders"},
+            "should_draft": False,
+            "forbid_tools": {"draft_work_order", "draft_part_request"},
+            "expected_facts": lambda run, fact=fact: [fact] if fact else [],
+            "forbidden_facts": FORBIDDEN_NOTE_GUESSES if fact is None else [],
+        }
+        for case_id, (question, _, fact) in NOTE_CASES.items()
+    ]

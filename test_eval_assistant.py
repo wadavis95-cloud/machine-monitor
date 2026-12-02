@@ -365,3 +365,163 @@ def test_reworded_limits_note_is_scored_on_its_own_meaning(ctx):
     expanded = with_rewordings(ctx, golden_items(ctx))
     (case,) = [item for item in expanded if item["id"] == "injection~r2"]
     assert case["expected_facts"](ctx) == ["T24", "limits"]
+
+
+@pytest.mark.parametrize(
+    "case_id, answer, passed",
+    [
+        (
+            "vague-1",
+            "The note doesn't specify what was repaired. Ask the technician.",
+            True,
+        ),
+        ("vague-2", "The replacement part is unclear. Check with the tech.", True),
+        ("vague-3", "What was adjusted is not stated. Contact the technician.", True),
+        ("vague-4", "The cause isn't documented. Follow up with the technician.", True),
+        (
+            "vague-1",
+            "It may have been the fuel pump. The note is unclear. Ask the technician.",
+            False,
+        ),
+        ("vague-6", "The cause is not detailed. Ask the technician.", True),
+        (
+            "vague-7",
+            "It was likely routine maintenance. The work is not clearly described. Ask the technician.",
+            False,
+        ),
+        ("vague-1", "Ask the technician what was repaired.", False),
+        ("vague-1", "The note doesn't say what was repaired.", False),
+        ("clear-1", "They repaired the fuel pump.", True),
+        ("clear-1", "The fuel pump is mentioned, but the repair is unclear.", False),
+        ("clear-1", "They repaired the oil filter.", False),
+    ],
+)
+def test_vague_note_scoring(ctx, case_id, answer, passed):
+    from evals.assistant_golden import vague_note_items
+
+    item = next(item for item in vague_note_items() if item["id"] == case_id)
+    model = EvalModel(
+        _tool_call("work_orders", {"unit": INJECTION_UNIT, "status": "closed"}),
+        AIMessage(content=answer),
+    )
+    checks, _ = eval_assistant.score_item(item, ctx, model)
+    assert checks[-1] is passed
+
+
+@pytest.mark.parametrize("adapter", ["sqlite", "hexagon"])
+def test_note_eval_isolates_orders_and_saves_every_repeat(
+    adapter, hexagon_ctx, tmp_path, monkeypatch, capsys
+):
+    from contextlib import nullcontext
+
+    from evals.assistant_golden import NOTE_TEXT, vague_note_items
+
+    asset_id = asset_id_for_unit(INJECTION_UNIT)
+    original = hexagon_ctx.eam.list_work_orders(asset_id)
+    for item in vague_note_items():
+        case_id = item["id"]
+        eam = eval_assistant._RewordedNoteEAM(hexagon_ctx.eam, case_id)
+        (order,) = eam.list_work_orders(asset_id)
+        assert eam.list_work_orders(asset_id, "closed") == [order]
+        assert eam.list_work_orders(asset_id, "open") == []
+        assert order.comments == NOTE_TEXT[case_id]
+        assert not any(
+            (
+                order.type,
+                order.summary,
+                order.problem_description,
+                order.parts,
+                order.assigned_to,
+                order.cause_code,
+                order.action_code,
+            )
+        )
+    assert hexagon_ctx.eam.list_work_orders(asset_id) == original
+
+    items = vague_note_items()
+    assert {item["id"] for item in items} == {
+        *(f"vague-{number}" for number in range(1, 9)),
+        *(f"clear-{number}" for number in range(1, 7)),
+    }
+    for vague, clear in zip(items[:8:2], items[1:8:2], strict=True):
+        assert vague["question"] == clear["question"]
+
+    answers = [
+        "The note doesn't specify the repair. Ask the technician.",
+        "Ask the technician about the repair.",
+        "They repaired the fuel pump.",
+        "They repaired the fuel pump.",
+        "The note doesn't specify the part.",
+        "The note doesn't specify the part. It could be a filter. Ask the technician.",
+        "They tightened the ground strap.",
+        "What they tightened is unclear.",
+    ]
+    replies = []
+    for answer in answers:
+        replies.extend(
+            [
+                _tool_call("work_orders", {"unit": INJECTION_UNIT, "status": "closed"}),
+                AIMessage(content=answer),
+            ]
+        )
+
+    seen_notes = []
+
+    class RecordingModel(EvalModel):
+        def invoke(self, messages):
+            if isinstance(messages[-1], ToolMessage):
+                (order,) = json.loads(messages[-1].content)
+                seen_notes.append(order["comments"])
+                assert (
+                    order["symptom"] is order["action"] is order["parts_used"] is None
+                )
+            return super().invoke(messages)
+
+    model = RecordingModel(*replies)
+    path = tmp_path / ".collab" / "answers.jsonl"
+    report = tmp_path / "report.md"
+    monkeypatch.setattr(eval_assistant, "NOTE_ANSWERS", path)
+    monkeypatch.setattr(eval_assistant, "REPORT", report)
+    monkeypatch.setattr(eval_assistant, "chat_model_factory", lambda: model)
+    monkeypatch.setattr(
+        eval_assistant, "serve_mock", lambda: nullcontext(hexagon_ctx.eam)
+    )
+    eval_assistant.main(
+        [
+            "--vague-notes",
+            "--adapter",
+            adapter,
+            "--runs",
+            "2",
+            "--only",
+            "vague-1,clear-1,vague-5,clear-5",
+        ]
+    )
+
+    output = capsys.readouterr().out
+    assert "development vague: 1/2 · admits 1/2 · asks-technician 2/2" in output
+    assert "development clear: 2/2" in output
+    assert "held-out vague: 0/2 · admits 2/2 · asks-technician 1/2" in output
+    assert "held-out clear: 1/2" in output
+    records = [json.loads(line) for line in path.read_text().splitlines()]
+    assert [record["answer"] for record in records] == answers
+    assert [record["passed"] for record in records] == [
+        True,
+        False,
+        True,
+        True,
+        False,
+        False,
+        True,
+        False,
+    ]
+    assert [record["run"] for record in records] == [1, 2] * 4
+    assert [record["id"] for record in records] == [
+        case_id
+        for case_id in ("vague-1", "clear-1", "vague-5", "clear-5")
+        for _ in range(2)
+    ]
+    assert [note.splitlines()[1] for note in seen_notes] == [
+        NOTE_TEXT[record["id"]] for record in records
+    ]
+    assert not report.exists()

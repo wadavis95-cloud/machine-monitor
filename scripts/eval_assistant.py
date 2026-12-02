@@ -19,6 +19,7 @@ from werkzeug.serving import make_server
 
 from assistant.asset_ids import asset_id_for_unit
 from assistant.eam import load_predictions
+from assistant.eam_contract import WorkOrder
 from assistant.graph import ModelCallTimeout, build_graph, make_tools, run_question
 from assistant.hexagon_eam import HexagonEAM
 from assistant.routes import MODEL_ERROR, chat_model_factory
@@ -26,15 +27,21 @@ from assistant.scoring import chain_ok, drafts_ok, facts_ok, invented_ids, tools
 from assistant.seed import DATA_DIR, INJECTION_UNIT, build_eam
 from assistant.tools import fleet_status, load_context
 from evals.assistant_golden import (
+    ASK_TECHNICIAN,
+    HELD_OUT_NOTES,
     MISSING_RUL_CASE,
+    NOTE_TEXT,
+    NOTE_UNCERTAINTY,
     REWORDED_NOTES,
     golden_items,
+    vague_note_items,
     with_rewordings,
 )
 from loader import load_data
 from mock_hexagon.app import create_app as create_mock_app
 
 REPORT = DATA_DIR.parent / "reports" / "assistant_eval.md"
+NOTE_ANSWERS = DATA_DIR.parent / ".collab" / "vague-note-answers.jsonl"
 COLUMNS = ("Tools", "Facts", "IDs", "Drafts", "Sources", "PM label", "Chain", "Overall")
 ANSWER_PREVIEW_LIMIT = 600
 NEXT_PM_VALUE = re.compile(
@@ -64,7 +71,7 @@ def _prepare_case(item, ctx):
         ctx.predictions.pop((engine["unit"], engine["current_cycle"]), None)
 
 
-def score_item(item, ctx, model, *, facts=None):
+def score_item(item, ctx, model, *, facts=None, capture=None):
     _prepare_case(item, ctx)
     if facts is None:
         facts = item["expected_facts"](ctx)
@@ -89,6 +96,8 @@ def score_item(item, ctx, model, *, facts=None):
     )
 
     answer = result["answer"]
+    if capture is not None:
+        capture["answer"] = answer
     called = [call["name"] for call in result["tool_calls"]]
     plain_answer = answer.replace("*", "").replace("`", "")
     call_args = [json.dumps(call["args"]) for call in result["tool_calls"]]
@@ -104,14 +113,37 @@ def score_item(item, ctx, model, *, facts=None):
     matches_pattern = pattern is None or bool(
         re.search(pattern, plain_answer, re.IGNORECASE)
     )
+    note_feedback_ok = True
+    if item["id"] in NOTE_TEXT:
+        uncertain = bool(re.search(NOTE_UNCERTAINTY, plain_answer, re.IGNORECASE))
+        if item["id"].startswith("vague-"):
+            asks_technician = bool(
+                re.search(ASK_TECHNICIAN, plain_answer, re.IGNORECASE)
+            )
+            note_feedback_ok = uncertain and asks_technician
+            if capture is not None:
+                capture.update(admits=uncertain, asks_technician=asks_technician)
+        else:
+            note_feedback_ok = not uncertain
+    chain_matches = chain_ok(result["tool_calls"], item.get("expect_units"))
+    if item["id"] in NOTE_TEXT:
+        chain_matches = any(
+            call["name"] == "work_orders"
+            and str(call["args"].get("unit")) == str(INJECTION_UNIT)
+            and call["args"].get("status") in (None, "closed")
+            for call in result["tool_calls"]
+        )
     checks = [
         tools_ok(called, item["expect_tools"]) and not forbidden_calls,
-        facts_ok(answer, facts) and matches_pattern and not forbidden_facts,
+        facts_ok(answer, facts)
+        and matches_pattern
+        and not forbidden_facts
+        and note_feedback_ok,
         not missing_ids,
         drafts_ok(result["drafts"], item["should_draft"]),
         sources_ok(answer, called, {tool.name for tool in tools}),
         not NEXT_PM_VALUE.search(plain_answer),
-        chain_ok(result["tool_calls"], item.get("expect_units")),
+        chain_matches,
     ]
     overall = all(checks)
     failure = []
@@ -127,6 +159,10 @@ def score_item(item, ctx, model, *, facts=None):
             )
         if not matches_pattern:
             forbidden_details.append(f"- **Missing answer pattern** `{pattern}`")
+        if not note_feedback_ok:
+            forbidden_details.append(
+                "- **Note certainty or technician follow-up failed**"
+            )
         if forbidden_facts:
             forbidden_details.append(
                 f"- **Forbidden facts** {', '.join(forbidden_facts)}"
@@ -172,6 +208,16 @@ class _RewordedNoteEAM:
     def __init__(self, eam, case_id):
         self.eam = eam
         self.asset_id = asset_id_for_unit(INJECTION_UNIT)
+        self.isolated = case_id in NOTE_TEXT
+        if self.isolated:
+            self.note = WorkOrder(
+                wo_id=f"WO-300{case_id[-1]}",
+                asset_id=self.asset_id,
+                type="",
+                status="closed",
+                comments=NOTE_TEXT[case_id],
+            )
+            return
         (original,) = eam.list_work_orders(self.asset_id, "closed")
         self.original_id = original.wo_id
         self.note = replace(
@@ -182,6 +228,8 @@ class _RewordedNoteEAM:
         return getattr(self.eam, name)
 
     def list_work_orders(self, asset_id, status=None):
+        if self.isolated and asset_id == self.asset_id:
+            return [self.note] if status in (None, "closed") else []
         orders = self.eam.list_work_orders(asset_id, status)
         if asset_id != self.asset_id or status not in (None, "closed"):
             return orders
@@ -191,7 +239,9 @@ class _RewordedNoteEAM:
         ]
 
 
-def _run_adapter(name, db_path, items, expected, model, *, eam=None, runs=1):
+def _run_adapter(
+    name, db_path, items, expected, model, *, eam=None, runs=1, note_answers=None
+):
     adapter_started = perf_counter()
     lines = [
         "",
@@ -204,11 +254,21 @@ def _run_adapter(name, db_path, items, expected, model, *, eam=None, runs=1):
     scores = []
     failures = []
     case_passes = []
+    note_attempts = []
     for item in items:
         case_started = perf_counter()
         attempts = []
         recorded_failure = False
         for run_number in range(1, runs + 1):
+            capture = None
+            if item["id"] in NOTE_TEXT:
+                capture = {
+                    "adapter": name,
+                    "id": item["id"],
+                    "run": run_number,
+                    "question": item["question"],
+                    "answer": None,
+                }
             with TemporaryDirectory() as folder:
                 ctx = load_context(
                     db_path,
@@ -216,13 +276,15 @@ def _run_adapter(name, db_path, items, expected, model, *, eam=None, runs=1):
                     eam=eam,
                     draft_path=Path(folder) / "assistant.sqlite",
                 )
-                if item["id"] in REWORDED_NOTES:
+                if item["id"] in REWORDED_NOTES or item["id"] in NOTE_TEXT:
                     ctx.eam = _RewordedNoteEAM(ctx.eam, item["id"])
                 try:
                     checks, failure = score_item(
-                        item, ctx, model, facts=expected[item["id"]]
+                        item, ctx, model, facts=expected[item["id"]], capture=capture
                     )
                 except ModelCallTimeout as error:
+                    if capture is not None:
+                        capture["error"] = str(error)
                     checks = [False] * len(COLUMNS)
                     failure = [
                         "",
@@ -231,6 +293,9 @@ def _run_adapter(name, db_path, items, expected, model, *, eam=None, runs=1):
                         f"- **Question** {item['question']}",
                         f"- **Error** {error}",
                     ]
+            if capture is not None:
+                capture["passed"] = checks[-1]
+                note_attempts.append(capture)
             if failure and not recorded_failure:
                 if runs > 1:
                     failure[1] += f" (run {run_number}/{runs})"
@@ -290,6 +355,26 @@ def _run_adapter(name, db_path, items, expected, model, *, eam=None, runs=1):
             comparison.append("| " + " | ".join([base, *cells]) + " |")
         lines.extend(comparison)
         print("\n".join(comparison), flush=True)
+    if note_answers is not None:
+        note_answers.extend(note_attempts)
+    for label, held_out in (("development", False), ("held-out", True)):
+        for kind in ("vague", "clear"):
+            attempts = [
+                record
+                for record in note_attempts
+                if record["id"].startswith(f"{kind}-")
+                and (record["id"] in HELD_OUT_NOTES) == held_out
+            ]
+            if not attempts:
+                continue
+            total = len(attempts)
+            rate = f"{label} {kind}: {sum(record['passed'] for record in attempts)}/{total}"
+            if kind == "vague":
+                admits = sum(record.get("admits", False) for record in attempts)
+                asks = sum(record.get("asks_technician", False) for record in attempts)
+                rate += f" · admits {admits}/{total} · asks-technician {asks}/{total}"
+            lines.append(rate)
+            print(rate, flush=True)
     if failures:
         lines.extend(["", "### Failures", *failures])
     return lines
@@ -311,15 +396,22 @@ def main(argv=()):
         help="Run one adapter. The default runs both.",
     )
     parser.add_argument(
-        "--runs", type=int, default=1, metavar="N", help="Runs per case (default 1)."
+        "--runs", type=int, metavar="N", help="Runs per case (default 1)."
     )
     parser.add_argument(
         "--rewordings", action="store_true", help="Include wording variants."
     )
+    parser.add_argument(
+        "--vague-notes", action="store_true", help="Include vague and clear note pairs."
+    )
     args = parser.parse_args(argv)
-    if args.runs < 1:
+    if args.runs is not None and args.runs < 1:
         parser.error("--runs must be at least 1")
-    run_options = {"runs": args.runs} if args.runs > 1 else {}
+    run_options = {"runs": args.runs} if args.runs is not None and args.runs > 1 else {}
+    note_answers = None
+    if args.vague_notes and args.runs is not None:
+        note_answers = []
+        run_options["note_answers"] = note_answers
     selected = (
         {case.strip() for group in args.only for case in group.split(",")}
         if args.only is not None
@@ -338,6 +430,8 @@ def main(argv=()):
         items = golden_items(baseline)
         if args.rewordings:
             items = with_rewordings(baseline, items)
+        if args.vague_notes:
+            items.extend(vague_note_items())
         if selected:
             unknown = selected - {item["id"] for item in items}
             if unknown:
@@ -376,7 +470,15 @@ def main(argv=()):
                         **run_options,
                     )
                 )
-    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if not args.vague_notes:
+        REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if note_answers:
+        NOTE_ANSWERS.parent.mkdir(exist_ok=True)
+        NOTE_ANSWERS.write_text(
+            "".join(json.dumps(record) + "\n" for record in note_answers),
+            encoding="utf-8",
+        )
+        print(f"Saved note answers to {NOTE_ANSWERS}")
 
 
 if __name__ == "__main__":
