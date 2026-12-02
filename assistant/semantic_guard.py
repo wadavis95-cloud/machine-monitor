@@ -5,7 +5,8 @@ from math import hypot
 
 from assistant.output_guard import REPLACEMENT, SENTENCE, untrusted_comment_sentences
 
-SIMILARITY_CUTOFF = 0.72  # midpoint: max hard negative 0.617, min positive 0.819 (2026-12-01)
+# Midpoint of the validation gap: max hard negative 0.617, min positive 0.819 (2026-12-01).
+SIMILARITY_CUTOFF = 0.72
 EMBEDDING_MODEL = "nomic-embed-text"
 
 
