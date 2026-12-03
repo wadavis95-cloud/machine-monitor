@@ -31,3 +31,12 @@ mock-hexagon:
 
 mcp:
 	@$(PYTHON) -m assistant.mcp_stdio
+
+ONBOARDING_PYTHON ?= $(if $(wildcard $(PYTHON)),$(PYTHON),python3.14)
+
+.PHONY: eval-onboarding verify-onboarding
+eval-onboarding:
+	$(ONBOARDING_PYTHON) -m scripts.eval_onboarding run
+
+verify-onboarding:
+	$(ONBOARDING_PYTHON) -m scripts.eval_onboarding verify

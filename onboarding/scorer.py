@@ -1,6 +1,7 @@
 """Grade explicit source-field decisions against a separately authored answer key."""
 
 from .equivalence import canonical, equivalent
+from .metrics import mapped_fields
 from .schema import OPTIONAL, REQUIRED
 
 TARGETS = {
@@ -85,8 +86,11 @@ def score(key, prediction, tables=None):
     if unknown := proposed.keys() - expected.keys():
         raise ValueError(f"unknown source fields: {sorted(unknown)}")
     counts = dict.fromkeys(("correct", "unflagged_wrong", "flagged", "missing"), 0)
+    mapped_expected = mapped_proposed = mapped_correct = 0
     errors, grades = [], {}
     for ref, truth in sorted(expected.items()):
+        has_mapping = truth.keys().isdisjoint({"extra", "report"})
+        mapped_expected += has_mapping
         if ref not in proposed:
             grade = "missing"
         else:
@@ -99,12 +103,14 @@ def score(key, prediction, tables=None):
             if item["flagged"]:
                 grade = "flagged"
             else:
+                mapped_proposed += uses.keys().isdisjoint({"extra", "report"})
                 changed = truth.keys() ^ uses.keys()
                 for target in truth.keys() & uses.keys():
                     if not equivalent(ref, target, truth[target], uses[target], tables):
                         changed.add(target)
                 if not changed and ref not in needs_review:
                     grade = "correct"
+                    mapped_correct += has_mapping
                 else:
                     grade = "unflagged_wrong"
                     if wrong_critical_use(
@@ -127,6 +133,9 @@ def score(key, prediction, tables=None):
             exact = canonical(records) == canonical(key["expected_records"])
     return {
         "counts": {"source": total, **counts},
+        "mapped_fields": mapped_fields(
+            mapped_correct, mapped_expected, mapped_proposed
+        ),
         "accuracy": counts["correct"] / total,
         "field_coverage": (total - counts["missing"]) / total,
         "flagged_share": counts["flagged"] / total,
