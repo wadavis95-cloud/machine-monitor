@@ -1,4 +1,4 @@
-"""Run or verify both development baselines, or score KEY.json PREDICTION.json."""
+"""Evaluate the local agent and baselines, verify saved runs, or score KEY PREDICTION."""
 
 import argparse
 import json
@@ -8,7 +8,10 @@ from pathlib import Path
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from onboarding.benchmark import compare_methods, pinned_source
+from onboarding.agent_runs import development, run_series
+from onboarding.agent_verify import verify_development
+from onboarding.benchmark import ROOT, compare_methods, pinned_source
+from onboarding.heldout import run_once
 from onboarding.metrics import display
 from onboarding.readers import load_json, read_source
 from onboarding.scorer import score
@@ -22,20 +25,44 @@ def source_tables(key_path, source):
     return read_source(source) if source else None
 
 
+def report_agent(summary):
+    print("Distinct reply sequences, plans, decisions, scores and errors by dataset")
+    print(json.dumps(summary["variants"], indent=2))
+    if summary.get("model_error") or summary["failed_cases"]:
+        raise ValueError(
+            f"measurement saved with failures: {summary.get('model_error', '')} "
+            f"{summary['failed_cases']}"
+        )
+    print("agent measurement complete")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("inputs", nargs="+", metavar="run|verify|KEY PREDICTION")
+    parser.add_argument("inputs", nargs="+", metavar="COMMAND|KEY PREDICTION")
     parser.add_argument("--source", help="raw export for an ad hoc key")
     args = parser.parse_args()
     try:
         if args.inputs in (["run"], ["verify"]) and not args.source:
             mode = args.inputs[0]
             results = compare_methods(mode)
+            if mode == "verify":
+                verify_development(ROOT)
             for result in results:
                 display(result)
             print(
                 f"{mode} passed: {len(results)} methods, {len(results[0]['cases'])} datasets"
             )
+        elif args.inputs == ["agent"] and not args.source:
+            report_agent(development())
+        elif args.inputs[0] == "heldout" and len(args.inputs) == 2 and not args.source:
+            summary = run_once(
+                Path(args.inputs[1]),
+                ROOT.parents[1],
+                ROOT / "HELDOUT_SHA256.txt",
+                ROOT / "results" / "heldout",
+                lambda cases, path: run_series(cases, path, 1, heldout=True),
+            )
+            report_agent(summary)
         elif len(args.inputs) == 2:
             key, prediction = args.inputs
             result = score(
@@ -43,7 +70,9 @@ def main():
             )
             print(json.dumps(result, indent=2, ensure_ascii=False))
         else:
-            parser.error("expected run, verify, or KEY PREDICTION [--source EXPORT]")
+            parser.error(
+                "expected run, verify, agent, heldout DATA, or KEY PREDICTION [--source EXPORT]"
+            )
     except (OSError, ValueError, KeyError, TypeError, AssertionError) as exc:
         parser.exit(2, f"cannot evaluate: {exc}\n")
 

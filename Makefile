@@ -34,8 +34,11 @@ mcp:
 
 ONBOARDING_PYTHON ?= $(if $(wildcard $(PYTHON)),$(PYTHON),python3.14)
 
-.PHONY: eval-onboarding verify-onboarding
-eval-onboarding:
+.PHONY: eval-onboarding eval-onboarding-baselines verify-onboarding
+eval-onboarding: eval-onboarding-baselines
+	$(ONBOARDING_PYTHON) -m scripts.eval_onboarding agent
+
+eval-onboarding-baselines:
 	$(ONBOARDING_PYTHON) -m scripts.eval_onboarding run
 
 verify-onboarding:
