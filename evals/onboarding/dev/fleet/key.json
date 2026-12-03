@@ -1,0 +1,2978 @@
+{
+  "fields": {
+    "2a8x-bxjm": {
+      "unique_work_order_no": {
+        "work.id": []
+      },
+      "create_date": {
+        "extra": []
+      },
+      "loc_work_order_loc": {
+        "extra": []
+      },
+      "loc_work_order_loc_name": {
+        "extra": []
+      },
+      "work_order_yr": {
+        "extra": []
+      },
+      "work_order_no": {
+        "extra": []
+      },
+      "job_type": {
+        "work.type": []
+      },
+      "eq_equip_no": {
+        "work.machine": []
+      },
+      "work_order_status": {
+        "work.status": [
+          {
+            "op": "translate_code",
+            "codes": {
+              "CLOSED": "closed",
+              "OPEN": "open",
+              "PENDING": "pending",
+              "WORK FINISHED": "work finished"
+            }
+          }
+        ]
+      },
+      "meter_1_reading": {
+        "extra": []
+      },
+      "datetime_out_service": {
+        "extra": []
+      },
+      "datetime_in_service": {
+        "extra": []
+      },
+      "datetime_open": {
+        "work.opened": []
+      },
+      "datetime_first_labor": {
+        "extra": []
+      },
+      "datetime_finished": {
+        "extra": []
+      },
+      "datetime_closed": {
+        "work.closed": []
+      },
+      "datetime_unit_in": {
+        "extra": []
+      },
+      "datetime_due": {
+        "extra": []
+      },
+      "datetime_pm_sched": {
+        "extra": []
+      },
+      "qty_est_hours": {
+        "extra": []
+      },
+      "downtime_hrs_user": {
+        "extra": []
+      },
+      "downtime_hrs_shop": {
+        "extra": []
+      },
+      "warranty": {
+        "extra": []
+      },
+      "pri_priority_code": {
+        "extra": []
+      },
+      "dept_equip_dept": {
+        "extra": []
+      },
+      "dept_equip_dept_name": {
+        "extra": []
+      },
+      "meter_1_life_total": {
+        "extra": []
+      },
+      "eq_parent_equip_no": {
+        "extra": []
+      },
+      "delay_hours": {
+        "extra": []
+      },
+      "labor_hours": {
+        "extra": []
+      },
+      "labor_cost": {
+        "extra": []
+      },
+      "parts_cost": {
+        "extra": []
+      },
+      "comml_cost": {
+        "extra": []
+      },
+      "total_cost": {
+        "extra": []
+      },
+      "reas_reas_for_repair": {
+        "extra": []
+      },
+      "reas_for_repair_desc": {
+        "work.summary": []
+      }
+    }
+  },
+  "critical_fields": [
+    [
+      "2a8x-bxjm",
+      "create_date"
+    ],
+    [
+      "2a8x-bxjm",
+      "eq_equip_no"
+    ],
+    [
+      "2a8x-bxjm",
+      "work_order_status"
+    ],
+    [
+      "2a8x-bxjm",
+      "datetime_out_service"
+    ],
+    [
+      "2a8x-bxjm",
+      "datetime_in_service"
+    ],
+    [
+      "2a8x-bxjm",
+      "datetime_open"
+    ],
+    [
+      "2a8x-bxjm",
+      "datetime_first_labor"
+    ],
+    [
+      "2a8x-bxjm",
+      "datetime_finished"
+    ],
+    [
+      "2a8x-bxjm",
+      "datetime_closed"
+    ],
+    [
+      "2a8x-bxjm",
+      "datetime_unit_in"
+    ],
+    [
+      "2a8x-bxjm",
+      "datetime_due"
+    ],
+    [
+      "2a8x-bxjm",
+      "datetime_pm_sched"
+    ],
+    [
+      "2a8x-bxjm",
+      "eq_parent_equip_no"
+    ]
+  ],
+  "needs_review": [],
+  "expected_records": [
+    {
+      "kind": "work",
+      "id": "2007-2301-3109",
+      "machine": "S11547A",
+      "type": "REPAIR",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-01-01T00:00:00+00:00",
+      "closed": "2008-01-04T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          2
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            2
+          ],
+          "fields": {
+            "create_date": "2008-01-01T00:00:00.000Z",
+            "loc_work_order_loc": "2301",
+            "loc_work_order_loc_name": "WEST FORK",
+            "work_order_yr": "2007",
+            "work_order_no": "3109",
+            "meter_1_reading": "75145",
+            "datetime_out_service": "2008-01-01T00:00:00.000Z",
+            "datetime_in_service": "2008-01-04T00:00:00.000Z",
+            "datetime_first_labor": "2008-01-02T00:00:00.000Z",
+            "datetime_finished": "2008-01-04T00:00:00.000Z",
+            "datetime_unit_in": "2008-01-01T00:00:00.000Z",
+            "datetime_due": "2008-01-04T00:00:00.000Z",
+            "qty_est_hours": "0.3",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0253",
+            "dept_equip_dept_name": "NEIGHBORHOOD OPERATIONS",
+            "meter_1_life_total": "75145",
+            "eq_parent_equip_no": "11547",
+            "delay_hours": "0",
+            "labor_hours": "0.3",
+            "labor_cost": "18.9",
+            "parts_cost": "859.13",
+            "comml_cost": "0",
+            "total_cost": "878.03"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2007-2302-1299",
+      "machine": "S70995",
+      "type": "REPAIR",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-01-01T00:00:00+00:00",
+      "closed": "2008-01-01T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          3
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            3
+          ],
+          "fields": {
+            "create_date": "2008-01-01T00:00:00.000Z",
+            "loc_work_order_loc": "2302",
+            "loc_work_order_loc_name": "NEW HIGHWAY",
+            "work_order_yr": "2007",
+            "work_order_no": "1299",
+            "meter_1_reading": "24401",
+            "datetime_out_service": "2008-01-01T00:00:00.000Z",
+            "datetime_in_service": "2008-01-01T00:00:00.000Z",
+            "datetime_first_labor": "2008-01-01T00:00:00.000Z",
+            "datetime_finished": "2008-01-01T00:00:00.000Z",
+            "datetime_unit_in": "2008-01-01T00:00:00.000Z",
+            "datetime_due": "2008-01-02T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "7.54",
+            "downtime_hrs_shop": "7.54",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "1",
+            "dept_equip_dept": "0252",
+            "dept_equip_dept_name": "TRAFFIC AND ROAD DIV",
+            "meter_1_life_total": "24401",
+            "eq_parent_equip_no": "70995",
+            "delay_hours": "0",
+            "labor_hours": "0.5",
+            "labor_cost": "31.5",
+            "parts_cost": "12.79",
+            "comml_cost": "0",
+            "total_cost": "44.29"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2007-2302-1300",
+      "machine": "S00932",
+      "type": "REPAIR",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-01-01T00:00:00+00:00",
+      "closed": "2008-01-02T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          4
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            4
+          ],
+          "fields": {
+            "create_date": "2008-01-01T00:00:00.000Z",
+            "loc_work_order_loc": "2302",
+            "loc_work_order_loc_name": "NEW HIGHWAY",
+            "work_order_yr": "2007",
+            "work_order_no": "1300",
+            "meter_1_reading": "21104",
+            "datetime_out_service": "2008-01-01T00:00:00.000Z",
+            "datetime_in_service": "2008-01-02T00:00:00.000Z",
+            "datetime_first_labor": "2008-01-02T00:00:00.000Z",
+            "datetime_finished": "2008-01-02T00:00:00.000Z",
+            "datetime_unit_in": "2008-01-01T00:00:00.000Z",
+            "datetime_due": "2008-01-04T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "15.08",
+            "downtime_hrs_shop": "22.58",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0252",
+            "dept_equip_dept_name": "TRAFFIC AND ROAD DIV",
+            "meter_1_life_total": "21104",
+            "eq_parent_equip_no": "00932",
+            "delay_hours": "0",
+            "labor_hours": "0.9",
+            "labor_cost": "56.7",
+            "parts_cost": "32.31",
+            "comml_cost": "0",
+            "total_cost": "89.01"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2007-2302-1301",
+      "machine": "S70947",
+      "type": "REPAIR",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-01-01T00:00:00+00:00",
+      "closed": "2008-01-03T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          5
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            5
+          ],
+          "fields": {
+            "create_date": "2008-01-01T00:00:00.000Z",
+            "loc_work_order_loc": "2302",
+            "loc_work_order_loc_name": "NEW HIGHWAY",
+            "work_order_yr": "2007",
+            "work_order_no": "1301",
+            "meter_1_reading": "66785",
+            "datetime_out_service": "2008-01-01T00:00:00.000Z",
+            "datetime_in_service": "2008-01-03T00:00:00.000Z",
+            "datetime_first_labor": "2008-01-01T00:00:00.000Z",
+            "datetime_finished": "2008-01-03T00:00:00.000Z",
+            "datetime_unit_in": "2008-01-01T00:00:00.000Z",
+            "datetime_due": "2008-01-02T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "23.62",
+            "downtime_hrs_shop": "38.62",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "1",
+            "dept_equip_dept": "0252",
+            "dept_equip_dept_name": "TRAFFIC AND ROAD DIV",
+            "meter_1_life_total": "66785",
+            "eq_parent_equip_no": "70947",
+            "delay_hours": "0",
+            "labor_hours": "0.9",
+            "labor_cost": "56.7",
+            "parts_cost": "31.69",
+            "comml_cost": "0",
+            "total_cost": "88.39"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2007-2302-1302",
+      "machine": "S70932",
+      "type": "REPAIR",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-01-01T00:00:00+00:00",
+      "closed": "2008-01-01T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          6
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            6
+          ],
+          "fields": {
+            "create_date": "2008-01-01T00:00:00.000Z",
+            "loc_work_order_loc": "2302",
+            "loc_work_order_loc_name": "NEW HIGHWAY",
+            "work_order_yr": "2007",
+            "work_order_no": "1302",
+            "meter_1_reading": "50141",
+            "datetime_out_service": "2008-01-01T00:00:00.000Z",
+            "datetime_in_service": "2008-01-01T00:00:00.000Z",
+            "datetime_first_labor": "2008-01-01T00:00:00.000Z",
+            "datetime_finished": "2008-01-01T00:00:00.000Z",
+            "datetime_unit_in": "2008-01-01T00:00:00.000Z",
+            "datetime_due": "2008-01-02T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "6.83",
+            "downtime_hrs_shop": "6.83",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "1",
+            "dept_equip_dept": "0252",
+            "dept_equip_dept_name": "TRAFFIC AND ROAD DIV",
+            "meter_1_life_total": "50141",
+            "eq_parent_equip_no": "70932",
+            "delay_hours": "0",
+            "labor_hours": "0.5",
+            "labor_cost": "31.5",
+            "parts_cost": "25.58",
+            "comml_cost": "0",
+            "total_cost": "57.08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2007-2302-1303",
+      "machine": "S00935",
+      "type": "REPAIR",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-01-01T00:00:00+00:00",
+      "closed": "2008-01-03T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          7
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            7
+          ],
+          "fields": {
+            "create_date": "2008-01-01T00:00:00.000Z",
+            "loc_work_order_loc": "2302",
+            "loc_work_order_loc_name": "NEW HIGHWAY",
+            "work_order_yr": "2007",
+            "work_order_no": "1303",
+            "meter_1_reading": "30840",
+            "datetime_out_service": "2008-01-01T00:00:00.000Z",
+            "datetime_in_service": "2008-01-03T00:00:00.000Z",
+            "datetime_first_labor": "2008-01-01T00:00:00.000Z",
+            "datetime_finished": "2008-01-03T00:00:00.000Z",
+            "datetime_unit_in": "2008-01-01T00:00:00.000Z",
+            "datetime_due": "2008-01-02T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "22.87",
+            "downtime_hrs_shop": "37.87",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "1",
+            "dept_equip_dept": "0252",
+            "dept_equip_dept_name": "TRAFFIC AND ROAD DIV",
+            "meter_1_life_total": "30840",
+            "eq_parent_equip_no": "00935",
+            "delay_hours": "0",
+            "labor_hours": "2",
+            "labor_cost": "126",
+            "parts_cost": "30.11",
+            "comml_cost": "0",
+            "total_cost": "156.11"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2007-2302-1304",
+      "machine": "S80821",
+      "type": "REPAIR",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-01-01T00:00:00+00:00",
+      "closed": "2008-01-01T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          8
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            8
+          ],
+          "fields": {
+            "create_date": "2008-01-01T00:00:00.000Z",
+            "loc_work_order_loc": "2302",
+            "loc_work_order_loc_name": "NEW HIGHWAY",
+            "work_order_yr": "2007",
+            "work_order_no": "1304",
+            "meter_1_reading": "91259",
+            "datetime_out_service": "2008-01-01T00:00:00.000Z",
+            "datetime_in_service": "2008-01-01T00:00:00.000Z",
+            "datetime_first_labor": "2008-01-01T00:00:00.000Z",
+            "datetime_finished": "2008-01-01T00:00:00.000Z",
+            "datetime_unit_in": "2008-01-01T00:00:00.000Z",
+            "datetime_due": "2008-01-02T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "8.04",
+            "downtime_hrs_shop": "7.04",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "1",
+            "dept_equip_dept": "0253",
+            "dept_equip_dept_name": "NEIGHBORHOOD OPERATIONS",
+            "meter_1_life_total": "91259",
+            "eq_parent_equip_no": "80821",
+            "delay_hours": "0",
+            "labor_hours": "2",
+            "labor_cost": "126",
+            "parts_cost": "781.21",
+            "comml_cost": "0",
+            "total_cost": "907.21"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2007-2302-1305",
+      "machine": "40993",
+      "type": "REPAIR",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-01-01T00:00:00+00:00",
+      "closed": "2008-01-01T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          9
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            9
+          ],
+          "fields": {
+            "create_date": "2008-01-01T00:00:00.000Z",
+            "loc_work_order_loc": "2302",
+            "loc_work_order_loc_name": "NEW HIGHWAY",
+            "work_order_yr": "2007",
+            "work_order_no": "1305",
+            "meter_1_reading": "19715",
+            "datetime_out_service": "2008-01-01T00:00:00.000Z",
+            "datetime_in_service": "2008-01-01T00:00:00.000Z",
+            "datetime_first_labor": "2008-01-01T00:00:00.000Z",
+            "datetime_finished": "2008-01-01T00:00:00.000Z",
+            "datetime_unit_in": "2008-01-01T00:00:00.000Z",
+            "datetime_due": "2008-01-02T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "7.05",
+            "downtime_hrs_shop": "7.05",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "1",
+            "dept_equip_dept": "0252",
+            "dept_equip_dept_name": "TRAFFIC AND ROAD DIV",
+            "meter_1_life_total": "19715",
+            "eq_parent_equip_no": "40993",
+            "delay_hours": "0",
+            "labor_hours": "0.8",
+            "labor_cost": "50.4",
+            "parts_cost": "194.74",
+            "comml_cost": "0",
+            "total_cost": "245.14"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2008-2201-1000",
+      "machine": "S00341",
+      "type": "PM",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-10-10T00:00:00+00:00",
+      "closed": "2008-10-13T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          10
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            10
+          ],
+          "fields": {
+            "create_date": "2008-10-10T00:00:00.000Z",
+            "loc_work_order_loc": "2201",
+            "loc_work_order_loc_name": "POLICE DISTRICT 1",
+            "work_order_yr": "2008",
+            "work_order_no": "1000",
+            "meter_1_reading": "84030",
+            "datetime_out_service": "2008-10-10T00:00:00.000Z",
+            "datetime_in_service": "2008-10-13T00:00:00.000Z",
+            "datetime_first_labor": "2008-10-10T00:00:00.000Z",
+            "datetime_finished": "2008-10-13T00:00:00.000Z",
+            "datetime_unit_in": "2008-10-10T00:00:00.000Z",
+            "datetime_due": "2008-10-13T00:00:00.000Z",
+            "datetime_pm_sched": "2008-10-14T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "68.95",
+            "downtime_hrs_shop": "10.33",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "84030",
+            "eq_parent_equip_no": "00341",
+            "delay_hours": "0",
+            "labor_hours": "1",
+            "labor_cost": "63",
+            "parts_cost": "13.34",
+            "comml_cost": "0",
+            "total_cost": "76.34"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2008-2201-1002",
+      "machine": "S07179",
+      "type": "PM",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-10-13T00:00:00+00:00",
+      "closed": "2008-10-13T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          11
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            11
+          ],
+          "fields": {
+            "create_date": "2008-10-13T00:00:00.000Z",
+            "loc_work_order_loc": "2201",
+            "loc_work_order_loc_name": "POLICE DISTRICT 1",
+            "work_order_yr": "2008",
+            "work_order_no": "1002",
+            "meter_1_reading": "44530",
+            "datetime_out_service": "2008-10-13T00:00:00.000Z",
+            "datetime_in_service": "2008-10-13T00:00:00.000Z",
+            "datetime_first_labor": "2008-10-13T00:00:00.000Z",
+            "datetime_finished": "2008-10-13T00:00:00.000Z",
+            "datetime_unit_in": "2008-10-13T00:00:00.000Z",
+            "datetime_due": "2008-10-16T00:00:00.000Z",
+            "datetime_pm_sched": "2009-01-24T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "1.02",
+            "downtime_hrs_shop": "14.4",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "44530",
+            "eq_parent_equip_no": "07179",
+            "delay_hours": "0",
+            "labor_hours": "0.5",
+            "labor_cost": "31.5",
+            "parts_cost": "14.95",
+            "comml_cost": "0",
+            "total_cost": "46.45"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2008-2201-1004",
+      "machine": "S03300",
+      "type": "PM",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-10-13T00:00:00+00:00",
+      "closed": "2008-10-14T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          12
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            12
+          ],
+          "fields": {
+            "create_date": "2008-10-13T00:00:00.000Z",
+            "loc_work_order_loc": "2201",
+            "loc_work_order_loc_name": "POLICE DISTRICT 1",
+            "work_order_yr": "2008",
+            "work_order_no": "1004",
+            "meter_1_reading": "62100",
+            "datetime_out_service": "2008-10-13T00:00:00.000Z",
+            "datetime_in_service": "2008-10-14T00:00:00.000Z",
+            "datetime_first_labor": "2008-10-13T00:00:00.000Z",
+            "datetime_finished": "2008-10-14T00:00:00.000Z",
+            "datetime_unit_in": "2008-10-13T00:00:00.000Z",
+            "datetime_due": "2008-10-16T00:00:00.000Z",
+            "datetime_pm_sched": "2008-11-08T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "23.62",
+            "downtime_hrs_shop": "13",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "62100",
+            "eq_parent_equip_no": "03300",
+            "delay_hours": "0",
+            "labor_hours": "1",
+            "labor_cost": "63",
+            "parts_cost": "18.07",
+            "comml_cost": "0",
+            "total_cost": "81.07"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2008-2201-1006",
+      "machine": "S03347",
+      "type": "PM",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-10-14T00:00:00+00:00",
+      "closed": "2008-10-14T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          13
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            13
+          ],
+          "fields": {
+            "create_date": "2008-10-14T00:00:00.000Z",
+            "loc_work_order_loc": "2201",
+            "loc_work_order_loc_name": "POLICE DISTRICT 1",
+            "work_order_yr": "2008",
+            "work_order_no": "1006",
+            "meter_1_reading": "79210",
+            "datetime_out_service": "2008-10-14T00:00:00.000Z",
+            "datetime_in_service": "2008-10-14T00:00:00.000Z",
+            "datetime_first_labor": "2008-10-14T00:00:00.000Z",
+            "datetime_finished": "2008-10-14T00:00:00.000Z",
+            "datetime_unit_in": "2008-10-14T00:00:00.000Z",
+            "datetime_due": "2008-10-17T00:00:00.000Z",
+            "datetime_pm_sched": "2008-11-25T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "2.22",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "79210",
+            "eq_parent_equip_no": "03347",
+            "delay_hours": "0",
+            "labor_hours": "1.4",
+            "labor_cost": "88.2",
+            "parts_cost": "31.75",
+            "comml_cost": "0",
+            "total_cost": "119.95"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2008-2201-1007",
+      "machine": "S04302",
+      "type": "PM",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-10-14T00:00:00+00:00",
+      "closed": "2008-10-16T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          14
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            14
+          ],
+          "fields": {
+            "create_date": "2008-10-14T00:00:00.000Z",
+            "loc_work_order_loc": "2201",
+            "loc_work_order_loc_name": "POLICE DISTRICT 1",
+            "work_order_yr": "2008",
+            "work_order_no": "1007",
+            "meter_1_reading": "97055",
+            "datetime_out_service": "2008-10-14T00:00:00.000Z",
+            "datetime_in_service": "2008-10-16T00:00:00.000Z",
+            "datetime_first_labor": "2008-10-16T00:00:00.000Z",
+            "datetime_finished": "2008-10-16T00:00:00.000Z",
+            "datetime_unit_in": "2008-10-14T00:00:00.000Z",
+            "datetime_due": "2008-10-17T00:00:00.000Z",
+            "datetime_pm_sched": "2008-12-04T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "21.98",
+            "downtime_hrs_shop": "19.88",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "97055",
+            "eq_parent_equip_no": "04302",
+            "delay_hours": "0",
+            "labor_hours": "1.4",
+            "labor_cost": "88.2",
+            "parts_cost": "31.75",
+            "comml_cost": "0",
+            "total_cost": "119.95"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2008-2201-1010",
+      "machine": "S05136",
+      "type": "PM",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-10-15T00:00:00+00:00",
+      "closed": "2008-10-15T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          15
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            15
+          ],
+          "fields": {
+            "create_date": "2008-10-15T00:00:00.000Z",
+            "loc_work_order_loc": "2201",
+            "loc_work_order_loc_name": "POLICE DISTRICT 1",
+            "work_order_yr": "2008",
+            "work_order_no": "1010",
+            "meter_1_reading": "21365",
+            "datetime_out_service": "2008-10-15T00:00:00.000Z",
+            "datetime_in_service": "2008-10-15T00:00:00.000Z",
+            "datetime_first_labor": "2008-10-15T00:00:00.000Z",
+            "datetime_finished": "2008-10-15T00:00:00.000Z",
+            "datetime_unit_in": "2008-10-15T00:00:00.000Z",
+            "datetime_due": "2008-10-18T00:00:00.000Z",
+            "datetime_pm_sched": "2008-10-10T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "2.33",
+            "downtime_hrs_shop": "15.75",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "21365",
+            "eq_parent_equip_no": "S05136",
+            "delay_hours": "0",
+            "labor_hours": "1.4",
+            "labor_cost": "88.2",
+            "parts_cost": "23.98",
+            "comml_cost": "0",
+            "total_cost": "112.18"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2008-2201-1011",
+      "machine": "S98200",
+      "type": "PM",
+      "status": "closed",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2008-10-15T00:00:00+00:00",
+      "closed": "2008-10-16T00:00:00+00:00",
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          16
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            16
+          ],
+          "fields": {
+            "create_date": "2008-10-15T00:00:00.000Z",
+            "loc_work_order_loc": "2201",
+            "loc_work_order_loc_name": "POLICE DISTRICT 1",
+            "work_order_yr": "2008",
+            "work_order_no": "1011",
+            "meter_1_reading": "48430",
+            "datetime_out_service": "2008-10-15T00:00:00.000Z",
+            "datetime_in_service": "2008-10-16T00:00:00.000Z",
+            "datetime_first_labor": "2008-10-15T00:00:00.000Z",
+            "datetime_finished": "2008-10-16T00:00:00.000Z",
+            "datetime_unit_in": "2008-10-15T00:00:00.000Z",
+            "datetime_due": "2008-10-18T00:00:00.000Z",
+            "datetime_pm_sched": "2008-10-15T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "22.97",
+            "downtime_hrs_shop": "12.38",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "48430",
+            "eq_parent_equip_no": "98200",
+            "delay_hours": "0",
+            "labor_hours": "0.5",
+            "labor_cost": "31.5",
+            "parts_cost": "13.56",
+            "comml_cost": "0",
+            "total_cost": "45.06"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2021-2202-461",
+      "machine": "20308",
+      "type": "REPAIR",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2021-10-05T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          17
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            17
+          ],
+          "fields": {
+            "create_date": "2021-10-05T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2021",
+            "work_order_no": "461",
+            "meter_1_reading": "5913",
+            "datetime_out_service": "2021-10-05T00:00:00.000Z",
+            "datetime_in_service": "2021-10-14T00:00:00.000Z",
+            "datetime_first_labor": "2021-10-05T00:00:00.000Z",
+            "datetime_unit_in": "2021-10-05T00:00:00.000Z",
+            "datetime_due": "2021-10-08T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "215.73",
+            "downtime_hrs_shop": "167.73",
+            "warranty": "YES",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "5913",
+            "eq_parent_equip_no": "20308",
+            "delay_hours": "0",
+            "labor_hours": "2",
+            "labor_cost": "180",
+            "parts_cost": "104.85",
+            "comml_cost": "0",
+            "total_cost": "284.85"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2021-2202-520",
+      "machine": "17345",
+      "type": "REPAIR",
+      "status": "open",
+      "summary": "ROAD CALL-TARGET",
+      "opened": "2021-11-03T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          18
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            18
+          ],
+          "fields": {
+            "create_date": "2021-11-03T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2021",
+            "work_order_no": "520",
+            "meter_1_reading": "53826",
+            "datetime_out_service": "2021-11-03T00:00:00.000Z",
+            "datetime_in_service": "2021-11-03T00:00:00.000Z",
+            "datetime_first_labor": "2021-11-03T00:00:00.000Z",
+            "datetime_unit_in": "2021-11-03T00:00:00.000Z",
+            "datetime_due": "2021-11-06T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "5.55",
+            "downtime_hrs_shop": "5.55",
+            "warranty": "YES",
+            "reas_reas_for_repair": "R",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "53826",
+            "eq_parent_equip_no": "17345",
+            "delay_hours": "0",
+            "labor_hours": "2.8",
+            "labor_cost": "252",
+            "parts_cost": "168.78",
+            "comml_cost": "4",
+            "total_cost": "424.78"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2021-2202-542",
+      "machine": "16332",
+      "type": "REPAIR",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2021-11-18T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          19
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            19
+          ],
+          "fields": {
+            "create_date": "2021-11-18T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2021",
+            "work_order_no": "542",
+            "meter_1_reading": "154321",
+            "datetime_out_service": "2021-11-18T00:00:00.000Z",
+            "datetime_first_labor": "2021-11-19T00:00:00.000Z",
+            "datetime_unit_in": "2021-11-18T00:00:00.000Z",
+            "datetime_due": "2021-11-21T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "66",
+            "downtime_hrs_shop": "18",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "154321",
+            "eq_parent_equip_no": "16332",
+            "delay_hours": "0",
+            "labor_hours": "8.6",
+            "labor_cost": "781",
+            "parts_cost": "806.09",
+            "comml_cost": "4",
+            "total_cost": "1591.09"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2021-2202-551",
+      "machine": "16338",
+      "type": "REPAIR",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2021-11-29T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          20
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            20
+          ],
+          "fields": {
+            "create_date": "2021-11-29T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2021",
+            "work_order_no": "551",
+            "meter_1_reading": "130801",
+            "datetime_out_service": "2021-11-29T00:00:00.000Z",
+            "datetime_in_service": "2021-11-29T00:00:00.000Z",
+            "datetime_first_labor": "2021-11-29T00:00:00.000Z",
+            "datetime_unit_in": "2021-11-29T00:00:00.000Z",
+            "datetime_due": "2021-12-02T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "0.1",
+            "downtime_hrs_shop": "0.1",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "130801",
+            "eq_parent_equip_no": "16338",
+            "delay_hours": "0",
+            "labor_hours": "1",
+            "labor_cost": "90",
+            "parts_cost": "58.64",
+            "comml_cost": "0",
+            "total_cost": "148.64"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2021-2202-580",
+      "machine": "16338",
+      "type": "REPAIR",
+      "status": "open",
+      "summary": "DAMAGE IN OPERATION (NON TARGE",
+      "opened": "2021-12-17T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          21
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            21
+          ],
+          "fields": {
+            "create_date": "2021-12-17T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2021",
+            "work_order_no": "580",
+            "meter_1_reading": "132072",
+            "datetime_out_service": "2021-12-17T00:00:00.000Z",
+            "datetime_in_service": "2021-12-17T00:00:00.000Z",
+            "datetime_first_labor": "2021-12-17T00:00:00.000Z",
+            "datetime_unit_in": "2021-12-17T00:00:00.000Z",
+            "datetime_due": "2021-12-20T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "1.93",
+            "downtime_hrs_shop": "1.93",
+            "warranty": "NO",
+            "reas_reas_for_repair": "D",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "132072",
+            "eq_parent_equip_no": "16338",
+            "delay_hours": "0",
+            "labor_hours": "1",
+            "labor_cost": "90",
+            "parts_cost": "168.78",
+            "comml_cost": "4",
+            "total_cost": "262.78"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2021-2202-582",
+      "machine": "17323",
+      "type": "REPAIR",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2021-12-20T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          22
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            22
+          ],
+          "fields": {
+            "create_date": "2021-12-20T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2021",
+            "work_order_no": "582",
+            "meter_1_reading": "106595",
+            "datetime_out_service": "2021-12-20T00:00:00.000Z",
+            "datetime_in_service": "2021-12-21T00:00:00.000Z",
+            "datetime_first_labor": "2021-12-20T00:00:00.000Z",
+            "datetime_unit_in": "2021-12-20T00:00:00.000Z",
+            "datetime_due": "2021-12-23T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "23.37",
+            "downtime_hrs_shop": "23.35",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "106595",
+            "eq_parent_equip_no": "17323",
+            "delay_hours": "0",
+            "labor_hours": "9.9",
+            "labor_cost": "891",
+            "parts_cost": "1026.04",
+            "comml_cost": "4",
+            "total_cost": "1921.04"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2021-2203-4",
+      "machine": "X0222",
+      "type": "REPAIR",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2021-01-04T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          23
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            23
+          ],
+          "fields": {
+            "create_date": "2021-01-04T00:00:00.000Z",
+            "loc_work_order_loc": "2203",
+            "loc_work_order_loc_name": "POLICE DISTRICT 3",
+            "work_order_yr": "2021",
+            "work_order_no": "4",
+            "meter_1_reading": "1",
+            "datetime_out_service": "2021-01-04T00:00:00.000Z",
+            "datetime_first_labor": "2021-03-23T00:00:00.000Z",
+            "datetime_unit_in": "2021-01-04T00:00:00.000Z",
+            "datetime_due": "2021-01-07T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "1",
+            "eq_parent_equip_no": "X0222",
+            "delay_hours": "0",
+            "labor_hours": "0.3",
+            "labor_cost": "27",
+            "parts_cost": "197.2",
+            "comml_cost": "0",
+            "total_cost": "224.2"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-2201-249",
+      "machine": "42491",
+      "type": "REPAIR",
+      "status": "work finished",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2022-04-14T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          24
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            24
+          ],
+          "fields": {
+            "create_date": "2022-04-14T00:00:00.000Z",
+            "loc_work_order_loc": "2201",
+            "loc_work_order_loc_name": "POLICE DISTRICT 1",
+            "work_order_yr": "2022",
+            "work_order_no": "249",
+            "meter_1_reading": "54880",
+            "datetime_out_service": "2022-04-14T00:00:00.000Z",
+            "datetime_in_service": "2022-05-19T00:00:00.000Z",
+            "datetime_first_labor": "2022-04-27T00:00:00.000Z",
+            "datetime_finished": "2023-07-11T00:00:00.000Z",
+            "datetime_unit_in": "2022-04-14T00:00:00.000Z",
+            "datetime_due": "2022-04-17T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "836.85",
+            "downtime_hrs_shop": "596.85",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "54880",
+            "eq_parent_equip_no": "42491",
+            "delay_hours": "0",
+            "labor_hours": "7.5",
+            "labor_cost": "675",
+            "parts_cost": "789.97",
+            "comml_cost": "42.75",
+            "total_cost": "1507.72"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-3902-1136",
+      "machine": "93870",
+      "type": "PM",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2022-09-08T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          26
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            26
+          ],
+          "fields": {
+            "create_date": "2022-09-08T00:00:00.000Z",
+            "loc_work_order_loc": "3902",
+            "loc_work_order_loc_name": "MSD-GALBRAITH",
+            "work_order_yr": "2022",
+            "work_order_no": "1136",
+            "meter_1_reading": "1998",
+            "datetime_out_service": "2022-09-08T00:00:00.000Z",
+            "datetime_unit_in": "2022-09-08T00:00:00.000Z",
+            "datetime_due": "2022-09-11T00:00:00.000Z",
+            "datetime_pm_sched": "2022-10-11T00:00:00.000Z",
+            "qty_est_hours": "0.6",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0400",
+            "dept_equip_dept_name": "M.S.D.",
+            "meter_1_life_total": "1998",
+            "eq_parent_equip_no": "93870",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "0"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4100-18",
+      "machine": "1037073",
+      "type": "REPAIR",
+      "status": "work finished",
+      "summary": "MANAGEMENT REQUEST-NON TARGET",
+      "opened": "2022-07-20T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          27
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            27
+          ],
+          "fields": {
+            "create_date": "2022-07-20T00:00:00.000Z",
+            "loc_work_order_loc": "4100",
+            "loc_work_order_loc_name": "MAIN OFFICE",
+            "work_order_yr": "2022",
+            "work_order_no": "18",
+            "meter_1_reading": "0",
+            "datetime_out_service": "2022-06-01T00:00:00.000Z",
+            "datetime_in_service": "2022-08-31T00:00:00.000Z",
+            "datetime_finished": "2022-08-31T00:00:00.000Z",
+            "datetime_unit_in": "2022-06-01T00:00:00.000Z",
+            "datetime_due": "2022-06-04T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "1562.48",
+            "downtime_hrs_shop": "1562.48",
+            "warranty": "NO",
+            "reas_reas_for_repair": "Q",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0190",
+            "dept_equip_dept_name": "RECREATION",
+            "meter_1_life_total": "798",
+            "eq_parent_equip_no": "1037073",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "0",
+            "comml_cost": "2275.44",
+            "total_cost": "2275.44"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4100-19",
+      "machine": "1034687",
+      "type": "REPAIR",
+      "status": "work finished",
+      "summary": "MANAGEMENT REQUEST-NON TARGET",
+      "opened": "2022-07-20T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          28
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            28
+          ],
+          "fields": {
+            "create_date": "2022-07-20T00:00:00.000Z",
+            "loc_work_order_loc": "4100",
+            "loc_work_order_loc_name": "MAIN OFFICE",
+            "work_order_yr": "2022",
+            "work_order_no": "19",
+            "meter_1_reading": "0",
+            "datetime_out_service": "2022-06-01T00:00:00.000Z",
+            "datetime_in_service": "2022-09-22T00:00:00.000Z",
+            "datetime_finished": "2022-09-22T00:00:00.000Z",
+            "datetime_unit_in": "2022-06-01T00:00:00.000Z",
+            "datetime_due": "2022-06-04T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "1939.83",
+            "downtime_hrs_shop": "1939.83",
+            "warranty": "NO",
+            "reas_reas_for_repair": "Q",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0190",
+            "dept_equip_dept_name": "RECREATION",
+            "meter_1_life_total": "0",
+            "eq_parent_equip_no": "1034687",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "0",
+            "comml_cost": "2202.48",
+            "total_cost": "2202.48"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4110-1163",
+      "machine": "71870",
+      "type": "PM",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2022-05-03T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          29
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            29
+          ],
+          "fields": {
+            "create_date": "2022-05-03T00:00:00.000Z",
+            "loc_work_order_loc": "4110",
+            "loc_work_order_loc_name": "SPECIALIZED EQUIPMENT",
+            "work_order_yr": "2022",
+            "work_order_no": "1163",
+            "meter_1_reading": "5460",
+            "datetime_out_service": "2022-05-03T00:00:00.000Z",
+            "datetime_unit_in": "2022-05-03T00:00:00.000Z",
+            "datetime_due": "2022-05-06T00:00:00.000Z",
+            "datetime_pm_sched": "2021-02-11T00:00:00.000Z",
+            "qty_est_hours": "1.2",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0252",
+            "dept_equip_dept_name": "TRAFFIC AND ROAD DIV",
+            "meter_1_life_total": "5460",
+            "eq_parent_equip_no": "71870",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "231.94",
+            "comml_cost": "0",
+            "total_cost": "231.94"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4110-2258",
+      "machine": "75870",
+      "type": "PM",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2022-09-06T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          30
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            30
+          ],
+          "fields": {
+            "create_date": "2022-09-06T00:00:00.000Z",
+            "loc_work_order_loc": "4110",
+            "loc_work_order_loc_name": "SPECIALIZED EQUIPMENT",
+            "work_order_yr": "2022",
+            "work_order_no": "2258",
+            "meter_1_reading": "538",
+            "datetime_out_service": "2022-09-06T00:00:00.000Z",
+            "datetime_unit_in": "2022-09-06T00:00:00.000Z",
+            "datetime_due": "2022-09-09T00:00:00.000Z",
+            "datetime_pm_sched": "2022-07-11T00:00:00.000Z",
+            "qty_est_hours": "3",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0190",
+            "dept_equip_dept_name": "RECREATION",
+            "meter_1_life_total": "538",
+            "eq_parent_equip_no": "75870",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "759.07",
+            "comml_cost": "0",
+            "total_cost": "759.07"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4110-2260",
+      "machine": "95871",
+      "type": "PM",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2022-09-06T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          31
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            31
+          ],
+          "fields": {
+            "create_date": "2022-09-06T00:00:00.000Z",
+            "loc_work_order_loc": "4110",
+            "loc_work_order_loc_name": "SPECIALIZED EQUIPMENT",
+            "work_order_yr": "2022",
+            "work_order_no": "2260",
+            "meter_1_reading": "1115",
+            "datetime_out_service": "2022-09-06T00:00:00.000Z",
+            "datetime_unit_in": "2022-09-06T00:00:00.000Z",
+            "datetime_due": "2022-09-09T00:00:00.000Z",
+            "datetime_pm_sched": "2022-06-27T00:00:00.000Z",
+            "qty_est_hours": "3",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0190",
+            "dept_equip_dept_name": "RECREATION",
+            "meter_1_life_total": "1115",
+            "eq_parent_equip_no": "95871",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "430.33",
+            "comml_cost": "0",
+            "total_cost": "430.33"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4110-2318",
+      "machine": "12810",
+      "type": "PM",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2022-09-15T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          32
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            32
+          ],
+          "fields": {
+            "create_date": "2022-09-15T00:00:00.000Z",
+            "loc_work_order_loc": "4110",
+            "loc_work_order_loc_name": "SPECIALIZED EQUIPMENT",
+            "work_order_yr": "2022",
+            "work_order_no": "2318",
+            "meter_1_reading": "950",
+            "datetime_out_service": "2022-09-15T00:00:00.000Z",
+            "datetime_unit_in": "2022-09-15T00:00:00.000Z",
+            "datetime_due": "2022-09-18T00:00:00.000Z",
+            "datetime_pm_sched": "2022-07-14T00:00:00.000Z",
+            "qty_est_hours": "0.7",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "2441",
+            "dept_equip_dept_name": "FLEET SERVICES",
+            "meter_1_life_total": "950",
+            "eq_parent_equip_no": "12810",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "0"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4110-2653",
+      "machine": "50951",
+      "type": "PM",
+      "status": "work finished",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2022-10-29T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          33
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            33
+          ],
+          "fields": {
+            "create_date": "2022-10-29T00:00:00.000Z",
+            "loc_work_order_loc": "4110",
+            "loc_work_order_loc_name": "SPECIALIZED EQUIPMENT",
+            "work_order_yr": "2022",
+            "work_order_no": "2653",
+            "meter_1_reading": "33654",
+            "datetime_out_service": "2022-10-29T00:00:00.000Z",
+            "datetime_in_service": "2023-01-18T00:00:00.000Z",
+            "datetime_first_labor": "2022-10-30T00:00:00.000Z",
+            "datetime_finished": "2023-01-18T00:00:00.000Z",
+            "datetime_unit_in": "2022-10-29T00:00:00.000Z",
+            "datetime_due": "2022-10-29T00:00:00.000Z",
+            "datetime_pm_sched": "2022-09-08T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "324.97",
+            "downtime_hrs_shop": "324.62",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "2",
+            "dept_equip_dept": "0252",
+            "dept_equip_dept_name": "TRAFFIC AND ROAD DIV",
+            "meter_1_life_total": "33654",
+            "eq_parent_equip_no": "50951",
+            "delay_hours": "0",
+            "labor_hours": "9.5",
+            "labor_cost": "1263.6",
+            "parts_cost": "2080.76",
+            "comml_cost": "0",
+            "total_cost": "3344.36"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4110-3003",
+      "machine": "74770",
+      "type": "PM",
+      "status": "open",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2022-12-21T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          34
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            34
+          ],
+          "fields": {
+            "create_date": "2022-12-21T00:00:00.000Z",
+            "loc_work_order_loc": "4110",
+            "loc_work_order_loc_name": "SPECIALIZED EQUIPMENT",
+            "work_order_yr": "2022",
+            "work_order_no": "3003",
+            "meter_1_reading": "0",
+            "datetime_out_service": "2022-12-21T00:00:00.000Z",
+            "datetime_first_labor": "2022-12-21T00:00:00.000Z",
+            "datetime_unit_in": "2022-12-21T00:00:00.000Z",
+            "datetime_due": "2022-12-24T00:00:00.000Z",
+            "datetime_pm_sched": "2022-11-19T00:00:00.000Z",
+            "qty_est_hours": "0.7",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0260",
+            "dept_equip_dept_name": "HEALTH",
+            "meter_1_life_total": "0",
+            "eq_parent_equip_no": "74770",
+            "delay_hours": "0",
+            "labor_hours": "0.7",
+            "labor_cost": "72.8",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "72.8"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4120-137",
+      "machine": "42848",
+      "type": "REPAIR",
+      "status": "work finished",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2022-10-10T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          35
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            35
+          ],
+          "fields": {
+            "create_date": "2022-10-10T00:00:00.000Z",
+            "loc_work_order_loc": "4120",
+            "loc_work_order_loc_name": "HEAVY DUTY SHOP",
+            "work_order_yr": "2022",
+            "work_order_no": "137",
+            "meter_1_reading": "1959",
+            "datetime_out_service": "2022-10-10T00:00:00.000Z",
+            "datetime_in_service": "2023-03-10T00:00:00.000Z",
+            "datetime_finished": "2023-06-14T00:00:00.000Z",
+            "datetime_unit_in": "2022-10-10T00:00:00.000Z",
+            "datetime_due": "2022-10-13T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "2613.7",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0200",
+            "dept_equip_dept_name": "PARK DEPARTMENT",
+            "meter_1_life_total": "1959",
+            "eq_parent_equip_no": "42848",
+            "delay_hours": "2613.34",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "5355.24",
+            "comml_cost": "0",
+            "total_cost": "5355.24"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4120-77",
+      "machine": "50458",
+      "type": "REPAIR",
+      "status": "work finished",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2022-07-12T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          36
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            36
+          ],
+          "fields": {
+            "create_date": "2022-07-12T00:00:00.000Z",
+            "loc_work_order_loc": "4120",
+            "loc_work_order_loc_name": "HEAVY DUTY SHOP",
+            "work_order_yr": "2022",
+            "work_order_no": "77",
+            "meter_1_reading": "73620",
+            "datetime_out_service": "2022-07-12T00:00:00.000Z",
+            "datetime_in_service": "2023-03-01T00:00:00.000Z",
+            "datetime_finished": "2023-03-01T00:00:00.000Z",
+            "datetime_unit_in": "2022-07-12T00:00:00.000Z",
+            "datetime_due": "2022-07-15T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "3825.17",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0200",
+            "dept_equip_dept_name": "PARK DEPARTMENT",
+            "meter_1_life_total": "73620",
+            "eq_parent_equip_no": "50458",
+            "delay_hours": "960.31",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "4354.21",
+            "comml_cost": "0",
+            "total_cost": "4354.21"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4121-171",
+      "machine": "18308",
+      "type": "REPAIR",
+      "status": "work finished",
+      "summary": "ACCIDENT (NON TARGET)",
+      "opened": "2022-04-18T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          37
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            37
+          ],
+          "fields": {
+            "create_date": "2022-04-18T00:00:00.000Z",
+            "loc_work_order_loc": "4121",
+            "loc_work_order_loc_name": "BODY/PAINT/GLASS SP.",
+            "work_order_yr": "2022",
+            "work_order_no": "171",
+            "meter_1_reading": "47928",
+            "datetime_out_service": "2022-04-18T00:00:00.000Z",
+            "datetime_in_service": "2023-06-27T00:00:00.000Z",
+            "datetime_first_labor": "2022-04-18T00:00:00.000Z",
+            "datetime_finished": "2023-06-27T00:00:00.000Z",
+            "datetime_unit_in": "2022-04-18T00:00:00.000Z",
+            "datetime_due": "2022-04-21T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "8461.28",
+            "downtime_hrs_shop": "6054.37",
+            "warranty": "YES",
+            "reas_reas_for_repair": "A",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "47928",
+            "eq_parent_equip_no": "18308",
+            "delay_hours": "7398.13",
+            "labor_hours": "6",
+            "labor_cost": "300",
+            "parts_cost": "0",
+            "comml_cost": "4887.21",
+            "total_cost": "5187.21"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2022-4121-190",
+      "machine": "20319",
+      "type": "REPAIR",
+      "status": "work finished",
+      "summary": "ACCIDENT (NON TARGET)",
+      "opened": "2022-05-02T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          38
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            38
+          ],
+          "fields": {
+            "create_date": "2022-05-02T00:00:00.000Z",
+            "loc_work_order_loc": "4121",
+            "loc_work_order_loc_name": "BODY/PAINT/GLASS SP.",
+            "work_order_yr": "2022",
+            "work_order_no": "190",
+            "meter_1_reading": "11626",
+            "datetime_out_service": "2022-05-02T00:00:00.000Z",
+            "datetime_in_service": "2023-07-19T00:00:00.000Z",
+            "datetime_first_labor": "2022-05-02T00:00:00.000Z",
+            "datetime_finished": "2023-07-19T00:00:00.000Z",
+            "datetime_unit_in": "2022-05-02T00:00:00.000Z",
+            "datetime_due": "2022-05-05T00:00:00.000Z",
+            "qty_est_hours": "0",
+            "downtime_hrs_user": "8621.24",
+            "downtime_hrs_shop": "6108.86",
+            "warranty": "YES",
+            "reas_reas_for_repair": "A",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "11626",
+            "eq_parent_equip_no": "20319",
+            "delay_hours": "7603",
+            "labor_hours": "0.5",
+            "labor_cost": "25",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "25"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2201-375",
+      "machine": "15335",
+      "type": "PM",
+      "status": "work finished",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-07-12T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          39
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            39
+          ],
+          "fields": {
+            "create_date": "2023-07-12T00:00:00.000Z",
+            "loc_work_order_loc": "2201",
+            "loc_work_order_loc_name": "POLICE DISTRICT 1",
+            "work_order_yr": "2023",
+            "work_order_no": "375",
+            "meter_1_reading": "77555",
+            "datetime_out_service": "2023-07-12T00:00:00.000Z",
+            "datetime_in_service": "2023-07-20T00:00:00.000Z",
+            "datetime_first_labor": "2023-07-14T00:00:00.000Z",
+            "datetime_finished": "2023-07-20T00:00:00.000Z",
+            "datetime_unit_in": "2023-07-12T00:00:00.000Z",
+            "datetime_due": "2023-07-15T00:00:00.000Z",
+            "datetime_pm_sched": "2023-07-27T00:00:00.000Z",
+            "qty_est_hours": "1",
+            "downtime_hrs_user": "192.55",
+            "downtime_hrs_shop": "144.55",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "77555",
+            "eq_parent_equip_no": "15335",
+            "delay_hours": "0",
+            "labor_hours": "1",
+            "labor_cost": "110",
+            "parts_cost": "46.38",
+            "comml_cost": "0",
+            "total_cost": "156.38"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2202-216",
+      "machine": "15317",
+      "type": "PM",
+      "status": "work finished",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-06-13T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          40
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            40
+          ],
+          "fields": {
+            "create_date": "2023-06-13T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2023",
+            "work_order_no": "216",
+            "meter_1_reading": "172095",
+            "datetime_out_service": "2023-06-13T00:00:00.000Z",
+            "datetime_in_service": "2023-06-14T00:00:00.000Z",
+            "datetime_first_labor": "2023-06-13T00:00:00.000Z",
+            "datetime_finished": "2023-06-14T00:00:00.000Z",
+            "datetime_unit_in": "2023-06-13T00:00:00.000Z",
+            "datetime_due": "2023-06-16T00:00:00.000Z",
+            "datetime_pm_sched": "2023-09-08T00:00:00.000Z",
+            "qty_est_hours": "1",
+            "downtime_hrs_user": "23.82",
+            "downtime_hrs_shop": "23.82",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "172095",
+            "eq_parent_equip_no": "15317",
+            "delay_hours": "0",
+            "labor_hours": "1",
+            "labor_cost": "104",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "104"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2202-238",
+      "machine": "18309",
+      "type": "PM",
+      "status": "work finished",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-06-28T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          41
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            41
+          ],
+          "fields": {
+            "create_date": "2023-06-28T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2023",
+            "work_order_no": "238",
+            "meter_1_reading": "113055",
+            "datetime_out_service": "2023-06-28T00:00:00.000Z",
+            "datetime_in_service": "2023-06-29T00:00:00.000Z",
+            "datetime_first_labor": "2023-06-29T00:00:00.000Z",
+            "datetime_finished": "2023-06-29T00:00:00.000Z",
+            "datetime_unit_in": "2023-06-28T00:00:00.000Z",
+            "datetime_due": "2023-07-01T00:00:00.000Z",
+            "datetime_pm_sched": "2023-10-05T00:00:00.000Z",
+            "qty_est_hours": "1",
+            "downtime_hrs_user": "30.9",
+            "downtime_hrs_shop": "30.9",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "113055",
+            "eq_parent_equip_no": "18309",
+            "delay_hours": "0",
+            "labor_hours": "1",
+            "labor_cost": "104",
+            "parts_cost": "38.85",
+            "comml_cost": "0",
+            "total_cost": "142.85"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2202-240",
+      "machine": "17341",
+      "type": "PM",
+      "status": "work finished",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-06-28T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          42
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            42
+          ],
+          "fields": {
+            "create_date": "2023-06-28T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2023",
+            "work_order_no": "240",
+            "meter_1_reading": "121362",
+            "datetime_out_service": "2023-06-28T00:00:00.000Z",
+            "datetime_in_service": "2023-06-29T00:00:00.000Z",
+            "datetime_first_labor": "2023-06-29T00:00:00.000Z",
+            "datetime_finished": "2023-06-29T00:00:00.000Z",
+            "datetime_unit_in": "2023-06-28T00:00:00.000Z",
+            "datetime_due": "2023-07-01T00:00:00.000Z",
+            "datetime_pm_sched": "2023-10-02T00:00:00.000Z",
+            "qty_est_hours": "1",
+            "downtime_hrs_user": "31.03",
+            "downtime_hrs_shop": "31.03",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "121362",
+            "eq_parent_equip_no": "17341",
+            "delay_hours": "0",
+            "labor_hours": "1",
+            "labor_cost": "104",
+            "parts_cost": "38.85",
+            "comml_cost": "0",
+            "total_cost": "142.85"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2202-242",
+      "machine": "17311",
+      "type": "PM",
+      "status": "work finished",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-07-05T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          43
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            43
+          ],
+          "fields": {
+            "create_date": "2023-07-05T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2023",
+            "work_order_no": "242",
+            "meter_1_reading": "158106",
+            "datetime_out_service": "2023-07-05T00:00:00.000Z",
+            "datetime_in_service": "2023-07-05T00:00:00.000Z",
+            "datetime_first_labor": "2023-07-05T00:00:00.000Z",
+            "datetime_finished": "2023-07-05T00:00:00.000Z",
+            "datetime_unit_in": "2023-07-05T00:00:00.000Z",
+            "datetime_due": "2023-07-08T00:00:00.000Z",
+            "datetime_pm_sched": "2023-10-10T00:00:00.000Z",
+            "qty_est_hours": "1.4",
+            "downtime_hrs_user": "5.27",
+            "downtime_hrs_shop": "5.27",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "158106",
+            "eq_parent_equip_no": "17311",
+            "delay_hours": "0",
+            "labor_hours": "1.4",
+            "labor_cost": "154",
+            "parts_cost": "38.85",
+            "comml_cost": "0",
+            "total_cost": "192.85"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2202-244",
+      "machine": "18336",
+      "type": "PM",
+      "status": "work finished",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-07-05T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          44
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            44
+          ],
+          "fields": {
+            "create_date": "2023-07-05T00:00:00.000Z",
+            "loc_work_order_loc": "2202",
+            "loc_work_order_loc_name": "POLICE DISTRICT 2",
+            "work_order_yr": "2023",
+            "work_order_no": "244",
+            "meter_1_reading": "93410",
+            "datetime_out_service": "2023-07-05T00:00:00.000Z",
+            "datetime_in_service": "2023-07-06T00:00:00.000Z",
+            "datetime_first_labor": "2023-07-06T00:00:00.000Z",
+            "datetime_finished": "2023-07-06T00:00:00.000Z",
+            "datetime_unit_in": "2023-07-05T00:00:00.000Z",
+            "datetime_due": "2023-07-08T00:00:00.000Z",
+            "datetime_pm_sched": "2023-10-08T00:00:00.000Z",
+            "qty_est_hours": "1",
+            "downtime_hrs_user": "29.47",
+            "downtime_hrs_shop": "29.45",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0222",
+            "dept_equip_dept_name": "POLICE",
+            "meter_1_life_total": "93410",
+            "eq_parent_equip_no": "18336",
+            "delay_hours": "0",
+            "labor_hours": "1",
+            "labor_cost": "110",
+            "parts_cost": "38.85",
+            "comml_cost": "0",
+            "total_cost": "148.85"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2301-992",
+      "machine": "01548",
+      "type": "PM",
+      "status": "pending",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-06-01T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          45
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            45
+          ],
+          "fields": {
+            "create_date": "2023-06-01T00:00:00.000Z",
+            "loc_work_order_loc": "2301",
+            "loc_work_order_loc_name": "WEST FORK",
+            "work_order_yr": "2023",
+            "work_order_no": "992",
+            "meter_1_reading": "37099",
+            "datetime_pm_sched": "2023-06-02T00:00:00.000Z",
+            "qty_est_hours": "4.5",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0253",
+            "dept_equip_dept_name": "NEIGHBORHOOD OPERATIONS",
+            "meter_1_life_total": "37099",
+            "eq_parent_equip_no": "01548",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "0"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2301-993",
+      "machine": "01549",
+      "type": "PM",
+      "status": "pending",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-06-01T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          46
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            46
+          ],
+          "fields": {
+            "create_date": "2023-06-01T00:00:00.000Z",
+            "loc_work_order_loc": "2301",
+            "loc_work_order_loc_name": "WEST FORK",
+            "work_order_yr": "2023",
+            "work_order_no": "993",
+            "meter_1_reading": "33017",
+            "datetime_pm_sched": "2023-08-03T00:00:00.000Z",
+            "qty_est_hours": "6.5",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0253",
+            "dept_equip_dept_name": "NEIGHBORHOOD OPERATIONS",
+            "meter_1_life_total": "33017",
+            "eq_parent_equip_no": "01549",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "0"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2301-994",
+      "machine": "11553",
+      "type": "PM",
+      "status": "pending",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-06-01T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          47
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            47
+          ],
+          "fields": {
+            "create_date": "2023-06-01T00:00:00.000Z",
+            "loc_work_order_loc": "2301",
+            "loc_work_order_loc_name": "WEST FORK",
+            "work_order_yr": "2023",
+            "work_order_no": "994",
+            "meter_1_reading": "114789",
+            "datetime_pm_sched": "2023-06-17T00:00:00.000Z",
+            "qty_est_hours": "6.5",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0253",
+            "dept_equip_dept_name": "NEIGHBORHOOD OPERATIONS",
+            "meter_1_life_total": "114789",
+            "eq_parent_equip_no": "11553",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "0"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2301-995",
+      "machine": "21548",
+      "type": "PM",
+      "status": "pending",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-06-01T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          48
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            48
+          ],
+          "fields": {
+            "create_date": "2023-06-01T00:00:00.000Z",
+            "loc_work_order_loc": "2301",
+            "loc_work_order_loc_name": "WEST FORK",
+            "work_order_yr": "2023",
+            "work_order_no": "995",
+            "meter_1_reading": "8038",
+            "datetime_pm_sched": "2023-07-04T00:00:00.000Z",
+            "qty_est_hours": "3.5",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0253",
+            "dept_equip_dept_name": "NEIGHBORHOOD OPERATIONS",
+            "meter_1_life_total": "8038",
+            "eq_parent_equip_no": "21548",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "0"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2301-997",
+      "machine": "71546",
+      "type": "PM",
+      "status": "pending",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-06-01T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          49
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            49
+          ],
+          "fields": {
+            "create_date": "2023-06-01T00:00:00.000Z",
+            "loc_work_order_loc": "2301",
+            "loc_work_order_loc_name": "WEST FORK",
+            "work_order_yr": "2023",
+            "work_order_no": "997",
+            "meter_1_reading": "64883",
+            "datetime_pm_sched": "2023-05-14T00:00:00.000Z",
+            "qty_est_hours": "6.5",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0253",
+            "dept_equip_dept_name": "NEIGHBORHOOD OPERATIONS",
+            "meter_1_life_total": "64883",
+            "eq_parent_equip_no": "71546",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "0"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "2023-2301-998",
+      "machine": "81555",
+      "type": "PM",
+      "status": "pending",
+      "summary": "NORMAL WEAR (TARGET)",
+      "opened": "2023-06-01T00:00:00+00:00",
+      "closed": null,
+      "people": null,
+      "parts": null,
+      "codes": null,
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          50
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "2a8x-bxjm",
+            50
+          ],
+          "fields": {
+            "create_date": "2023-06-01T00:00:00.000Z",
+            "loc_work_order_loc": "2301",
+            "loc_work_order_loc_name": "WEST FORK",
+            "work_order_yr": "2023",
+            "work_order_no": "998",
+            "meter_1_reading": "43837",
+            "datetime_pm_sched": "2023-05-22T00:00:00.000Z",
+            "qty_est_hours": "6.5",
+            "downtime_hrs_user": "0",
+            "downtime_hrs_shop": "0",
+            "warranty": "NO",
+            "reas_reas_for_repair": "N",
+            "pri_priority_code": "3",
+            "dept_equip_dept": "0253",
+            "dept_equip_dept_name": "NEIGHBORHOOD OPERATIONS",
+            "meter_1_life_total": "43837",
+            "eq_parent_equip_no": "81555",
+            "delay_hours": "0",
+            "labor_hours": "0",
+            "labor_cost": "0",
+            "parts_cost": "0",
+            "comml_cost": "0",
+            "total_cost": "0"
+          }
+        }
+      ]
+    }
+  ],
+  "plan": {
+    "approved": true,
+    "records": [
+      {
+        "table": "2a8x-bxjm",
+        "kind": "work",
+        "steps": [],
+        "matches": [
+          {
+            "source": "unique_work_order_no",
+            "target": "id",
+            "steps": [],
+            "evidence": "City field dictionary: unique asset work order ID",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "eq_equip_no",
+            "target": "machine",
+            "steps": [],
+            "evidence": "City field dictionary: equipment worked on",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "job_type",
+            "target": "type",
+            "steps": [],
+            "evidence": "City field dictionary: job classification",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "work_order_status",
+            "target": "status",
+            "steps": [
+              {
+                "op": "translate_code",
+                "codes": {
+                  "CLOSED": "closed",
+                  "OPEN": "open",
+                  "PENDING": "pending",
+                  "WORK FINISHED": "work finished"
+                }
+              }
+            ],
+            "evidence": "City ticket-status labels are retained in lowercase. Work completion and administrative closure are distinct.",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "reas_for_repair_desc",
+            "target": "summary",
+            "steps": [],
+            "evidence": "City field dictionary: description of the repair reason",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "datetime_open",
+            "target": "opened",
+            "steps": [],
+            "evidence": "City field dictionary: ticket open timestamp",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "datetime_closed",
+            "target": "closed",
+            "steps": [],
+            "evidence": "City field dictionary: ticket close timestamp",
+            "confidence": "sure",
+            "approved": true
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Work costs, downtime and workshop metadata have no fixed fields. Rows 1 and 25 lack the required repair summary."
+  ],
+  "expected_rejections": [
+    {
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          1
+        ]
+      ],
+      "reason": "summary: required value is blank"
+    },
+    {
+      "source_ref": [
+        [
+          "2a8x-bxjm",
+          25
+        ]
+      ],
+      "reason": "summary: required value is blank"
+    }
+  ]
+}

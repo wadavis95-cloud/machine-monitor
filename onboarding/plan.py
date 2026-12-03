@@ -1,7 +1,8 @@
 """Check a decoded JSON plan against real source fields before interpreting it."""
 
+from .readers import field_names
 from .schema import OPTIONAL, REQUIRED, UNIT_QUANTITY, PlanError
-from .steps import UNITS
+from .steps import UNITS, canonical_unit
 
 
 def require(condition, message):
@@ -123,9 +124,11 @@ def check_step(step, target_type, fields):
     elif op == "convert_unit":
         keys(step, ("op", "from", "to"), ("unit_field",))
         for name in ("from", "to"):
-            known(step[name], UNITS)
+            known(canonical_unit(step[name]), UNITS)
         require(
-            target_type == "number" and UNITS[step["from"]][0] == UNITS[step["to"]][0],
+            target_type == "number"
+            and UNITS[canonical_unit(step["from"])][0]
+            == UNITS[canonical_unit(step["to"])][0],
             "incompatible unit conversion",
         )
         if "unit_field" in step:
@@ -151,10 +154,7 @@ def check_plan(tables, plan):
     require(
         isinstance(plan["records"], list) and plan["records"], "expected record recipes"
     )
-    columns = {
-        table: {name for row in rows if isinstance(row, dict) for name in row}
-        for table, rows in tables.items()
-    }
+    columns = {table: field_names(rows) for table, rows in tables.items()}
     for recipe in plan["records"]:
         keys(recipe, ("table", "kind", "matches"), ("steps",))
         table, kind = recipe["table"], recipe["kind"]

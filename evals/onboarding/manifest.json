@@ -1,0 +1,50 @@
+{
+  "solar": {
+    "source": "source",
+    "origin": "real",
+    "license": "CC0-1.0",
+    "sha256": {
+      "source/uspvdb_v4_0_20260414.csv": "2af547e8c2ff80bce554a9119e6c1a0c3ce5455d3292ac072232d3fb43e61cfd"
+    }
+  },
+  "fleet": {
+    "source": "2a8x-bxjm.json",
+    "origin": "real",
+    "license": "Public Domain",
+    "sha256": {
+      "2a8x-bxjm.json": "b3dc4116147f63b8162c6cfb12fad454f15fae69e8a05597bff7575c59a5667d"
+    }
+  },
+  "stores": {
+    "source": "stock.sqlite",
+    "origin": "made-up",
+    "license": "No separate license",
+    "sha256": {
+      "stock.sqlite": "7720f07c35e14d81ed54f65adf3dea52f190a239b525d625608654daac595dcf"
+    }
+  },
+  "tag_log": {
+    "source": "source",
+    "origin": "made-up",
+    "license": "No separate license",
+    "sha256": {
+      "source/trace.csv": "486db39b50390f807ef5a7675fabd687c03b44e5e102183b6807f2f02d8d3e2a"
+    }
+  },
+  "service_cards": {
+    "source": "cards.json",
+    "origin": "made-up",
+    "license": "No separate license",
+    "sha256": {
+      "cards.json": "ab90b7b96d2fde5ba97642bee1eee12d331a34630a49385ea484ea8ed282248f"
+    }
+  },
+  "press_archive": {
+    "source": "presses.json",
+    "origin": "made-up",
+    "license": "No separate license",
+    "sha256": {
+      "presses.json": "0e2ad882393440119399473c25cc29ea1d9d2f02a18a415c90d478ed3a40551b"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+case_id,multi_poly,eia_id,p_state,p_county,ylat,xlong,p_area,p_img_date,p_dig_conf,p_name,p_year,p_pwr_reg,p_tech_pri,p_tech_sec,p_sys_type,p_axis,p_azimuth,p_tilt,p_battery,p_cap_ac,p_cap_dc,p_type,p_agrivolt,p_comm,p_zscore
+400011,single,2953,OK,Canadian,35.477400,-97.676400,50723,20220621,4,Mustang,2015,SWPP,PV,c-si,ground,single-axis,180,25,,2.5,3,greenfield,non-agrivoltaic,community solar,-0.21902183
+407013,single,67406,NY,Erie,43.016800,-78.977900,77051,20250629,4,Comfort CSG,2024,NYIS,PV,c-si,ground,single-axis,180,52,,4,5.5,greenfield,non-agrivoltaic,community solar,-0.048823342
+404351,single,64787,IL,Macoupin,39.404500,-90.002500,56943,20210905,4,Viking Solar (CSG),2021,MISO,PV,c-si,ground,single-axis,25,,,2,3,greenfield,non-agrivoltaic,community solar,-0.30888131
+404352,single,64788,NY,Greene,42.370800,-74.040600,40085,20211106,4,Freehold (CSG),2021,NYIS,PV,c-si,ground,single-axis,25,,,2,3,greenfield,non-agrivoltaic,community solar,-0.000702645
+404336,single,64734,IL,Stephenson,42.380400,-89.841200,55382,20220213,4,Dodds (CSG),2021,PJM,PV,c-si,ground,single-axis,25,,,2,3,greenfield,non-agrivoltaic,community solar,-0.28822684
+404988,single,66479,MN,Stearns,45.597600,-94.863300,17245,20230217,4,Pivot Energy Minnesota Solar 10,2023,MISO,PV,c-si,ground,fixed-tilt,0,,,1,1,greenfield,non-agrivoltaic,community solar,-0.23511374
+406923,single,67016,ME,Penobscot,45.246600,-68.617700,92332,20250215,4,Dynamic - Enfield Hammett Road CSG,2024,ISNE,PV,c-si,ground,single-axis,180,0,,4.9,7,greenfield,non-agrivoltaic,community solar,0.012822626
+407041,single,67534,CA,Kern,35.660800,-117.812600,152996,20251026,4,RB Inyokern Solar WDAT 1281 (CSG),2024,CISO,PV,c-si,ground,single-axis,180,60,,11.9,16.5,greenfield,non-agrivoltaic,community solar,0.45836553
+406921,multi,67014,ME,Cumberland,43.890600,-70.319300,101010,20251118,4,Dynamic - Gray Solar,2024,ISNE,PV,c-si,ground,single-axis,180,0,,4.9,7,greenfield,non-agrivoltaic,community solar,-0.07777115
+406924,single,67017,ME,Penobscot,44.873800,-68.848200,92813,20250215,4,Dynamic - Glenburn Broadway One (CSG),2024,ISNE,PV,c-si,ground,single-axis,180,0,,4.9,7,greenfield,non-agrivoltaic,community solar,0.007357818
+407037,multi,67499,ME,Penobscot,44.798000,-68.713500,62277,20241214,4,Brewer (CSG),2024,ISNE,PV,c-si,ground,fixed-tilt,180,25,,5,5.9,greenfield,non-agrivoltaic,community solar,0.27604657
+406910,single,66973,MN,Stearns,45.395400,-94.741200,23485,20240511,4,"MN East Regal, LLC (CSG)",2024,MISO,PV,c-si,ground,single-axis,180,0,,1,1.4,greenfield,non-agrivoltaic,community solar,-0.21251583
+407046,single,67547,MN,Chippewa,44.984700,-95.714400,23417,20250924,4,"USS Rosewood Solar, LLC (CSG)",2024,MISO,PV,c-si,ground,single-axis,180,0,,1,1.4,greenfield,non-agrivoltaic,community solar,-0.21010812
+407047,single,67548,MN,Murray,43.982000,-95.765800,23355,20251002,4,"USS Slayton Solar, LLC (CSG)",2024,MISO,PV,c-si,ground,single-axis,180,0,,1,1.4,greenfield,non-agrivoltaic,community solar,-0.20790054
+407056,single,67588,MN,Renville,44.806600,-95.207100,29010,20250706,4,DSI Don Solar,2024,MISO,PV,c-si,ground,single-axis,180,0,,1,1.7,greenfield,non-agrivoltaic,community solar,-0.21220858
+407002,single,67337,NY,Onondaga,43.199300,-76.178000,57356,20250625,4,Ver Plank North (CSG),2024,NYIS,PV,c-si,ground,single-axis,180,60,,4,5.4,greenfield,non-agrivoltaic,community solar,0.26785138
+407053,multi,67582,NY,Oneida,43.261800,-75.194900,69759,20251028,4,Collins (NY) (CSG),2024,NYIS,PV,c-si,ground,fixed-tilt,180,30,,5,6.6,greenfield,non-agrivoltaic,community solar,0.27428591
+406918,single,67011,ME,Androscoggin,44.199800,-70.070500,88442,20241031,4,Dynamic - Wales Leeds Junction Road (CSG),2024,ISNE,PV,c-si,ground,single-axis,180,0,,4.5,6.3,greenfield,non-agrivoltaic,community solar,-0.050884262
+406922,single,67015,ME,Penobscot,44.974000,-69.092100,74830,20250424,4,Dynamic - Exeter Solar CSG,2024,ISNE,PV,c-si,ground,single-axis,180,0,,4,5.6,greenfield,non-agrivoltaic,community solar,-0.000767559
+406917,single,67009,MN,Renville,44.535200,-94.910200,18483,20250706,4,Preston Garden (CSG),2024,MISO,PV,c-si,ground,single-axis,180,60,,1,1.4,greenfield,non-agrivoltaic,community solar,0.011875527
+406932,multi,67045,NY,Livingston,42.897800,-77.728800,96692,20240501,4,NY Avon I CSG,2024,NYIS,PV,c-si,ground,single-axis,180,0,,5,5,greenfield,non-agrivoltaic,community solar,-0.3209857
+407026,multi,67427,ME,Aroostook,46.537000,-68.344800,69634,20251123,4,BNRG Masardis (CSG),2024,ISNE,PV,c-si,ground,fixed-tilt,180,25,,5,6.6,greenfield,non-agrivoltaic,community solar,0.27664828
+405467,single,63165,MN,Benton,45.653000,-94.030100,17925,20240729,4,"USS Reindeer Solar, LLC CSG",2020,MISO,PV,c-si,ground,fixed-tilt,0,0,,1,1.4,greenfield,es,community solar,0.044672091
+403022,multi,62480,NY,Monroe,43.279300,-77.762600,87188,20190919,4,Burritt Rd Community Solar Farm,2020,NYIS,PV,c-si,ground,fixed-tilt,180,25,,2,2.8,greenfield,non-agrivoltaic,community solar,-0.59498698
+404731,multi,64724,NY,Genesee,43.041900,-78.135900,71365,20220107,4,Townline Community Solar,2021,NYIS,PV,c-si,ground,fixed-tilt,25,25,,5,6.4,greenfield,non-agrivoltaic,community solar,0.20569174
+402533,multi,61686,MN,Chisago,45.480000,-92.812800,42311,20220806,4,Johnson 1 Community Solar,2018,MISO,PV,c-si,ground,fixed-tilt,180,30,,1,1.4,greenfield,non-agrivoltaic,community solar,-0.58144218
+404478,single,61689,MN,Renville,44.732600,-94.608200,26515,20220321,4,Grimm Community Solar,2018,MISO,PV,c-si,ground,fixed-tilt,180,30,,1,1.4,greenfield,non-agrivoltaic,community solar,-0.30726725
+407012,single,67405,MD,Prince George's,38.823700,-76.935200,52483,20250808,4,Beech Road (CSG),2024,PJM,PV,c-si,ground,fixed-tilt,180,25,,3,6.1,greenfield,non-agrivoltaic,community solar,0.57495314
+407009,multi,67396,ME,Aroostook,46.682900,-68.037100,44785,20251123,4,Mechanic Street (CSG),2024,ISNE,PV,c-si,ground,fixed-tilt,180,25,,3,3.8,greenfield,non-agrivoltaic,community solar,0.13851133
+407010,multi,67398,ME,Aroostook,46.705800,-68.043800,53163,20251214,4,Missile Street (CSG),2024,ISNE,PV,c-si,ground,fixed-tilt,180,25,,3,3.8,greenfield,non-agrivoltaic,community solar,-0.047474321
+407028,single,67429,ME,Somerset,44.716500,-69.811200,37273,20251010,4,BNRG Norridgewock (CSG),2024,ISNE,PV,c-si,ground,fixed-tilt,180,25,,2,2.7,greenfield,non-agrivoltaic,community solar,-0.034118671
+407029,multi,67431,ME,Somerset,44.853500,-69.904300,30365,20141204,4,BNRG North Anson (CSG),2024,ISNE,PV,c-si,ground,fixed-tilt,180,25,,2,2.7,greenfield,non-agrivoltaic,community solar,0.19509788
+407003,multi,67338,NY,Onondaga,43.194600,-76.174800,94841,20250625,4,Ver Plank South (CSG),2024,NYIS,PV,c-si,ground,single-axis,180,60,,5,6.8,greenfield,non-agrivoltaic,community solar,-0.044405118
+407025,multi,67426,NY,Oneida,43.350400,-75.735200,84453,20250928,3,Wolcott Hill (Camden) (CSG),2024,NYIS,PV,c-si,ground,single-axis,180,52,,5,6.9,greenfield,non-agrivoltaic,community solar,0.094731338
+406894,multi,66868,MD,Washington,39.630700,-77.909100,51289,20250327,4,Big Spring Solar (CSG),2024,PJM,PV,c-si,ground,single-axis,180,0,,2,2.7,greenfield,non-agrivoltaic,community solar,-0.32301652
+403744,single,63593,MN,Pope,45.497500,-95.161600,25547,20220508,4,"Brooten (CSG) 1, LLC",2021,MISO,PV,c-si,ground,single-axis,180,52,,1,1.4,greenfield,non-agrivoltaic,community solar,-0.27944008
+406225,single,66477,MN,Carver,44.727500,-93.962600,21253,20240610,4,USS Martha Solar (CSG),2024,MISO,PV,c-si,ground,single-axis,180,0,,1,1,greenfield,non-agrivoltaic,community solar,-0.38721815
+404088,single,64254,IL,Stephenson,42.312100,-89.909400,39284,20220104,4,Kent School Road Solar 1,2020,MISO,PV,c-si,ground,single-axis,180,52,,2,2.7,greenfield,non-agrivoltaic,community solar,-0.085696563
+403021,multi,62479,NY,Sullivan,41.593000,-75.027200,48615,20220220,4,Woodoak Drive Community Solar Farm (CSG),2019,NYIS,PV,c-si,ground,fixed-tilt,185,25,,2,2.7,greenfield,non-agrivoltaic,community solar,-0.26918271
+403446,single,63166,MN,Steele,44.121300,-93.268800,23451,20210526,4,"USS Bush Solar, LLC (CSG)",2020,MISO,PV,c-si,ground,single-axis,0,0,,1,1,greenfield,es,community solar,-0.44855812
+405534,single,63741,MN,Winona,44.098600,-91.793800,6184,20230828,4,USS Bluff Country Solar CSG,2020,MISO,PV,c-si,ground,fixed-tilt,0,0,,1,1.4,greenfield,non-agrivoltaic,community solar,2.1072102
+404569,single,62527,NY,Sullivan,41.753400,-74.960900,40001,20241022,4,Villa Roma Rd #3 CSG,2019,NYIS,PV,c-si,ground,fixed-tilt,194,20,,2,2.3,greenfield,non-agrivoltaic,community solar,-0.24191895
+404555,single,62158,NY,Orange,41.392000,-74.454800,6737,20241024,4,Sacket Lake Rd #1 Community Solar Farm,2019,NYIS,PV,c-si,ground,fixed-tilt,180,25,,2,2.8,greenfield,non-agrivoltaic,community solar,4.7391438
+403722,single,63558,MA,Worcester,42.569600,-72.161900,16870,20210719,4,"Barton Acres Solar, LLC (CSG)",2017,ISNE,PV,c-si,ground,fixed-tilt,176,18,,1,1.4,greenfield,non-agrivoltaic,community solar,0.1126086
+404719,multi,64654,CO,Garfield,39.413800,-108.089900,28730,20231005,4,"Pivot Solar 3, LLC (CSG)",2022,WACM,PV,c-si,ground,single-axis,180,0,,2,2.8,greenfield,non-agrivoltaic,community solar,0.31389415
+404720,single,64655,CO,Weld,40.240400,-104.770900,38571,20240125,4,"Pivot Solar 8, LLC (CSG)",2021,WACM,PV,c-si,ground,single-axis,180,0,,2,2.8,greenfield,non-agrivoltaic,community solar,-0.031964149
+407055,multi,67587,MN,Washington,44.942900,-92.854000,32072,20251002,2,SV CSG AFTON I,2024,MISO,PV,c-si,ground,fixed-tilt,3,30,,1,1.3,greenfield,non-agrivoltaic,community solar,-0.49522996
+405526,single,63650,MN,Chisago,45.488200,-92.850600,24851,20240727,4,"Flodquist Community Solar, LLC CSG",2021,MISO,PV,c-si,ground,single-axis,180,,,1,1.5,greenfield,non-agrivoltaic,community solar,-0.2021226
+402344,single,61428,MN,Chisago,45.391600,-92.685100,94091,20220418,4,Taylors Falls (CSG),2018,MISO,PV,c-si,ground,fixed-tilt,180,10,,5,7.2,greenfield,es,community solar,0.022674322
+403708,single,63534,MN,Winona,43.865800,-91.327100,22176,20230829,4,"Houston/Winona Community Solar One, LLC",2020,MISO,PV,c-si,ground,fixed-tilt,180,30,,1,1.4,greenfield,non-agrivoltaic,community solar,-0.1635728

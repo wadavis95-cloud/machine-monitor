@@ -1,0 +1,2467 @@
+{
+  "fields": {
+    "uspvdb_v4_0_20260414": {
+      "case_id": {
+        "machine.id": []
+      },
+      "multi_poly": {
+        "extra": []
+      },
+      "eia_id": {
+        "extra": []
+      },
+      "p_state": {
+        "machine.location": [
+          {
+            "op": "split_combine",
+            "separator": ", ",
+            "sources": [
+              "p_county",
+              "p_state"
+            ]
+          }
+        ]
+      },
+      "p_county": {
+        "machine.location": [
+          {
+            "op": "split_combine",
+            "separator": ", ",
+            "sources": [
+              "p_county",
+              "p_state"
+            ]
+          }
+        ]
+      },
+      "ylat": {
+        "extra": []
+      },
+      "xlong": {
+        "extra": []
+      },
+      "p_area": {
+        "extra": []
+      },
+      "p_img_date": {
+        "extra": []
+      },
+      "p_dig_conf": {
+        "extra": []
+      },
+      "p_name": {
+        "machine.name": []
+      },
+      "p_year": {
+        "extra": []
+      },
+      "p_pwr_reg": {
+        "extra": []
+      },
+      "p_tech_pri": {
+        "extra": []
+      },
+      "p_tech_sec": {
+        "extra": []
+      },
+      "p_sys_type": {
+        "extra": []
+      },
+      "p_axis": {
+        "extra": []
+      },
+      "p_azimuth": {
+        "extra": []
+      },
+      "p_tilt": {
+        "extra": []
+      },
+      "p_battery": {
+        "extra": []
+      },
+      "p_cap_ac": {
+        "extra": []
+      },
+      "p_cap_dc": {
+        "extra": []
+      },
+      "p_type": {
+        "extra": []
+      },
+      "p_agrivolt": {
+        "extra": []
+      },
+      "p_comm": {
+        "extra": []
+      },
+      "p_zscore": {
+        "extra": []
+      }
+    }
+  },
+  "critical_fields": [
+    [
+      "uspvdb_v4_0_20260414",
+      "case_id"
+    ],
+    [
+      "uspvdb_v4_0_20260414",
+      "eia_id"
+    ],
+    [
+      "uspvdb_v4_0_20260414",
+      "p_img_date"
+    ]
+  ],
+  "needs_review": [],
+  "expected_records": [
+    {
+      "kind": "machine",
+      "id": "400011",
+      "name": "Mustang",
+      "location": "Canadian, OK",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          1
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            1
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "2953",
+            "ylat": "35.477400",
+            "xlong": "-97.676400",
+            "p_area": "50723",
+            "p_img_date": "20220621",
+            "p_dig_conf": "4",
+            "p_year": "2015",
+            "p_pwr_reg": "SWPP",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "2.5",
+            "p_cap_dc": "3",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.21902183"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407013",
+      "name": "Comfort CSG",
+      "location": "Erie, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          2
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            2
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67406",
+            "ylat": "43.016800",
+            "xlong": "-78.977900",
+            "p_area": "77051",
+            "p_img_date": "20250629",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "52",
+            "p_battery": "",
+            "p_cap_ac": "4",
+            "p_cap_dc": "5.5",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.048823342"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404351",
+      "name": "Viking Solar (CSG)",
+      "location": "Macoupin, IL",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          3
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            3
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "64787",
+            "ylat": "39.404500",
+            "xlong": "-90.002500",
+            "p_area": "56943",
+            "p_img_date": "20210905",
+            "p_dig_conf": "4",
+            "p_year": "2021",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "25",
+            "p_tilt": "",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "3",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.30888131"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404352",
+      "name": "Freehold (CSG)",
+      "location": "Greene, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          4
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            4
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "64788",
+            "ylat": "42.370800",
+            "xlong": "-74.040600",
+            "p_area": "40085",
+            "p_img_date": "20211106",
+            "p_dig_conf": "4",
+            "p_year": "2021",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "25",
+            "p_tilt": "",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "3",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.000702645"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404336",
+      "name": "Dodds (CSG)",
+      "location": "Stephenson, IL",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          5
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            5
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "64734",
+            "ylat": "42.380400",
+            "xlong": "-89.841200",
+            "p_area": "55382",
+            "p_img_date": "20220213",
+            "p_dig_conf": "4",
+            "p_year": "2021",
+            "p_pwr_reg": "PJM",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "25",
+            "p_tilt": "",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "3",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.28822684"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404988",
+      "name": "Pivot Energy Minnesota Solar 10",
+      "location": "Stearns, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          6
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            6
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "66479",
+            "ylat": "45.597600",
+            "xlong": "-94.863300",
+            "p_area": "17245",
+            "p_img_date": "20230217",
+            "p_dig_conf": "4",
+            "p_year": "2023",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "0",
+            "p_tilt": "",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.23511374"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "406923",
+      "name": "Dynamic - Enfield Hammett Road CSG",
+      "location": "Penobscot, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          7
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            7
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67016",
+            "ylat": "45.246600",
+            "xlong": "-68.617700",
+            "p_area": "92332",
+            "p_img_date": "20250215",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "4.9",
+            "p_cap_dc": "7",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.012822626"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407041",
+      "name": "RB Inyokern Solar WDAT 1281 (CSG)",
+      "location": "Kern, CA",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          8
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            8
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67534",
+            "ylat": "35.660800",
+            "xlong": "-117.812600",
+            "p_area": "152996",
+            "p_img_date": "20251026",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "CISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "60",
+            "p_battery": "",
+            "p_cap_ac": "11.9",
+            "p_cap_dc": "16.5",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.45836553"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "406921",
+      "name": "Dynamic - Gray Solar",
+      "location": "Cumberland, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          9
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            9
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67014",
+            "ylat": "43.890600",
+            "xlong": "-70.319300",
+            "p_area": "101010",
+            "p_img_date": "20251118",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "4.9",
+            "p_cap_dc": "7",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.07777115"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "406924",
+      "name": "Dynamic - Glenburn Broadway One (CSG)",
+      "location": "Penobscot, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          10
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            10
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67017",
+            "ylat": "44.873800",
+            "xlong": "-68.848200",
+            "p_area": "92813",
+            "p_img_date": "20250215",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "4.9",
+            "p_cap_dc": "7",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.007357818"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407037",
+      "name": "Brewer (CSG)",
+      "location": "Penobscot, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          11
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            11
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67499",
+            "ylat": "44.798000",
+            "xlong": "-68.713500",
+            "p_area": "62277",
+            "p_img_date": "20241214",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "5",
+            "p_cap_dc": "5.9",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.27604657"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "406910",
+      "name": "MN East Regal, LLC (CSG)",
+      "location": "Stearns, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          12
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            12
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "66973",
+            "ylat": "45.395400",
+            "xlong": "-94.741200",
+            "p_area": "23485",
+            "p_img_date": "20240511",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.21251583"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407046",
+      "name": "USS Rosewood Solar, LLC (CSG)",
+      "location": "Chippewa, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          13
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            13
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67547",
+            "ylat": "44.984700",
+            "xlong": "-95.714400",
+            "p_area": "23417",
+            "p_img_date": "20250924",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.21010812"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407047",
+      "name": "USS Slayton Solar, LLC (CSG)",
+      "location": "Murray, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          14
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            14
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67548",
+            "ylat": "43.982000",
+            "xlong": "-95.765800",
+            "p_area": "23355",
+            "p_img_date": "20251002",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.20790054"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407056",
+      "name": "DSI Don Solar",
+      "location": "Renville, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          15
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            15
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67588",
+            "ylat": "44.806600",
+            "xlong": "-95.207100",
+            "p_area": "29010",
+            "p_img_date": "20250706",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.7",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.21220858"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407002",
+      "name": "Ver Plank North (CSG)",
+      "location": "Onondaga, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          16
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            16
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67337",
+            "ylat": "43.199300",
+            "xlong": "-76.178000",
+            "p_area": "57356",
+            "p_img_date": "20250625",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "60",
+            "p_battery": "",
+            "p_cap_ac": "4",
+            "p_cap_dc": "5.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.26785138"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407053",
+      "name": "Collins (NY) (CSG)",
+      "location": "Oneida, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          17
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            17
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67582",
+            "ylat": "43.261800",
+            "xlong": "-75.194900",
+            "p_area": "69759",
+            "p_img_date": "20251028",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "30",
+            "p_battery": "",
+            "p_cap_ac": "5",
+            "p_cap_dc": "6.6",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.27428591"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "406918",
+      "name": "Dynamic - Wales Leeds Junction Road (CSG)",
+      "location": "Androscoggin, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          18
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            18
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67011",
+            "ylat": "44.199800",
+            "xlong": "-70.070500",
+            "p_area": "88442",
+            "p_img_date": "20241031",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "4.5",
+            "p_cap_dc": "6.3",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.050884262"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "406922",
+      "name": "Dynamic - Exeter Solar CSG",
+      "location": "Penobscot, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          19
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            19
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67015",
+            "ylat": "44.974000",
+            "xlong": "-69.092100",
+            "p_area": "74830",
+            "p_img_date": "20250424",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "4",
+            "p_cap_dc": "5.6",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.000767559"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "406917",
+      "name": "Preston Garden (CSG)",
+      "location": "Renville, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          20
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            20
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67009",
+            "ylat": "44.535200",
+            "xlong": "-94.910200",
+            "p_area": "18483",
+            "p_img_date": "20250706",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "60",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.011875527"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "406932",
+      "name": "NY Avon I CSG",
+      "location": "Livingston, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          21
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            21
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67045",
+            "ylat": "42.897800",
+            "xlong": "-77.728800",
+            "p_area": "96692",
+            "p_img_date": "20240501",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "5",
+            "p_cap_dc": "5",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.3209857"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407026",
+      "name": "BNRG Masardis (CSG)",
+      "location": "Aroostook, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          22
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            22
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67427",
+            "ylat": "46.537000",
+            "xlong": "-68.344800",
+            "p_area": "69634",
+            "p_img_date": "20251123",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "5",
+            "p_cap_dc": "6.6",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.27664828"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "405467",
+      "name": "USS Reindeer Solar, LLC CSG",
+      "location": "Benton, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          23
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            23
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "63165",
+            "ylat": "45.653000",
+            "xlong": "-94.030100",
+            "p_area": "17925",
+            "p_img_date": "20240729",
+            "p_dig_conf": "4",
+            "p_year": "2020",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "0",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "es",
+            "p_comm": "community solar",
+            "p_zscore": "0.044672091"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "403022",
+      "name": "Burritt Rd Community Solar Farm",
+      "location": "Monroe, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          24
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            24
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "62480",
+            "ylat": "43.279300",
+            "xlong": "-77.762600",
+            "p_area": "87188",
+            "p_img_date": "20190919",
+            "p_dig_conf": "4",
+            "p_year": "2020",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "2.8",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.59498698"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404731",
+      "name": "Townline Community Solar",
+      "location": "Genesee, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          25
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            25
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "64724",
+            "ylat": "43.041900",
+            "xlong": "-78.135900",
+            "p_area": "71365",
+            "p_img_date": "20220107",
+            "p_dig_conf": "4",
+            "p_year": "2021",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "25",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "5",
+            "p_cap_dc": "6.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.20569174"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "402533",
+      "name": "Johnson 1 Community Solar",
+      "location": "Chisago, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          26
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            26
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "61686",
+            "ylat": "45.480000",
+            "xlong": "-92.812800",
+            "p_area": "42311",
+            "p_img_date": "20220806",
+            "p_dig_conf": "4",
+            "p_year": "2018",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "30",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.58144218"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404478",
+      "name": "Grimm Community Solar",
+      "location": "Renville, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          27
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            27
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "61689",
+            "ylat": "44.732600",
+            "xlong": "-94.608200",
+            "p_area": "26515",
+            "p_img_date": "20220321",
+            "p_dig_conf": "4",
+            "p_year": "2018",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "30",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.30726725"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407012",
+      "name": "Beech Road (CSG)",
+      "location": "Prince George's, MD",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          28
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            28
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67405",
+            "ylat": "38.823700",
+            "xlong": "-76.935200",
+            "p_area": "52483",
+            "p_img_date": "20250808",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "PJM",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "3",
+            "p_cap_dc": "6.1",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.57495314"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407009",
+      "name": "Mechanic Street (CSG)",
+      "location": "Aroostook, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          29
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            29
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67396",
+            "ylat": "46.682900",
+            "xlong": "-68.037100",
+            "p_area": "44785",
+            "p_img_date": "20251123",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "3",
+            "p_cap_dc": "3.8",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.13851133"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407010",
+      "name": "Missile Street (CSG)",
+      "location": "Aroostook, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          30
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            30
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67398",
+            "ylat": "46.705800",
+            "xlong": "-68.043800",
+            "p_area": "53163",
+            "p_img_date": "20251214",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "3",
+            "p_cap_dc": "3.8",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.047474321"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407028",
+      "name": "BNRG Norridgewock (CSG)",
+      "location": "Somerset, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          31
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            31
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "67429",
+            "ylat": "44.716500",
+            "xlong": "-69.811200",
+            "p_area": "37273",
+            "p_img_date": "20251010",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "2.7",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.034118671"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407029",
+      "name": "BNRG North Anson (CSG)",
+      "location": "Somerset, ME",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          32
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            32
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67431",
+            "ylat": "44.853500",
+            "xlong": "-69.904300",
+            "p_area": "30365",
+            "p_img_date": "20141204",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "2.7",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.19509788"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407003",
+      "name": "Ver Plank South (CSG)",
+      "location": "Onondaga, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          33
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            33
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67338",
+            "ylat": "43.194600",
+            "xlong": "-76.174800",
+            "p_area": "94841",
+            "p_img_date": "20250625",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "60",
+            "p_battery": "",
+            "p_cap_ac": "5",
+            "p_cap_dc": "6.8",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.044405118"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407025",
+      "name": "Wolcott Hill (Camden) (CSG)",
+      "location": "Oneida, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          34
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            34
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67426",
+            "ylat": "43.350400",
+            "xlong": "-75.735200",
+            "p_area": "84453",
+            "p_img_date": "20250928",
+            "p_dig_conf": "3",
+            "p_year": "2024",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "52",
+            "p_battery": "",
+            "p_cap_ac": "5",
+            "p_cap_dc": "6.9",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.094731338"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "406894",
+      "name": "Big Spring Solar (CSG)",
+      "location": "Washington, MD",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          35
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            35
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "66868",
+            "ylat": "39.630700",
+            "xlong": "-77.909100",
+            "p_area": "51289",
+            "p_img_date": "20250327",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "PJM",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "2.7",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.32301652"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "403744",
+      "name": "Brooten (CSG) 1, LLC",
+      "location": "Pope, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          36
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            36
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "63593",
+            "ylat": "45.497500",
+            "xlong": "-95.161600",
+            "p_area": "25547",
+            "p_img_date": "20220508",
+            "p_dig_conf": "4",
+            "p_year": "2021",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "52",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.27944008"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "406225",
+      "name": "USS Martha Solar (CSG)",
+      "location": "Carver, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          37
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            37
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "66477",
+            "ylat": "44.727500",
+            "xlong": "-93.962600",
+            "p_area": "21253",
+            "p_img_date": "20240610",
+            "p_dig_conf": "4",
+            "p_year": "2024",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.38721815"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404088",
+      "name": "Kent School Road Solar 1",
+      "location": "Stephenson, IL",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          38
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            38
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "64254",
+            "ylat": "42.312100",
+            "xlong": "-89.909400",
+            "p_area": "39284",
+            "p_img_date": "20220104",
+            "p_dig_conf": "4",
+            "p_year": "2020",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "52",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "2.7",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.085696563"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "403021",
+      "name": "Woodoak Drive Community Solar Farm (CSG)",
+      "location": "Sullivan, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          39
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            39
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "62479",
+            "ylat": "41.593000",
+            "xlong": "-75.027200",
+            "p_area": "48615",
+            "p_img_date": "20220220",
+            "p_dig_conf": "4",
+            "p_year": "2019",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "185",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "2.7",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.26918271"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "403446",
+      "name": "USS Bush Solar, LLC (CSG)",
+      "location": "Steele, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          40
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            40
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "63166",
+            "ylat": "44.121300",
+            "xlong": "-93.268800",
+            "p_area": "23451",
+            "p_img_date": "20210526",
+            "p_dig_conf": "4",
+            "p_year": "2020",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "0",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1",
+            "p_type": "greenfield",
+            "p_agrivolt": "es",
+            "p_comm": "community solar",
+            "p_zscore": "-0.44855812"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "405534",
+      "name": "USS Bluff Country Solar CSG",
+      "location": "Winona, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          41
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            41
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "63741",
+            "ylat": "44.098600",
+            "xlong": "-91.793800",
+            "p_area": "6184",
+            "p_img_date": "20230828",
+            "p_dig_conf": "4",
+            "p_year": "2020",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "0",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "2.1072102"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404569",
+      "name": "Villa Roma Rd #3 CSG",
+      "location": "Sullivan, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          42
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            42
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "62527",
+            "ylat": "41.753400",
+            "xlong": "-74.960900",
+            "p_area": "40001",
+            "p_img_date": "20241022",
+            "p_dig_conf": "4",
+            "p_year": "2019",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "194",
+            "p_tilt": "20",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "2.3",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.24191895"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404555",
+      "name": "Sacket Lake Rd #1 Community Solar Farm",
+      "location": "Orange, NY",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          43
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            43
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "62158",
+            "ylat": "41.392000",
+            "xlong": "-74.454800",
+            "p_area": "6737",
+            "p_img_date": "20241024",
+            "p_dig_conf": "4",
+            "p_year": "2019",
+            "p_pwr_reg": "NYIS",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "25",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "2.8",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "4.7391438"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "403722",
+      "name": "Barton Acres Solar, LLC (CSG)",
+      "location": "Worcester, MA",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          44
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            44
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "63558",
+            "ylat": "42.569600",
+            "xlong": "-72.161900",
+            "p_area": "16870",
+            "p_img_date": "20210719",
+            "p_dig_conf": "4",
+            "p_year": "2017",
+            "p_pwr_reg": "ISNE",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "176",
+            "p_tilt": "18",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.1126086"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404719",
+      "name": "Pivot Solar 3, LLC (CSG)",
+      "location": "Garfield, CO",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          45
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            45
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "64654",
+            "ylat": "39.413800",
+            "xlong": "-108.089900",
+            "p_area": "28730",
+            "p_img_date": "20231005",
+            "p_dig_conf": "4",
+            "p_year": "2022",
+            "p_pwr_reg": "WACM",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "2.8",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "0.31389415"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "404720",
+      "name": "Pivot Solar 8, LLC (CSG)",
+      "location": "Weld, CO",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          46
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            46
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "64655",
+            "ylat": "40.240400",
+            "xlong": "-104.770900",
+            "p_area": "38571",
+            "p_img_date": "20240125",
+            "p_dig_conf": "4",
+            "p_year": "2021",
+            "p_pwr_reg": "WACM",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "0",
+            "p_battery": "",
+            "p_cap_ac": "2",
+            "p_cap_dc": "2.8",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.031964149"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "407055",
+      "name": "SV CSG AFTON I",
+      "location": "Washington, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          47
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            47
+          ],
+          "fields": {
+            "multi_poly": "multi",
+            "eia_id": "67587",
+            "ylat": "44.942900",
+            "xlong": "-92.854000",
+            "p_area": "32072",
+            "p_img_date": "20251002",
+            "p_dig_conf": "2",
+            "p_year": "2024",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "3",
+            "p_tilt": "30",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.3",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.49522996"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "405526",
+      "name": "Flodquist Community Solar, LLC CSG",
+      "location": "Chisago, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          48
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            48
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "63650",
+            "ylat": "45.488200",
+            "xlong": "-92.850600",
+            "p_area": "24851",
+            "p_img_date": "20240727",
+            "p_dig_conf": "4",
+            "p_year": "2021",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "single-axis",
+            "p_azimuth": "180",
+            "p_tilt": "",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.5",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.2021226"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "402344",
+      "name": "Taylors Falls (CSG)",
+      "location": "Chisago, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          49
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            49
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "61428",
+            "ylat": "45.391600",
+            "xlong": "-92.685100",
+            "p_area": "94091",
+            "p_img_date": "20220418",
+            "p_dig_conf": "4",
+            "p_year": "2018",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "10",
+            "p_battery": "",
+            "p_cap_ac": "5",
+            "p_cap_dc": "7.2",
+            "p_type": "greenfield",
+            "p_agrivolt": "es",
+            "p_comm": "community solar",
+            "p_zscore": "0.022674322"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "machine",
+      "id": "403708",
+      "name": "Houston/Winona Community Solar One, LLC",
+      "location": "Winona, MN",
+      "parent": null,
+      "usage_counters": null,
+      "source_ref": [
+        [
+          "uspvdb_v4_0_20260414",
+          50
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "uspvdb_v4_0_20260414",
+            50
+          ],
+          "fields": {
+            "multi_poly": "single",
+            "eia_id": "63534",
+            "ylat": "43.865800",
+            "xlong": "-91.327100",
+            "p_area": "22176",
+            "p_img_date": "20230829",
+            "p_dig_conf": "4",
+            "p_year": "2020",
+            "p_pwr_reg": "MISO",
+            "p_tech_pri": "PV",
+            "p_tech_sec": "c-si",
+            "p_sys_type": "ground",
+            "p_axis": "fixed-tilt",
+            "p_azimuth": "180",
+            "p_tilt": "30",
+            "p_battery": "",
+            "p_cap_ac": "1",
+            "p_cap_dc": "1.4",
+            "p_type": "greenfield",
+            "p_agrivolt": "non-agrivoltaic",
+            "p_comm": "community solar",
+            "p_zscore": "-0.1635728"
+          }
+        }
+      ]
+    }
+  ],
+  "plan": {
+    "approved": true,
+    "records": [
+      {
+        "table": "uspvdb_v4_0_20260414",
+        "kind": "machine",
+        "steps": [],
+        "matches": [
+          {
+            "source": "case_id",
+            "target": "id",
+            "steps": [],
+            "evidence": "Publisher's unique stable facility identifier.",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "p_name",
+            "target": "name",
+            "steps": [],
+            "evidence": "EIA facility name.",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": [
+              "p_county",
+              "p_state"
+            ],
+            "target": "location",
+            "steps": [
+              {
+                "op": "split_combine",
+                "separator": ", "
+              }
+            ],
+            "evidence": "Published county and state, in display order.",
+            "confidence": "sure",
+            "approved": true
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "The asset schema preserves capacity, technology, project year, imagery and other facility attributes as extras."
+  ],
+  "expected_rejections": []
+}

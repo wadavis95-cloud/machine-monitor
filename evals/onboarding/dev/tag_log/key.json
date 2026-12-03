@@ -1,0 +1,214 @@
+{
+  "fields": {
+    "trace": {
+      "G": {
+        "reading.machine": [],
+        "group": [
+          {
+            "op": "rows_to_columns",
+            "group_by": [
+              "G",
+              "T"
+            ],
+            "key": "K",
+            "value": "V"
+          }
+        ]
+      },
+      "T": {
+        "reading.time": [],
+        "group": [
+          {
+            "op": "rows_to_columns",
+            "group_by": [
+              "G",
+              "T"
+            ],
+            "key": "K",
+            "value": "V"
+          }
+        ]
+      },
+      "K": {
+        "reading.measurement": [
+          {
+            "op": "rows_to_columns",
+            "group_by": [
+              "G",
+              "T"
+            ],
+            "key": "K",
+            "value": "V",
+            "select": "what"
+          }
+        ],
+        "reading.value": [
+          {
+            "op": "rows_to_columns",
+            "group_by": [
+              "G",
+              "T"
+            ],
+            "key": "K",
+            "value": "V",
+            "select": "howmuch"
+          }
+        ]
+      },
+      "V": {
+        "reading.measurement": [
+          {
+            "op": "rows_to_columns",
+            "group_by": [
+              "G",
+              "T"
+            ],
+            "key": "K",
+            "value": "V",
+            "select": "what"
+          }
+        ],
+        "reading.value": [
+          {
+            "op": "rows_to_columns",
+            "group_by": [
+              "G",
+              "T"
+            ],
+            "key": "K",
+            "value": "V",
+            "select": "howmuch"
+          }
+        ]
+      }
+    }
+  },
+  "critical_fields": [
+    [
+      "trace",
+      "G"
+    ],
+    [
+      "trace",
+      "T"
+    ]
+  ],
+  "needs_review": [],
+  "expected_records": [
+    {
+      "kind": "reading",
+      "machine": "P/01",
+      "time": "2026-02-13T09:00:00+00:00",
+      "measurement": "pressure",
+      "value": 2.5,
+      "unit": null,
+      "source_ref": [
+        [
+          "trace",
+          1
+        ],
+        [
+          "trace",
+          2
+        ],
+        [
+          "trace",
+          3
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "trace",
+            3
+          ],
+          "fields": {
+            "K": "memo",
+            "V": "after service"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "reading",
+      "machine": "P/01",
+      "time": "2026-02-13T10:00:00+00:00",
+      "measurement": "pressure",
+      "value": 0,
+      "unit": null,
+      "source_ref": [
+        [
+          "trace",
+          4
+        ],
+        [
+          "trace",
+          5
+        ]
+      ],
+      "extras": []
+    }
+  ],
+  "plan": {
+    "approved": true,
+    "records": [
+      {
+        "table": "trace",
+        "kind": "reading",
+        "steps": [
+          {
+            "op": "rows_to_columns",
+            "group_by": [
+              "G",
+              "T"
+            ],
+            "key": "K",
+            "value": "V",
+            "columns": {
+              "what": "quantity",
+              "howmuch": "amount"
+            }
+          }
+        ],
+        "matches": [
+          {
+            "source": "G",
+            "target": "machine",
+            "steps": [],
+            "evidence": "Pump identifier.",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "T",
+            "target": "time",
+            "steps": [],
+            "evidence": "Observation instant.",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "quantity",
+            "target": "measurement",
+            "steps": [],
+            "evidence": "Attribute what.",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "amount",
+            "target": "value",
+            "steps": [],
+            "evidence": "Attribute howmuch.",
+            "confidence": "sure",
+            "approved": true
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "The export supplies no unit. The optional unit stays blank. The free-text memo remains an extra."
+  ],
+  "expected_rejections": []
+}

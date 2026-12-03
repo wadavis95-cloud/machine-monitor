@@ -1,0 +1,183 @@
+{
+  "fields": {
+    "catalog": {
+      "tag": {
+        "join": [
+          {
+            "op": "join_tables",
+            "table": "catalog",
+            "left": "item",
+            "right": "tag"
+          }
+        ]
+      },
+      "caption": {
+        "part.name": [
+          {
+            "op": "join_tables",
+            "table": "catalog",
+            "left": "item",
+            "right": "tag"
+          }
+        ]
+      },
+      "handling": {
+        "extra": []
+      }
+    },
+    "tally": {
+      "item": {
+        "part.id": [],
+        "join": [
+          {
+            "op": "join_tables",
+            "table": "catalog",
+            "left": "item",
+            "right": "tag"
+          }
+        ]
+      },
+      "length_cm": {
+        "part.stock": [
+          {
+            "op": "convert_unit",
+            "from": "cm",
+            "to": "m"
+          }
+        ],
+        "part.unit": [
+          {
+            "op": "convert_unit",
+            "from": "cm",
+            "to": "m"
+          }
+        ]
+      }
+    }
+  },
+  "critical_fields": [
+    [
+      "tally",
+      "length_cm"
+    ]
+  ],
+  "needs_review": [],
+  "expected_records": [
+    {
+      "kind": "part",
+      "id": "C-01",
+      "name": "Signal cable",
+      "stock": 2.75,
+      "unit": "m",
+      "lead_time": null,
+      "cost": null,
+      "source_ref": [
+        [
+          "catalog",
+          2
+        ],
+        [
+          "tally",
+          1
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "catalog",
+            2
+          ],
+          "fields": {
+            "handling": "dry rack"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "part",
+      "id": "H-03",
+      "name": "Return hose",
+      "stock": 1.0,
+      "unit": "m",
+      "lead_time": null,
+      "cost": null,
+      "source_ref": [
+        [
+          "catalog",
+          1
+        ],
+        [
+          "tally",
+          2
+        ]
+      ],
+      "extras": [
+        {
+          "source_ref": [
+            "catalog",
+            1
+          ],
+          "fields": {
+            "handling": "keep capped"
+          }
+        }
+      ]
+    }
+  ],
+  "plan": {
+    "approved": true,
+    "records": [
+      {
+        "table": "tally",
+        "kind": "part",
+        "steps": [
+          {
+            "op": "join_tables",
+            "table": "catalog",
+            "left": "item",
+            "right": "tag",
+            "fields": {
+              "caption": "title"
+            }
+          }
+        ],
+        "matches": [
+          {
+            "source": "item",
+            "target": "id",
+            "steps": [],
+            "evidence": "Catalog item tag.",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "title",
+            "target": "name",
+            "steps": [],
+            "evidence": "Joined catalog caption.",
+            "confidence": "sure",
+            "approved": true
+          },
+          {
+            "source": "length_cm",
+            "target": "stock",
+            "steps": [
+              {
+                "op": "convert_unit",
+                "from": "cm",
+                "to": "m"
+              }
+            ],
+            "evidence": "Count sheet measures centimetres; balances reviewed in metres.",
+            "confidence": "sure",
+            "approved": true
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Handling instructions remain catalog extras."
+  ],
+  "expected_rejections": []
+}
