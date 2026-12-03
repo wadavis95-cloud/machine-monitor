@@ -1,0 +1,234 @@
+{
+  "dataset": "solar",
+  "origin": "real",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "uspvdb_v4_0_20260414",
+        "kind": "machine",
+        "steps": [],
+        "matches": [
+          {
+            "source": "case_id",
+            "target": "id",
+            "steps": [],
+            "confidence": "sure",
+            "evidence": "case_id appears to be a unique identifier for each record, matching the 'id' field in the 'machine' target.",
+            "approved": false
+          },
+          {
+            "source": "eia_id",
+            "target": null,
+            "steps": [],
+            "confidence": "no match",
+            "evidence": "eia_id does not correspond to any field in the target format and is an extra field.",
+            "approved": false
+          },
+          {
+            "source": "p_area",
+            "target": null,
+            "steps": [],
+            "confidence": "no match",
+            "evidence": "p_area contains values like '50723', which may represent area codes, but it does not match any target field in the 'machine' format.",
+            "approved": false
+          },
+          {
+            "source": "p_name",
+            "target": "name",
+            "steps": [],
+            "confidence": "sure",
+            "evidence": "p_name contains names like 'Mustang', 'Comfort CSG', and 'Viking Solar (CSG)', which directly map to the 'name' field in the 'machine' target.",
+            "approved": false
+          },
+          {
+            "source": "p_zscore",
+            "target": null,
+            "steps": [],
+            "confidence": "no match",
+            "evidence": "p_zscore contains numerical values with decimal points, which do not match any target field in the 'machine' format.",
+            "approved": false
+          },
+          {
+            "source": "xlong",
+            "target": null,
+            "steps": [],
+            "confidence": "no match",
+            "evidence": "xlong contains longitude values, which do not match any target field in the 'machine' format.",
+            "approved": false
+          },
+          {
+            "source": "ylat",
+            "target": null,
+            "steps": [],
+            "confidence": "no match",
+            "evidence": "ylat contains latitude values, which do not match any target field in the 'machine' format.",
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "source/uspvdb_v4_0_20260414.csv": "2af547e8c2ff80bce554a9119e6c1a0c3ce5455d3292ac072232d3fb43e61cfd"
+  },
+  "key_sha256": "a95e67231932494eb10b13223bed5de86d544c0244c9a9c1baa084b238e05d77",
+  "validation": {
+    "approved": false,
+    "issues": [],
+    "failures": []
+  },
+  "prediction": {
+    "fields": {
+      "uspvdb_v4_0_20260414": {
+        "case_id": {
+          "uses": {
+            "machine.id": []
+          },
+          "flagged": false
+        },
+        "eia_id": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_area": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_name": {
+          "uses": {
+            "machine.name": []
+          },
+          "flagged": false
+        },
+        "p_zscore": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "xlong": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "ylat": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 26,
+      "correct": 7,
+      "unflagged_wrong": 0,
+      "flagged": 0,
+      "missing": 19
+    },
+    "mapped_fields": {
+      "correct": 2,
+      "expected": 4,
+      "proposed": 2,
+      "recall": 0.5,
+      "precision": 1.0
+    },
+    "accuracy": 0.2692307692307692,
+    "field_coverage": 0.2692307692307692,
+    "flagged_share": 0.0,
+    "unflagged_critical": [],
+    "records_exact": null,
+    "grades": {
+      "uspvdb_v4_0_20260414": {
+        "case_id": "correct",
+        "eia_id": "correct",
+        "multi_poly": "missing",
+        "p_agrivolt": "missing",
+        "p_area": "correct",
+        "p_axis": "missing",
+        "p_azimuth": "missing",
+        "p_battery": "missing",
+        "p_cap_ac": "missing",
+        "p_cap_dc": "missing",
+        "p_comm": "missing",
+        "p_county": "missing",
+        "p_dig_conf": "missing",
+        "p_img_date": "missing",
+        "p_name": "correct",
+        "p_pwr_reg": "missing",
+        "p_state": "missing",
+        "p_sys_type": "missing",
+        "p_tech_pri": "missing",
+        "p_tech_sec": "missing",
+        "p_tilt": "missing",
+        "p_type": "missing",
+        "p_year": "missing",
+        "p_zscore": "correct",
+        "xlong": "correct",
+        "ylat": "correct"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 26,
+      "rows": 50,
+      "cells": 1300
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 26,
+        "matched": 4,
+        "extras": 22,
+        "reported": 0
+      },
+      "rows": {
+        "source": 50,
+        "converted": 50,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 1300,
+        "matched": 200,
+        "extras": 1100,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "dcd27d9db5a7dbe1868bd929af9ea93064f5e817a43b4e5f8f4a0506a97d9233"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 2,
+      "expected": 4,
+      "proposed": 2,
+      "recall": 0.5,
+      "precision": 1.0
+    },
+    "fields": 26,
+    "correct": 7,
+    "flagged": 0,
+    "accuracy": 0.2692307692307692,
+    "flagged_share": 0.0,
+    "coverage": 0.2692307692307692,
+    "unflagged_critical": 0,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": false,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 24.539581875083968,
+  "replies_sha256": "42bc5b9930359a70f0ee66d3ddf01f1018ad7dc164f390be40acc7acd625890b",
+  "journal_sha256": "38387ce0b63d742c66655b3734331d1d35dce4746701ae310e5ba2cb42537d17"
+}

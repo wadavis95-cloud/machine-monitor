@@ -1,0 +1,97 @@
+{
+  "dataset": "service_cards",
+  "origin": "made-up",
+  "plan": null,
+  "sha256": {
+    "cards.json": "ab90b7b96d2fde5ba97642bee1eee12d331a34630a49385ea484ea8ed282248f"
+  },
+  "key_sha256": "b193f9b9a088467a8574fe37d732834d6e0a89acbc2175b9fdaee08b502730d6",
+  "error": "PlanError: no checked plan after repair budget: {'error': \"unknown name 'table'\"}",
+  "validation": null,
+  "prediction": {
+    "fields": {}
+  },
+  "score": {
+    "counts": {
+      "source": 4,
+      "correct": 0,
+      "unflagged_wrong": 0,
+      "flagged": 0,
+      "missing": 4
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 3,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "accuracy": 0.0,
+    "field_coverage": 0.0,
+    "flagged_share": 0.0,
+    "unflagged_critical": [],
+    "records_exact": null,
+    "grades": {
+      "rounds": {
+        "envelope": "missing",
+        "job": "missing",
+        "next": "missing",
+        "tag": "missing"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 4,
+      "rows": 3,
+      "cells": 11
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 4,
+        "matched": 2,
+        "extras": 2,
+        "reported": 0
+      },
+      "rows": {
+        "source": 3,
+        "converted": 3,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 11,
+        "matched": 6,
+        "extras": 5,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "7d9e75371873e3a8026abbf99b3e295df94167785e05b57c4593349ac9131742"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 3,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "fields": 4,
+    "correct": 0,
+    "flagged": 0,
+    "accuracy": 0.0,
+    "flagged_share": 0.0,
+    "coverage": 0.0,
+    "unflagged_critical": 0,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": false,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 23.09910570899956,
+  "replies_sha256": "02598478bc3668621cb0ba253f6d089d7aa9d0293f6c962f45b15d67c793ee67",
+  "journal_sha256": "7528d3635256cdb940759f8f79c6018903157d267a074bf7eb8f2a622ecd6533"
+}

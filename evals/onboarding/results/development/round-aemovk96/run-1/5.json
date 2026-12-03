@@ -1,0 +1,100 @@
+{
+  "dataset": "stores",
+  "origin": "made-up",
+  "plan": null,
+  "sha256": {
+    "stock.sqlite": "7720f07c35e14d81ed54f65adf3dea52f190a239b525d625608654daac595dcf"
+  },
+  "key_sha256": "dda2b2effbe42bc1d58948881913bf0e741599984d8c852fbca3b195ec8abe2a",
+  "error": "PlanError: no checked plan after repair budget: {'error': \"unknown name 'catalog'\"}",
+  "validation": null,
+  "prediction": {
+    "fields": {}
+  },
+  "score": {
+    "counts": {
+      "source": 5,
+      "correct": 0,
+      "unflagged_wrong": 0,
+      "flagged": 0,
+      "missing": 5
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "accuracy": 0.0,
+    "field_coverage": 0.0,
+    "flagged_share": 0.0,
+    "unflagged_critical": [],
+    "records_exact": null,
+    "grades": {
+      "catalog": {
+        "caption": "missing",
+        "handling": "missing",
+        "tag": "missing"
+      },
+      "tally": {
+        "item": "missing",
+        "length_cm": "missing"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 5,
+      "rows": 4,
+      "cells": 10
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 5,
+        "matched": 4,
+        "extras": 1,
+        "reported": 0
+      },
+      "rows": {
+        "source": 4,
+        "converted": 4,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 10,
+        "matched": 8,
+        "extras": 2,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "ebd41c2e9f09c43ec78d75134d90ebb0520ffd932bf830a908ba37d8041ab690"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "fields": 5,
+    "correct": 0,
+    "flagged": 0,
+    "accuracy": 0.0,
+    "flagged_share": 0.0,
+    "coverage": 0.0,
+    "unflagged_critical": 0,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": false,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 16.24104850005824,
+  "replies_sha256": "04daac61fed4d55bf1a78ad7fe5fac3ab596ec935d1d11eecaa578eef7555c0f",
+  "journal_sha256": "597d52bb1acacc754ae47077bb4a3c70ec23df191119fd0358c0c37cc3f9e3b2"
+}

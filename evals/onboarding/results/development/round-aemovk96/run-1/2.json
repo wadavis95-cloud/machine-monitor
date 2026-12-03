@@ -1,0 +1,137 @@
+{
+  "dataset": "press_archive",
+  "origin": "made-up",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "presses",
+        "kind": "machine",
+        "steps": [],
+        "matches": [
+          {
+            "source": "label",
+            "target": "name",
+            "steps": [],
+            "confidence": "sure",
+            "evidence": "Label appears to be the machine name, as it is distinct and matches the 'name' field in the target format.",
+            "approved": false
+          },
+          {
+            "source": "serial",
+            "target": "id",
+            "steps": [],
+            "confidence": "unsure",
+            "evidence": "Serial number is likely the unique identifier for the machine, but there is a duplicate '007' which may indicate an error in the data.",
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "presses.json": "0e2ad882393440119399473c25cc29ea1d9d2f02a18a415c90d478ed3a40551b"
+  },
+  "key_sha256": "5e9af53ef12199560eca7ce249f9c1614290336330810f3fe7f4bff20310610c",
+  "validation": {
+    "approved": false,
+    "issues": [
+      {
+        "table": "presses",
+        "kind": "machine",
+        "target": "id",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "unsure"
+      },
+      {
+        "kind": "machine",
+        "target": "id",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "duplicate machine ID '007'"
+      }
+    ],
+    "failures": []
+  },
+  "prediction": {
+    "fields": {
+      "presses": {
+        "label": {
+          "uses": {
+            "machine.name": []
+          },
+          "flagged": false
+        },
+        "serial": {
+          "uses": {
+            "machine.id": []
+          },
+          "flagged": true
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 3,
+      "correct": 1,
+      "unflagged_wrong": 0,
+      "flagged": 1,
+      "missing": 1
+    },
+    "mapped_fields": {
+      "correct": 1,
+      "expected": 2,
+      "proposed": 1,
+      "recall": 0.5,
+      "precision": 1.0
+    },
+    "accuracy": 0.3333333333333333,
+    "field_coverage": 0.6666666666666666,
+    "flagged_share": 0.3333333333333333,
+    "unflagged_critical": [],
+    "records_exact": null,
+    "grades": {
+      "presses": {
+        "label": "correct",
+        "samples": "missing",
+        "serial": "flagged"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 3,
+      "rows": 2,
+      "cells": 6
+    },
+    "records_exact": null
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 1,
+      "expected": 2,
+      "proposed": 1,
+      "recall": 0.5,
+      "precision": 1.0
+    },
+    "fields": 3,
+    "correct": 1,
+    "flagged": 1,
+    "accuracy": 0.3333333333333333,
+    "flagged_share": 0.3333333333333333,
+    "coverage": 0.6666666666666666,
+    "unflagged_critical": 0,
+    "reference_cases": 0,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": false,
+      "correct_plan_exact": null
+    }
+  },
+  "seconds": 11.554910958977416,
+  "replies_sha256": "22d9fad42673b836ce17e866890ecd25e7b9d351ef9f4912c9722b7c95a78d4e",
+  "journal_sha256": "9b6ad697b67fd6a0890b99307105fedaf5293143cb8183085d24cf64539b35e8"
+}

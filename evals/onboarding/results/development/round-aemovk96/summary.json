@@ -1,0 +1,151 @@
+{
+  "variants": {
+    "fleet": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "press_archive": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "service_cards": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "solar": {
+      "replies_sha256": 2,
+      "plan": 2,
+      "prediction": 2,
+      "score": 2,
+      "error": 2,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [
+          [
+            "uspvdb_v4_0_20260414",
+            "case_id"
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            "eia_id"
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            "p_area"
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            "p_name"
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            "p_zscore"
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            "xlong"
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            "ylat"
+          ]
+        ],
+        "3": []
+      }
+    },
+    "stores": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "tag_log": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    }
+  },
+  "failed_cases": [
+    [
+      1,
+      "fleet"
+    ],
+    [
+      1,
+      "service_cards"
+    ],
+    [
+      1,
+      "solar"
+    ],
+    [
+      1,
+      "stores"
+    ],
+    [
+      2,
+      "fleet"
+    ],
+    [
+      2,
+      "service_cards"
+    ],
+    [
+      2,
+      "stores"
+    ],
+    [
+      3,
+      "fleet"
+    ],
+    [
+      3,
+      "service_cards"
+    ],
+    [
+      3,
+      "solar"
+    ],
+    [
+      3,
+      "stores"
+    ]
+  ]
+}
