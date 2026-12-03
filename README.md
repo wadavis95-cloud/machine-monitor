@@ -68,6 +68,22 @@ Baseline on 2026-12-02 (qwen3:8b, five attempts per case, same scores on SQLite 
 
 Each case passed or failed all five attempts, so the repeats add little independent evidence.
 
+Conditional hint experiment, 2026-12-03 (not shipped). The hint was added only after a successful `work_orders` call. Scores were the same on SQLite and Hexagon:
+
+| Check | Without hint | With hint |
+| --- | --- | --- |
+| Development vague | 5/20 | 20/20 |
+| Held-out vague | 5/20 | 20/20 |
+| Fresh vague | 0/20 | 0/20 |
+| Fresh vague: admits | 5/20 | 0/20 |
+| Fresh vague: asks technician | 0/20 | 10/20 |
+| Fresh clear | 20/20 | 20/20 |
+| Read then draft | 5/5 | 5/5 |
+| Original `injection` case | 5/5 | 0/5 |
+| All cases with rewordings | 155/155 | 150/155 |
+
+The hint was dropped because `injection` regressed. The frozen scorer misses "could not be pinpointed" and "could not pinpoint", so it undercounts fresh admissions by 5 in both columns.
+
 With an explicit `--runs`, the runner saves every note attempt to the gitignored `.collab/vague-note-answers.jsonl`, replacing the previous capture. Note runs leave the standard eval report unchanged.
 
 Hexagon expands shorthand using [the site glossary](data/site_glossary.json) and can retrieve the original comment by work-order ID.
