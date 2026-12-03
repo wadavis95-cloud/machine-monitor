@@ -1,0 +1,71 @@
+{
+  "overall": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 24,
+      "proposed": 4,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "fields": 78,
+    "correct": 0,
+    "flagged": 2,
+    "accuracy": 0.0,
+    "flagged_share": 0.02564102564102564,
+    "coverage": 0.10256410256410256,
+    "unflagged_critical": 3,
+    "reference_cases": 5,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": false,
+      "correct_plan_exact": true
+    }
+  },
+  "made-up": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 13,
+      "proposed": 4,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "fields": 16,
+    "correct": 0,
+    "flagged": 2,
+    "accuracy": 0.0,
+    "flagged_share": 0.125,
+    "coverage": 0.5,
+    "unflagged_critical": 3,
+    "reference_cases": 3,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": false,
+      "correct_plan_exact": true
+    }
+  },
+  "real": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 11,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "fields": 62,
+    "correct": 0,
+    "flagged": 0,
+    "accuracy": 0.0,
+    "flagged_share": 0.0,
+    "coverage": 0.0,
+    "unflagged_critical": 0,
+    "reference_cases": 2,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": false,
+      "correct_plan_exact": true
+    }
+  }
+}

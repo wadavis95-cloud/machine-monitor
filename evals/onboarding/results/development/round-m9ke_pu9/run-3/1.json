@@ -1,0 +1,129 @@
+{
+  "dataset": "fleet",
+  "origin": "real",
+  "plan": null,
+  "sha256": {
+    "2a8x-bxjm.json": "b3dc4116147f63b8162c6cfb12fad454f15fae69e8a05597bff7575c59a5667d"
+  },
+  "key_sha256": "4e1ec0f28523ff38f595c2a36107348a2a68a56ab3ca8a2d0afe4d4da6183aad",
+  "error": "PlanError: no checked plan after repair budget: {'error': 'field alias collision'}",
+  "validation": null,
+  "prediction": {
+    "fields": {}
+  },
+  "score": {
+    "counts": {
+      "source": 36,
+      "correct": 0,
+      "unflagged_wrong": 0,
+      "flagged": 0,
+      "missing": 36
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 7,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "accuracy": 0.0,
+    "field_coverage": 0.0,
+    "flagged_share": 0.0,
+    "unflagged_critical": [],
+    "records_exact": null,
+    "grades": {
+      "2a8x-bxjm": {
+        "comml_cost": "missing",
+        "create_date": "missing",
+        "datetime_closed": "missing",
+        "datetime_due": "missing",
+        "datetime_finished": "missing",
+        "datetime_first_labor": "missing",
+        "datetime_in_service": "missing",
+        "datetime_open": "missing",
+        "datetime_out_service": "missing",
+        "datetime_pm_sched": "missing",
+        "datetime_unit_in": "missing",
+        "delay_hours": "missing",
+        "dept_equip_dept": "missing",
+        "dept_equip_dept_name": "missing",
+        "downtime_hrs_shop": "missing",
+        "downtime_hrs_user": "missing",
+        "eq_equip_no": "missing",
+        "eq_parent_equip_no": "missing",
+        "job_type": "missing",
+        "labor_cost": "missing",
+        "labor_hours": "missing",
+        "loc_work_order_loc": "missing",
+        "loc_work_order_loc_name": "missing",
+        "meter_1_life_total": "missing",
+        "meter_1_reading": "missing",
+        "parts_cost": "missing",
+        "pri_priority_code": "missing",
+        "qty_est_hours": "missing",
+        "reas_for_repair_desc": "missing",
+        "reas_reas_for_repair": "missing",
+        "total_cost": "missing",
+        "unique_work_order_no": "missing",
+        "warranty": "missing",
+        "work_order_no": "missing",
+        "work_order_status": "missing",
+        "work_order_yr": "missing"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 36,
+      "rows": 50,
+      "cells": 1671
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 36,
+        "matched": 7,
+        "extras": 29,
+        "reported": 0
+      },
+      "rows": {
+        "source": 50,
+        "converted": 48,
+        "rejected": 2
+      },
+      "cells": {
+        "source": 1671,
+        "matched": 303,
+        "extras": 1304,
+        "reported": 64
+      }
+    },
+    "conversion_sha256": "a06e7517be7e7124b315a298df480c50f4f69ecd72262b31fa6eacc81d1e783d"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 7,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "fields": 36,
+    "correct": 0,
+    "flagged": 0,
+    "accuracy": 0.0,
+    "flagged_share": 0.0,
+    "coverage": 0.0,
+    "unflagged_critical": 0,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": false,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 283.5659615000477,
+  "replies_sha256": "e4f7228cc8754454cbdff5f45f63d80ed23b03b6a39ea9687490c85504d600df",
+  "journal_sha256": "4e994ff1d467063ddd53d1b24075ff087042b50613667251dcf4cea6871e0161"
+}

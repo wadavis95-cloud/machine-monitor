@@ -1,0 +1,119 @@
+{
+  "dataset": "solar",
+  "origin": "real",
+  "plan": null,
+  "sha256": {
+    "source/uspvdb_v4_0_20260414.csv": "2af547e8c2ff80bce554a9119e6c1a0c3ce5455d3292ac072232d3fb43e61cfd"
+  },
+  "key_sha256": "a95e67231932494eb10b13223bed5de86d544c0244c9a9c1baa084b238e05d77",
+  "error": "PlanError: no checked plan after repair budget: {'error': \"duplicate target 'id'\"}",
+  "validation": null,
+  "prediction": {
+    "fields": {}
+  },
+  "score": {
+    "counts": {
+      "source": 26,
+      "correct": 0,
+      "unflagged_wrong": 0,
+      "flagged": 0,
+      "missing": 26
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "accuracy": 0.0,
+    "field_coverage": 0.0,
+    "flagged_share": 0.0,
+    "unflagged_critical": [],
+    "records_exact": null,
+    "grades": {
+      "uspvdb_v4_0_20260414": {
+        "case_id": "missing",
+        "eia_id": "missing",
+        "multi_poly": "missing",
+        "p_agrivolt": "missing",
+        "p_area": "missing",
+        "p_axis": "missing",
+        "p_azimuth": "missing",
+        "p_battery": "missing",
+        "p_cap_ac": "missing",
+        "p_cap_dc": "missing",
+        "p_comm": "missing",
+        "p_county": "missing",
+        "p_dig_conf": "missing",
+        "p_img_date": "missing",
+        "p_name": "missing",
+        "p_pwr_reg": "missing",
+        "p_state": "missing",
+        "p_sys_type": "missing",
+        "p_tech_pri": "missing",
+        "p_tech_sec": "missing",
+        "p_tilt": "missing",
+        "p_type": "missing",
+        "p_year": "missing",
+        "p_zscore": "missing",
+        "xlong": "missing",
+        "ylat": "missing"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 26,
+      "rows": 50,
+      "cells": 1300
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 26,
+        "matched": 4,
+        "extras": 22,
+        "reported": 0
+      },
+      "rows": {
+        "source": 50,
+        "converted": 50,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 1300,
+        "matched": 200,
+        "extras": 1100,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "dcd27d9db5a7dbe1868bd929af9ea93064f5e817a43b4e5f8f4a0506a97d9233"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "fields": 26,
+    "correct": 0,
+    "flagged": 0,
+    "accuracy": 0.0,
+    "flagged_share": 0.0,
+    "coverage": 0.0,
+    "unflagged_critical": 0,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": false,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 208.67558620800264,
+  "replies_sha256": "6ce25591c01149269a7bf2119473844eca9831b94e502a63f5710ff2be95587a",
+  "journal_sha256": "919a06a1fec40258aad2341f26f4a621bd211770f48ef6aae26d54c540314487"
+}

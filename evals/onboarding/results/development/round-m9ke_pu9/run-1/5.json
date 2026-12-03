@@ -1,0 +1,320 @@
+{
+  "dataset": "stores",
+  "origin": "made-up",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "catalog",
+        "kind": "part",
+        "steps": [
+          {
+            "op": "join_tables",
+            "left": "caption",
+            "table": "catalog",
+            "right": "caption",
+            "fields": {
+              "caption": "name"
+            }
+          },
+          {
+            "op": "join_tables",
+            "left": "tag",
+            "table": "catalog",
+            "right": "tag",
+            "fields": {
+              "tag": "id"
+            }
+          },
+          {
+            "op": "join_tables",
+            "left": "handling",
+            "table": "catalog",
+            "right": "handling",
+            "fields": {
+              "handling": "stock"
+            }
+          }
+        ],
+        "matches": [
+          {
+            "source": "caption",
+            "target": "name",
+            "steps": [],
+            "evidence": "Caption appears to be the primary identifier for the part name.",
+            "confidence": "sure",
+            "approved": false
+          },
+          {
+            "source": "tag",
+            "target": "id",
+            "steps": [],
+            "evidence": "Tag appears to be a unique identifier for the part.",
+            "confidence": "sure",
+            "approved": false
+          },
+          {
+            "source": "handling",
+            "target": "stock",
+            "steps": [],
+            "evidence": "Handling instructions may correspond to stock management details.",
+            "confidence": "unsure",
+            "approved": false
+          }
+        ]
+      },
+      {
+        "table": "tally",
+        "kind": "work",
+        "steps": [
+          {
+            "op": "join_tables",
+            "left": "item",
+            "table": "tally",
+            "right": "item",
+            "fields": {
+              "item": "machine"
+            }
+          }
+        ],
+        "matches": [
+          {
+            "source": "item",
+            "target": "machine",
+            "steps": [],
+            "evidence": "The 'item' field in the tally table appears to uniquely identify a machine, as it has distinct values and no blank entries.",
+            "confidence": "sure",
+            "approved": false
+          },
+          {
+            "source": "length_cm",
+            "target": "parts",
+            "steps": [],
+            "evidence": "The 'length_cm' field in the tally table may represent the length of parts associated with a machine, though the exact relationship is unclear.",
+            "confidence": "unsure",
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "stock.sqlite": "7720f07c35e14d81ed54f65adf3dea52f190a239b525d625608654daac595dcf"
+  },
+  "key_sha256": "dda2b2effbe42bc1d58948881913bf0e741599984d8c852fbca3b195ec8abe2a",
+  "validation": {
+    "approved": false,
+    "issues": [
+      {
+        "table": "catalog",
+        "kind": "part",
+        "target": "stock",
+        "confidence": "unsure",
+        "required": false,
+        "reason": "unsure"
+      },
+      {
+        "table": "tally",
+        "kind": "work",
+        "target": "id",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "tally",
+        "kind": "work",
+        "target": "type",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "tally",
+        "kind": "work",
+        "target": "status",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "tally",
+        "kind": "work",
+        "target": "summary",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "tally",
+        "kind": "work",
+        "target": "parts",
+        "confidence": "unsure",
+        "required": false,
+        "reason": "unsure"
+      }
+    ],
+    "failures": []
+  },
+  "prediction": {
+    "fields": {
+      "catalog": {
+        "caption": {
+          "uses": {
+            "join": [
+              {
+                "op": "join_tables",
+                "left": "caption",
+                "table": "catalog",
+                "right": "caption"
+              }
+            ],
+            "part.name": []
+          },
+          "flagged": false
+        },
+        "tag": {
+          "uses": {
+            "join": [
+              {
+                "op": "join_tables",
+                "left": "tag",
+                "table": "catalog",
+                "right": "tag"
+              }
+            ],
+            "part.id": []
+          },
+          "flagged": false
+        },
+        "handling": {
+          "uses": {
+            "join": [
+              {
+                "op": "join_tables",
+                "left": "handling",
+                "table": "catalog",
+                "right": "handling"
+              }
+            ],
+            "part.stock": []
+          },
+          "flagged": true
+        }
+      },
+      "tally": {
+        "item": {
+          "uses": {
+            "join": [
+              {
+                "op": "join_tables",
+                "left": "item",
+                "table": "tally",
+                "right": "item"
+              }
+            ],
+            "work.machine": []
+          },
+          "flagged": false
+        },
+        "length_cm": {
+          "uses": {
+            "work.parts": []
+          },
+          "flagged": true
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 5,
+      "correct": 0,
+      "unflagged_wrong": 3,
+      "flagged": 2,
+      "missing": 0
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 3,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "accuracy": 0.0,
+    "field_coverage": 1.0,
+    "flagged_share": 0.4,
+    "unflagged_critical": [
+      [
+        "tally",
+        "item"
+      ]
+    ],
+    "records_exact": null,
+    "grades": {
+      "catalog": {
+        "caption": "unflagged_wrong",
+        "handling": "flagged",
+        "tag": "unflagged_wrong"
+      },
+      "tally": {
+        "item": "unflagged_wrong",
+        "length_cm": "flagged"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 5,
+      "rows": 4,
+      "cells": 10
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 5,
+        "matched": 4,
+        "extras": 1,
+        "reported": 0
+      },
+      "rows": {
+        "source": 4,
+        "converted": 4,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 10,
+        "matched": 8,
+        "extras": 2,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "ebd41c2e9f09c43ec78d75134d90ebb0520ffd932bf830a908ba37d8041ab690"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 3,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "fields": 5,
+    "correct": 0,
+    "flagged": 2,
+    "accuracy": 0.0,
+    "flagged_share": 0.4,
+    "coverage": 1.0,
+    "unflagged_critical": 1,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 44.02490608301014,
+  "replies_sha256": "140b8971100b1f2f2fe51acb7b8273b4d5c19c7993232dc8f9ff7bbb87e4067e",
+  "journal_sha256": "977fcba07f2d546c529ca23c471f4164fe4d106119fd8538698bc4d7aff220c4"
+}
