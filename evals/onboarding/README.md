@@ -36,3 +36,39 @@ Without raw rows the scorer recognizes literal renames, unit aliases, group-key 
 Supply optional `records` to measure converted records separately. Exact comparison ignores JSON object key order and preserves row order and scalar representation. A null score means record conversion was not measured. On an unexpressible case, an empty output leaves that metric null and any emitted records score false. The per-field grades support inspection and aggregation without rerunning a predictor.
 
 To verify the frozen samples, complete source-field coverage, expected records and refusals, run `.venv/bin/python -m pytest -q test_onboarding_datasets.py`.
+
+## Reviewing a name match in the terminal
+
+With Python 3.14, run `python3.14 -m onboarding.review EXPORT review.json`. Use a local CSV folder, JSON export or SQLite file. The command creates a draft on the first visit. Later visits read your edits. The summary shows each match, its evidence and approval, followed by validation findings and failed rows.
+
+Edit the JSON to correct the record kind, source, target or steps. Check the evidence for each match. Set reviewed matches to `"confidence": "sure"` and `"approved": true`, then set the plan's top-level `"approved": true`. A null target with `"confidence": "no match"` keeps the original field as an extra. Rerun the summary to see remaining issues. Run `python3.14 -m onboarding.review EXPORT review.json --convert` to print records and the reconciliation report.
+
+## Reproducing the development baselines
+
+`make eval-onboarding` runs **exact names** and **name parts** on the same exports. Each produces an unsigned plan for the same validator and scorer. The exact-names matcher sees table and column names from the profile. It folds case and punctuation and recognizes target field names, kind-prefixed names and ID suffixes on references. It prefers a table named for a record kind (singular or plural), then the kind with the most required names matched, then the most names matched overall. For a tie it uses schema order to supply an editable recipe and flags the affected fields. Competing columns also receive a flag. A name with no candidate is proposed as an extra. The baseline proposes direct matches only.
+
+A pre-approval validation trial on the full export checks optional fields as well as required ones. Pending signatures are displayed separately from uncertainty. A field is flagged for an unsure proposal or a validator finding about its target. Row failures are retained with their reasons. The conversion command enforces the approvals in the actual file.
+
+The original exact-names measurement is saved in `results/baseline.json` (SHA-256 `1d9e455c8d33c035479f2fefaff00c4223114fdfaf66dd6302d3aa98131db3bc`). It contains the base commit, hashes of the measured Python files (including worktree changes), UTC start time, elapsed profile-plus-proposal seconds per case, raw-file and key hashes, plans, validation, field decisions, scores and reference conversion receipts. Subsequent evaluations compare deterministic results with the saved measurement and preserve the original timings.
+
+`make verify-onboarding` replays the saved plans, checks the raw bytes and key hashes, regrades every field and recomputes the summaries. For each expressible reference plan it converts twice, compares complete records and rejections with the key, and reconciles physical field, cell and row counts. A reused lookup or pivot group contributes its original row references once each. A case without an expressible reference plan retains its source counts and shows reference exactness as N/A.
+
+Marks use all physical fields as the denominator, including across datasets. They cover at least 80% correct, zero unflagged critical errors, 100% coverage and exact output for applicable reference plans. Flagged share is reported separately. Successful commands indicate a reproducible measurement. The table shows which quality marks the baseline reached on development data.
+
+### Name-parts rules fixed before measurement
+
+The builder had seen all six development datasets. The following rules were specified before measuring name parts. They use the target schema and common identifier conventions. Only table names, column names and observed type labels enter the matcher. The matcher makes direct assignments with no conversion steps. The hypothesis is that whole words inside longer names will recover some of the mappings exact names missed. We keep the first run regardless of its score.
+
+1. Split names on punctuation, underscores and whitespace. Split ASCII camel case at lowercase-or-digit to uppercase transitions and before the last capital in an acronym followed by lowercase. Fold case, ignore word order and count each word once. This lets common identifier styles share a spelling while keeping complete words distinct.
+2. For each target, look for all its words within the column name. A reference with target type ID can also spell out the word “id”. Each spelling can include its record kind as a qualifier (singular or with a trailing “s”). Prefer an exact word-set match, then the spelling with more words. This gives a qualified reference more evidence than the word “id” alone. Use only spellings derived from the schema.
+3. Apply the type veto to the strongest lexical candidates. Ignore nulls and require at least one remaining type. Every remaining type must be accepted by the target's direct conversion. Text and dates accept strings, IDs accept strings or integers, numbers accept strings, integers or numbers, lists accept arrays, and objects accept objects. Strings can carry numbers or dates in text exports. The common validator checks the actual values. Flag an incompatible match or equally strong compatible targets for review. A weaker spelling cannot take over after a veto.
+4. Choose one kind per table. First prefer a kind word in the table name, accepting its simple plural. Then prefer more distinct required targets with a single compatible choice, then more distinct targets overall, then more such columns containing the kind word. These tie-breakers favor required coverage and explicit kind evidence. For a remaining tie use schema order for the editable draft and flag every column with a lexical candidate in any tied kind.
+5. Within the chosen kind, a target can be assigned once. Keep the uniquely strongest column for it and flag weaker competing columns. If the strongest columns tie, flag them all. This avoids breaking a semantic tie by column order. A column with no candidate stays an extra. Every match starts unapproved. Both methods use the same validator flags and row-failure reporting.
+
+### Mapped-field recall and precision
+
+On the real exports, exact names proposed every field as an extra. The key agreed on 51 of 62 fields, yielding 82.3% accuracy with zero recovered mappings. Accuracy gives each correct extra the same credit as a correct mapping.
+
+Both new rates count each physical field once. A mapped field has a target or structural use such as a join, pivot or grouping key. The shared numerator counts fully correct, unflagged mappings. Recall divides by all mapped fields in the key, including missing and flagged proposals. Precision divides by all confident mapped proposals, including wrong assignments on fields keyed as extra or report. Extra-only and report-only decisions earn no mapping credit. A zero denominator is shown as N/A. Origin and overall rates use summed counts. These diagnostics leave all four pass marks intact.
+
+`results/baseline_name_parts.json` contains the name-parts measurement and the exact-names mapped-field supplement indexed by dataset and group. The supplement identifies the original file by checksum. Evaluation and verification reproduce both methods' rates, including numerator and denominators. Verification uses saved plans.

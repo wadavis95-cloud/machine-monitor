@@ -89,7 +89,7 @@ def check_match(match, fields, targets):
         isinstance(match["evidence"], str) and match["evidence"].strip(),
         "missing match evidence",
     )
-    if target is not None or match["confidence"] != "no match":
+    if target is not None or match["confidence"] == "sure":
         known(target, targets)
     steps = match["steps"]
     require(isinstance(steps, list), "expected a list of field steps")
