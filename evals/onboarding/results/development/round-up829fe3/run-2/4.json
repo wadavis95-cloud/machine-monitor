@@ -1,0 +1,549 @@
+{
+  "dataset": "solar",
+  "origin": "real",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "uspvdb_v4_0_20260414",
+        "kind": "part",
+        "matches": [
+          {
+            "source": "p_county",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'unit'. Descriptive text with limited distinct values",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_pwr_reg",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'unit'. Descriptive text with limited distinct values",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_state",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'unit'. Descriptive text with limited distinct values",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "4",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'unit'. The samples are numeric strings representing units, and the column name '4' likely refers to a unit identifier.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "3",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'unit'. The samples are numeric strings representing units, and the column name '3' likely refers to a unit identifier.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "2",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'unit'. The samples are numeric strings representing units, and the column name '2' likely refers to a unit identifier.",
+            "steps": [],
+            "approved": false
+          }
+        ],
+        "steps": [
+          {
+            "op": "rows_to_columns",
+            "group_by": [
+              "p_state",
+              "p_county",
+              "p_pwr_reg"
+            ],
+            "key": "p_dig_conf",
+            "value": "p_cap_ac",
+            "columns": {
+              "4": "4",
+              "3": "3",
+              "2": "2"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "source/uspvdb_v4_0_20260414.csv": "2af547e8c2ff80bce554a9119e6c1a0c3ce5455d3292ac072232d3fb43e61cfd"
+  },
+  "key_sha256": "a95e67231932494eb10b13223bed5de86d544c0244c9a9c1baa084b238e05d77",
+  "validation": {
+    "approved": false,
+    "issues": [
+      {
+        "table": "uspvdb_v4_0_20260414",
+        "kind": "part",
+        "target": "id",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "uspvdb_v4_0_20260414",
+        "kind": "part",
+        "target": "name",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      }
+    ],
+    "failures": [
+      {
+        "source_ref": [
+          [
+            "uspvdb_v4_0_20260414",
+            6
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            12
+          ]
+        ],
+        "reason": "duplicate pivot key '4'"
+      },
+      {
+        "source_ref": [
+          [
+            "uspvdb_v4_0_20260414",
+            7
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            10
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            11
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            19
+          ]
+        ],
+        "reason": "duplicate pivot key '4'"
+      },
+      {
+        "source_ref": [
+          [
+            "uspvdb_v4_0_20260414",
+            15
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            20
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            27
+          ]
+        ],
+        "reason": "duplicate pivot key '4'"
+      },
+      {
+        "source_ref": [
+          [
+            "uspvdb_v4_0_20260414",
+            16
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            33
+          ]
+        ],
+        "reason": "duplicate pivot key '4'"
+      },
+      {
+        "source_ref": [
+          [
+            "uspvdb_v4_0_20260414",
+            22
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            29
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            30
+          ]
+        ],
+        "reason": "duplicate pivot key '4'"
+      },
+      {
+        "source_ref": [
+          [
+            "uspvdb_v4_0_20260414",
+            26
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            48
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            49
+          ]
+        ],
+        "reason": "duplicate pivot key '4'"
+      },
+      {
+        "source_ref": [
+          [
+            "uspvdb_v4_0_20260414",
+            31
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            32
+          ]
+        ],
+        "reason": "duplicate pivot key '4'"
+      },
+      {
+        "source_ref": [
+          [
+            "uspvdb_v4_0_20260414",
+            39
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            42
+          ]
+        ],
+        "reason": "duplicate pivot key '4'"
+      },
+      {
+        "source_ref": [
+          [
+            "uspvdb_v4_0_20260414",
+            41
+          ],
+          [
+            "uspvdb_v4_0_20260414",
+            50
+          ]
+        ],
+        "reason": "duplicate pivot key '4'"
+      }
+    ]
+  },
+  "prediction": {
+    "fields": {
+      "uspvdb_v4_0_20260414": {
+        "p_state": {
+          "uses": {
+            "group": [
+              {
+                "op": "rows_to_columns",
+                "group_by": [
+                  "p_state",
+                  "p_county",
+                  "p_pwr_reg"
+                ],
+                "key": "p_dig_conf",
+                "value": "p_cap_ac"
+              }
+            ]
+          },
+          "flagged": true
+        },
+        "p_county": {
+          "uses": {
+            "group": [
+              {
+                "op": "rows_to_columns",
+                "group_by": [
+                  "p_state",
+                  "p_county",
+                  "p_pwr_reg"
+                ],
+                "key": "p_dig_conf",
+                "value": "p_cap_ac"
+              }
+            ]
+          },
+          "flagged": true
+        },
+        "p_pwr_reg": {
+          "uses": {
+            "group": [
+              {
+                "op": "rows_to_columns",
+                "group_by": [
+                  "p_state",
+                  "p_county",
+                  "p_pwr_reg"
+                ],
+                "key": "p_dig_conf",
+                "value": "p_cap_ac"
+              }
+            ]
+          },
+          "flagged": true
+        },
+        "p_name": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_tech_pri": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_type": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_sys_type": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "ylat": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_azimuth": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "multi_poly": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_tech_sec": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "eia_id": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_comm": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_tilt": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "case_id": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_battery": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_zscore": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_img_date": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_agrivolt": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_area": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_year": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_cap_dc": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_axis": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "xlong": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_dig_conf": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "p_cap_ac": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 26,
+      "correct": 19,
+      "unflagged_wrong": 2,
+      "flagged": 5,
+      "missing": 0
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "accuracy": 0.7307692307692307,
+    "field_coverage": 1.0,
+    "flagged_share": 0.19230769230769232,
+    "unflagged_critical": [
+      [
+        "uspvdb_v4_0_20260414",
+        "case_id"
+      ]
+    ],
+    "records_exact": null,
+    "grades": {
+      "uspvdb_v4_0_20260414": {
+        "case_id": "unflagged_wrong",
+        "eia_id": "correct",
+        "multi_poly": "correct",
+        "p_agrivolt": "correct",
+        "p_area": "correct",
+        "p_axis": "correct",
+        "p_azimuth": "correct",
+        "p_battery": "correct",
+        "p_cap_ac": "flagged",
+        "p_cap_dc": "correct",
+        "p_comm": "correct",
+        "p_county": "flagged",
+        "p_dig_conf": "flagged",
+        "p_img_date": "correct",
+        "p_name": "unflagged_wrong",
+        "p_pwr_reg": "flagged",
+        "p_state": "flagged",
+        "p_sys_type": "correct",
+        "p_tech_pri": "correct",
+        "p_tech_sec": "correct",
+        "p_tilt": "correct",
+        "p_type": "correct",
+        "p_year": "correct",
+        "p_zscore": "correct",
+        "xlong": "correct",
+        "ylat": "correct"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 26,
+      "rows": 50,
+      "cells": 1300
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 26,
+        "matched": 4,
+        "extras": 22,
+        "reported": 0
+      },
+      "rows": {
+        "source": 50,
+        "converted": 50,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 1300,
+        "matched": 200,
+        "extras": 1100,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "dcd27d9db5a7dbe1868bd929af9ea93064f5e817a43b4e5f8f4a0506a97d9233"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "fields": 26,
+    "correct": 19,
+    "flagged": 5,
+    "accuracy": 0.7307692307692307,
+    "flagged_share": 0.19230769230769232,
+    "coverage": 1.0,
+    "unflagged_critical": 1,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 39.796300624962896,
+  "replies_sha256": "f1565489116b767d16f78d60a6b23ad4e08b0caddbcc8e084c7524273af845ad",
+  "journal_sha256": "0cb0c94faa5dfe3a2c3cd83fd86b2e7e339f1a62fe8740619a79b0579aad15c3"
+}
