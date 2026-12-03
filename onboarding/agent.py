@@ -3,6 +3,7 @@
 from collections import Counter
 from copy import deepcopy
 
+from .accounting import source_refs
 from .agent_layout import ask_join, ask_pivot
 from .agent_questions import Questions
 from .agent_values import ask_values
@@ -73,7 +74,9 @@ def draft_table(questions, table, summary, tables):
                 {
                     "event": "validation",
                     "error": "pivot produced no groups",
-                    "failures": failures,
+                    "failures": [
+                        (source_refs(refs), reason) for refs, reason in failures
+                    ],
                 }
             )
             return recipe, fields
