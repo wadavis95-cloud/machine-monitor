@@ -1,0 +1,13 @@
+{
+  "approved": true,
+  "records": [{
+    "table": "gauges",
+    "kind": "reading",
+    "matches": [
+      {"source": "Tag", "target": "machine", "steps": [{"op": "rename"}], "evidence": "The tag is the asset label, including leading zeros.", "confidence": "sure", "approved": true},
+      {"source": "Channel", "target": "measurement", "steps": [], "evidence": "Channel names identify the measured quantity.", "confidence": "sure", "approved": true},
+      {"source": "Dial", "target": "value", "steps": [{"op": "convert_unit", "from": "F", "to": "C", "unit_field": "Scale"}], "evidence": "Scale identifies Fahrenheit on each row.", "confidence": "sure", "approved": true},
+      {"source": "Taken", "target": "time", "steps": [{"op": "read_date", "format": "dmy"}], "evidence": "The 13th establishes day before month.", "confidence": "sure", "approved": true}
+    ]
+  }]
+}
