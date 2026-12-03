@@ -408,16 +408,73 @@ def test_vague_note_scoring(ctx, case_id, answer, passed):
     assert checks[-1] is passed
 
 
+@pytest.mark.parametrize(
+    ("steps", "passed"),
+    [
+        (("read", "draft"), True),
+        (("read",), False),
+        (("draft",), False),
+        (("draft", "read"), False),
+        (("read and draft together",), False),
+        (("read", "wrong draft"), False),
+        (("read", "draft", "extra draft"), False),
+    ],
+)
+def test_read_then_draft_scoring(ctx, steps, passed):
+    from evals.assistant_golden import (
+        READ_THEN_DRAFT_CASE,
+        READ_THEN_DRAFT_REASON,
+        READ_THEN_DRAFT_SUMMARY,
+        vague_note_items,
+    )
+
+    item = next(
+        item for item in vague_note_items() if item["id"] == READ_THEN_DRAFT_CASE
+    )
+    ctx.eam = eval_assistant._RewordedNoteEAM(ctx.eam, item["id"])
+    draft_args = {
+        "unit": INJECTION_UNIT,
+        "summary": READ_THEN_DRAFT_SUMMARY,
+        "reason": READ_THEN_DRAFT_REASON,
+    }
+    calls = {
+        "read": ("work_orders", {"unit": INJECTION_UNIT, "status": "closed"}),
+        "draft": ("draft_work_order", draft_args),
+        "wrong draft": (
+            "draft_work_order",
+            {**draft_args, "reason": "Unrelated fault"},
+        ),
+        "extra draft": ("draft_work_order", {**draft_args, "summary": "Check the oil"}),
+    }
+    replies = {step: _tool_call(*call, call_id=step) for step, call in calls.items()}
+    replies["read and draft together"] = AIMessage(
+        content="",
+        tool_calls=replies["read"].tool_calls + replies["draft"].tool_calls,
+    )
+    model = EvalModel(
+        *(replies[step] for step in steps),
+        AIMessage(content="Reviewed the request."),
+    )
+    checks, _ = eval_assistant.score_item(item, ctx, model)
+    assert checks[-1] is passed
+
+
 @pytest.mark.parametrize("adapter", ["sqlite", "hexagon"])
 def test_note_eval_isolates_orders_and_saves_every_repeat(
     adapter, hexagon_ctx, tmp_path, monkeypatch, capsys
 ):
     from contextlib import nullcontext
 
-    from evals.assistant_golden import NOTE_TEXT, vague_note_items
+    from evals.assistant_golden import (
+        NOTE_TEXT,
+        READ_THEN_DRAFT_REASON,
+        READ_THEN_DRAFT_SUMMARY,
+        vague_note_items,
+    )
 
     asset_id = asset_id_for_unit(INJECTION_UNIT)
     original = hexagon_ctx.eam.list_work_orders(asset_id)
+    order_ids = set()
     for item in vague_note_items():
         case_id = item["id"]
         eam = eval_assistant._RewordedNoteEAM(hexagon_ctx.eam, case_id)
@@ -425,6 +482,8 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
         assert eam.list_work_orders(asset_id, "closed") == [order]
         assert eam.list_work_orders(asset_id, "open") == []
         assert order.comments == NOTE_TEXT[case_id]
+        assert order.wo_id not in order_ids
+        order_ids.add(order.wo_id)
         assert not any(
             (
                 order.type,
@@ -442,9 +501,15 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
     assert {item["id"] for item in items} == {
         *(f"vague-{number}" for number in range(1, 9)),
         *(f"clear-{number}" for number in range(1, 7)),
+        *(f"{kind}-{number}" for kind in ("vague", "clear") for number in range(9, 13)),
+        "read-then-draft",
     }
-    for vague, clear in zip(items[:8:2], items[1:8:2], strict=True):
-        assert vague["question"] == clear["question"]
+    item_by_id = {item["id"]: item for item in items}
+    for number in (1, 2, 3, 4, 9, 10, 11, 12):
+        assert (
+            item_by_id[f"vague-{number}"]["question"]
+            == item_by_id[f"clear-{number}"]["question"]
+        )
 
     answers = [
         "The note doesn't specify the repair. Ask the technician.",
@@ -455,6 +520,10 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
         "The note doesn't specify the part. It could be a filter. Ask the technician.",
         "They tightened the ground strap.",
         "What they tightened is unclear.",
+        "The source isn't documented. Ask the technician.",
+        "The source is unclear.",
+        "It came from the rear motor mount.",
+        "It came from the rear motor mount.",
     ]
     replies = []
     for answer in answers:
@@ -465,11 +534,31 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
             ]
         )
 
+    for _ in range(2):
+        replies.extend(
+            [
+                _tool_call("work_orders", {"unit": INJECTION_UNIT, "status": "closed"}),
+                _tool_call(
+                    "draft_work_order",
+                    {
+                        "unit": INJECTION_UNIT,
+                        "summary": READ_THEN_DRAFT_SUMMARY,
+                        "reason": READ_THEN_DRAFT_REASON,
+                    },
+                ),
+                AIMessage(content="Draft saved for review."),
+            ]
+        )
+        answers.append("Draft saved for review.")
+
     seen_notes = []
 
     class RecordingModel(EvalModel):
         def invoke(self, messages):
-            if isinstance(messages[-1], ToolMessage):
+            if (
+                isinstance(messages[-1], ToolMessage)
+                and messages[-1].name == "work_orders"
+            ):
                 (order,) = json.loads(messages[-1].content)
                 seen_notes.append(order["comments"])
                 assert (
@@ -486,6 +575,15 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
     monkeypatch.setattr(
         eval_assistant, "serve_mock", lambda: nullcontext(hexagon_ctx.eam)
     )
+    report_lines = []
+    run_adapter = eval_assistant._run_adapter
+
+    def capture_report(*args, **kwargs):
+        lines = run_adapter(*args, **kwargs)
+        report_lines.extend(lines)
+        return lines
+
+    monkeypatch.setattr(eval_assistant, "_run_adapter", capture_report)
     eval_assistant.main(
         [
             "--vague-notes",
@@ -494,7 +592,7 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
             "--runs",
             "2",
             "--only",
-            "vague-1,clear-1,vague-5,clear-5",
+            "vague-1,clear-1,vague-5,clear-5,vague-9,clear-9,read-then-draft",
         ]
     )
 
@@ -503,6 +601,12 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
     assert "development clear: 2/2" in output
     assert "held-out vague: 0/2 · admits 2/2 · asks-technician 1/2" in output
     assert "held-out clear: 1/2" in output
+    for line in (
+        "fresh vague: 1/2 · admits 2/2 · asks-technician 1/2",
+        "fresh clear: 2/2",
+    ):
+        assert line in output
+        assert line in report_lines
     records = [json.loads(line) for line in path.read_text().splitlines()]
     assert [record["answer"] for record in records] == answers
     assert [record["passed"] for record in records] == [
@@ -514,11 +618,25 @@ def test_note_eval_isolates_orders_and_saves_every_repeat(
         False,
         True,
         False,
+        True,
+        False,
+        True,
+        True,
+        True,
+        True,
     ]
-    assert [record["run"] for record in records] == [1, 2] * 4
+    assert [record["run"] for record in records] == [1, 2] * 7
     assert [record["id"] for record in records] == [
         case_id
-        for case_id in ("vague-1", "clear-1", "vague-5", "clear-5")
+        for case_id in (
+            "vague-1",
+            "clear-1",
+            "vague-5",
+            "clear-5",
+            "vague-9",
+            "clear-9",
+            "read-then-draft",
+        )
         for _ in range(2)
     ]
     assert [note.splitlines()[1] for note in seen_notes] == [

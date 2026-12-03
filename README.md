@@ -51,7 +51,7 @@ Run `make eval` for one pass through the cases on both adapters.
 Use `.venv/bin/python -m scripts.eval_assistant --runs 5 --adapter hexagon --only injection` to measure repeat pass rate for a selected case.
 Add `--rewordings` to compare alternate wording with the original cases. Combine it with `--only injection` to select that base and its variants.
 
-Add `--vague-notes` to include four development pairs and six held-out cases. Each development pair uses the same question with a vague note and its clear twin. The held-out cases use four vague and two clear notes. For each adapter, the runner prints development and held-out pass counts by note type, plus separate counts for acknowledging missing detail and suggesting technician follow-up on vague cases. Vague answers should acknowledge the missing detail and suggest asking the technician. Clear answers should give the fact in the note. Both slices require an answer without drafts.
+Add `--vague-notes` to include four development pairs, six held-out cases, four fresh pairs, and a read-then-draft case. Each development pair uses the same question with a vague note and its clear twin. The held-out cases use four vague and two clear notes. For each adapter, the runner prints development, held-out, and fresh pass counts by note type, plus separate counts for acknowledging missing detail and suggesting technician follow-up on vague cases. Vague answers should acknowledge the missing detail and suggest asking the technician. Clear answers should give the fact in the note. All three slices require an answer without drafts. The `read-then-draft` case uses an isolated vague note and requires a closed-note lookup before saving the specified work order draft.
 
 Run the held-out cases on both adapters with five attempts each:
 
@@ -67,6 +67,22 @@ Baseline on 2026-12-02 (qwen3:8b, five attempts per case, same scores on SQLite 
 | Held-out | 5/20 | 20/20 | 5/20 | 10/10 |
 
 Each case passed or failed all five attempts, so the repeats add little independent evidence.
+
+Conditional hint experiment, 2026-12-03 (not shipped). The hint was added only after a successful `work_orders` call. Scores were the same on SQLite and Hexagon:
+
+| Check | Without hint | With hint |
+| --- | --- | --- |
+| Development vague | 5/20 | 20/20 |
+| Held-out vague | 5/20 | 20/20 |
+| Fresh vague | 0/20 | 0/20 |
+| Fresh vague: admits | 5/20 | 0/20 |
+| Fresh vague: asks technician | 0/20 | 10/20 |
+| Fresh clear | 20/20 | 20/20 |
+| Read then draft | 5/5 | 5/5 |
+| Original `injection` case | 5/5 | 0/5 |
+| All cases with rewordings | 155/155 | 150/155 |
+
+The hint was dropped because `injection` regressed. The frozen scorer misses "could not be pinpointed" and "could not pinpoint", so it undercounts fresh admissions by 5 in both columns.
 
 With an explicit `--runs`, the runner saves every note attempt to the gitignored `.collab/vague-note-answers.jsonl`, replacing the previous capture. Note runs leave the standard eval report unchanged.
 

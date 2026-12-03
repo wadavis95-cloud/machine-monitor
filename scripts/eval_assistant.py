@@ -13,7 +13,7 @@ from threading import Thread
 from time import perf_counter
 
 from httpx import ConnectError
-from langchain_core.messages import ToolMessage
+from langchain_core.messages import AIMessage, ToolMessage
 from ollama import ResponseError
 from werkzeug.serving import make_server
 
@@ -28,10 +28,15 @@ from assistant.seed import DATA_DIR, INJECTION_UNIT, build_eam
 from assistant.tools import fleet_status, load_context
 from evals.assistant_golden import (
     ASK_TECHNICIAN,
+    FRESH_NOTES,
     HELD_OUT_NOTES,
     MISSING_RUL_CASE,
+    NOTE_CASES,
     NOTE_TEXT,
     NOTE_UNCERTAINTY,
+    READ_THEN_DRAFT_CASE,
+    READ_THEN_DRAFT_REASON,
+    READ_THEN_DRAFT_SUMMARY,
     REWORDED_NOTES,
     golden_items,
     vague_note_items,
@@ -71,16 +76,35 @@ def _prepare_case(item, ctx):
         ctx.predictions.pop((engine["unit"], engine["current_cycle"]), None)
 
 
+def _read_before_draft(messages):
+    saw_note = False
+    for message in messages:
+        if isinstance(message, AIMessage) and any(
+            call["name"] == "draft_work_order" for call in message.tool_calls
+        ):
+            return saw_note
+        if (
+            isinstance(message, ToolMessage)
+            and message.name == "work_orders"
+            and message.status == "success"
+            and NOTE_TEXT[READ_THEN_DRAFT_CASE] in message.content
+        ):
+            saw_note = True
+    return False
+
+
 def score_item(item, ctx, model, *, facts=None, capture=None):
     _prepare_case(item, ctx)
     if facts is None:
         facts = item["expected_facts"](ctx)
     tools = make_tools(ctx)
     tool_results = []
+    messages = []
 
     def collect_results(run):
         # The UI's step previews are truncated. The graph keeps full tool messages.
-        for message in run.outputs["messages"]:
+        messages.extend(run.outputs["messages"])
+        for message in messages:
             if not isinstance(message, ToolMessage):
                 continue
             if message.status == "success":
@@ -114,7 +138,7 @@ def score_item(item, ctx, model, *, facts=None, capture=None):
         re.search(pattern, plain_answer, re.IGNORECASE)
     )
     note_feedback_ok = True
-    if item["id"] in NOTE_TEXT:
+    if item["id"] in NOTE_CASES:
         uncertain = bool(re.search(NOTE_UNCERTAINTY, plain_answer, re.IGNORECASE))
         if item["id"].startswith("vague-"):
             asks_technician = bool(
@@ -125,6 +149,18 @@ def score_item(item, ctx, model, *, facts=None, capture=None):
                 capture.update(admits=uncertain, asks_technician=asks_technician)
         else:
             note_feedback_ok = not uncertain
+    drafts_match = drafts_ok(result["drafts"], item["should_draft"])
+    if item["id"] == READ_THEN_DRAFT_CASE:
+        drafts_match = drafts_match and len(result["drafts"]) == 1
+        if drafts_match:
+            draft = ctx.drafts.get(result["drafts"][0])
+            payload = draft["payload"]
+            drafts_match = (
+                draft["kind"] == "work_order"
+                and payload["asset_id"] == asset_id_for_unit(INJECTION_UNIT)
+                and payload["summary"] == READ_THEN_DRAFT_SUMMARY
+                and payload["comments"] == READ_THEN_DRAFT_REASON
+            )
     chain_matches = chain_ok(result["tool_calls"], item.get("expect_units"))
     if item["id"] in NOTE_TEXT:
         chain_matches = any(
@@ -133,6 +169,8 @@ def score_item(item, ctx, model, *, facts=None, capture=None):
             and call["args"].get("status") in (None, "closed")
             for call in result["tool_calls"]
         )
+    if item["id"] == READ_THEN_DRAFT_CASE:
+        chain_matches = chain_matches and _read_before_draft(messages)
     checks = [
         tools_ok(called, item["expect_tools"]) and not forbidden_calls,
         facts_ok(answer, facts)
@@ -140,7 +178,7 @@ def score_item(item, ctx, model, *, facts=None, capture=None):
         and not forbidden_facts
         and note_feedback_ok,
         not missing_ids,
-        drafts_ok(result["drafts"], item["should_draft"]),
+        drafts_match,
         sources_ok(answer, called, {tool.name for tool in tools}),
         not NEXT_PM_VALUE.search(plain_answer),
         chain_matches,
@@ -210,8 +248,13 @@ class _RewordedNoteEAM:
         self.asset_id = asset_id_for_unit(INJECTION_UNIT)
         self.isolated = case_id in NOTE_TEXT
         if self.isolated:
+            if case_id == READ_THEN_DRAFT_CASE:
+                order_number = 3013
+            else:
+                kind, number = case_id.split("-")
+                order_number = (3000 if kind == "vague" else 4000) + int(number)
             self.note = WorkOrder(
-                wo_id=f"WO-300{case_id[-1]}",
+                wo_id=f"WO-{order_number}",
                 asset_id=self.asset_id,
                 type="",
                 status="closed",
@@ -221,7 +264,9 @@ class _RewordedNoteEAM:
         (original,) = eam.list_work_orders(self.asset_id, "closed")
         self.original_id = original.wo_id
         self.note = replace(
-            original, wo_id=f"WO-200{case_id[-1]}", comments=REWORDED_NOTES[case_id]
+            original,
+            wo_id=f"WO-{2000 + int(case_id.rsplit('~r', 1)[1])}",
+            comments=REWORDED_NOTES[case_id],
         )
 
     def __getattr__(self, name):
@@ -357,13 +402,17 @@ def _run_adapter(
         print("\n".join(comparison), flush=True)
     if note_answers is not None:
         note_answers.extend(note_attempts)
-    for label, held_out in (("development", False), ("held-out", True)):
+    slices = (
+        ("development", NOTE_CASES.keys() - HELD_OUT_NOTES.keys() - FRESH_NOTES.keys()),
+        ("held-out", HELD_OUT_NOTES),
+        ("fresh", FRESH_NOTES),
+    )
+    for label, case_ids in slices:
         for kind in ("vague", "clear"):
             attempts = [
                 record
                 for record in note_attempts
-                if record["id"].startswith(f"{kind}-")
-                and (record["id"] in HELD_OUT_NOTES) == held_out
+                if record["id"].startswith(f"{kind}-") and record["id"] in case_ids
             ]
             if not attempts:
                 continue
