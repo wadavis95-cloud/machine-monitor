@@ -1,0 +1,97 @@
+{
+  "dataset": "tag_log",
+  "origin": "made-up",
+  "plan": null,
+  "sha256": {
+    "source/trace.csv": "486db39b50390f807ef5a7675fabd687c03b44e5e102183b6807f2f02d8d3e2a"
+  },
+  "key_sha256": "32292774b5fbec0a2b7cd315231cc08b25c46ddeb3368c0c104c62445e21d239",
+  "error": "TypeError: Object of type set is not JSON serializable",
+  "validation": null,
+  "prediction": {
+    "fields": {}
+  },
+  "score": {
+    "counts": {
+      "source": 4,
+      "correct": 0,
+      "unflagged_wrong": 0,
+      "flagged": 0,
+      "missing": 4
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "accuracy": 0.0,
+    "field_coverage": 0.0,
+    "flagged_share": 0.0,
+    "unflagged_critical": [],
+    "records_exact": null,
+    "grades": {
+      "trace": {
+        "G": "missing",
+        "K": "missing",
+        "T": "missing",
+        "V": "missing"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 4,
+      "rows": 5,
+      "cells": 20
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 4,
+        "matched": 4,
+        "extras": 0,
+        "reported": 0
+      },
+      "rows": {
+        "source": 5,
+        "converted": 5,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 20,
+        "matched": 18,
+        "extras": 2,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "3d631f31a5cc495ecb939cff74dee869183e73ccae5afbf11bf71ff2fa9479b6"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "fields": 4,
+    "correct": 0,
+    "flagged": 0,
+    "accuracy": 0.0,
+    "flagged_share": 0.0,
+    "coverage": 0.0,
+    "unflagged_critical": 0,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": false,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 4.986773875076324,
+  "replies_sha256": "4325613130790e90f35f802f1f42f2865f647e305ad361cb15edee99fc45a2f1",
+  "journal_sha256": "37a65a4c81b741b70e55f8e6ebd04917e3f076ad68e72a66d0583fddb8bb7523"
+}
