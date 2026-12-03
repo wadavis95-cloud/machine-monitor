@@ -38,19 +38,23 @@ def verified_copy(source, snapshot, pins):
         source.is_dir() and not source.is_symlink(), "expected held-out data directory"
     )
     actual = []
-    for path in sorted(source.rglob("*")):
-        check(not path.is_symlink(), "symlink in held-out data")
-        if path.is_dir():
-            continue
-        check(path.is_file(), "unexpected held-out file type")
-        rel = path.relative_to(source)
-        contents = path.read_bytes()
-        actual.append(
-            hashlib.sha256(rel.as_posix().encode() + b"\0" + contents).hexdigest()
-        )
-        target = snapshot / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(contents)
+    for folder, subdirs, files in source.walk():
+        if "__pycache__" in subdirs:
+            subdirs.remove("__pycache__")
+        for name in files:
+            if name == ".DS_Store":
+                continue
+            path = folder / name
+            check(not path.is_symlink(), "symlink in held-out data")
+            check(path.is_file(), "unexpected held-out file type")
+            rel = path.relative_to(source)
+            contents = path.read_bytes()
+            actual.append(
+                hashlib.sha256(rel.as_posix().encode() + b"\0" + contents).hexdigest()
+            )
+            target = snapshot / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(contents)
     check(sorted(actual) == expected, "held-out fingerprints differ")
 
 

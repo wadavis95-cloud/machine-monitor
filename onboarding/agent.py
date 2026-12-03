@@ -4,9 +4,11 @@ import json
 from copy import deepcopy
 from time import perf_counter
 
+from .agent_fields import field_predictions
 from .agent_prompt import system_prompt
+from .plan_format import plan_format
 from .profile import profile
-from .readers import finite_float, unique_keys
+from .readers import field_names, finite_float, unique_keys
 from .review import inspect_matches
 from .schema import PlanError
 
@@ -28,6 +30,13 @@ def checked_reply(raw, tables):
         m["approved"] for r in plan["records"] for m in r["matches"]
     ):
         raise PlanError("only a person can approve a plan or match")
+    decisions = field_predictions(tables, plan, findings)["fields"]
+    missing = {
+        name: sorted(set(field_names(rows)) - decisions.get(name, {}).keys())
+        for name, rows in tables.items()
+    }
+    if any(missing.values()):
+        raise PlanError(f"missing source-field decisions: {missing}")
     return plan, findings
 
 
@@ -53,6 +62,9 @@ def propose(tables, model, log):
 
     def stage(payload, inputs, final):
         nonlocal repairs
+        schema = plan_format(
+            {name: list(description["tables"][name]["fields"]) for name in inputs}
+        )
         data = payload.copy()
         last_valid = None
         while True:
@@ -60,10 +72,10 @@ def propose(tables, model, log):
                 {"role": "system", "content": system_prompt()},
                 {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
             ]
-            log({"event": "request", "messages": messages})
+            log({"event": "request", "messages": messages, "format": schema})
             start = perf_counter()
             try:
-                raw = model.reply(messages)
+                raw = model.reply(messages, schema)
             except Exception as exc:
                 log(
                     {

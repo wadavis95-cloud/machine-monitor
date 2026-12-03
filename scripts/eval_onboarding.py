@@ -25,14 +25,17 @@ def source_tables(key_path, source):
     return read_source(source) if source else None
 
 
-def report_agent(summary):
+def report_agent(summary, *, allow_failed_cases=False):
     print("Distinct reply sequences, plans, decisions, scores and errors by dataset")
     print(json.dumps(summary["variants"], indent=2))
-    if summary.get("model_error") or summary["failed_cases"]:
+    for repeat, dataset in summary["failed_cases"]:
+        print(f"Failed dataset in run {repeat}: {dataset!r}")
+    if summary.get("model_error"):
         raise ValueError(
-            f"measurement saved with failures: {summary.get('model_error', '')} "
-            f"{summary['failed_cases']}"
+            f"measurement saved with model error: {summary['model_error']}"
         )
+    if summary["failed_cases"] and not allow_failed_cases:
+        raise ValueError("measurement saved with failed datasets")
     print("agent measurement complete")
 
 
@@ -53,7 +56,7 @@ def main():
                 f"{mode} passed: {len(results)} methods, {len(results[0]['cases'])} datasets"
             )
         elif args.inputs == ["agent"] and not args.source:
-            report_agent(development())
+            report_agent(development(), allow_failed_cases=True)
         elif args.inputs[0] == "heldout" and len(args.inputs) == 2 and not args.source:
             summary = run_once(
                 Path(args.inputs[1]),

@@ -97,3 +97,27 @@ def test_dirty_git_tree_refuses_before_reading_private_data(
             tmp_path / "result",
             lambda *args: pytest.fail("dirty evaluation"),
         )
+
+
+def test_fingerprints_skip_only_recording_exclusions(gate):
+    data, *_ = gate
+    nested = data / "example" / "__pycache__" / "nested"
+    nested.mkdir(parents=True)
+    (nested / "module.pyc").write_bytes(b"local cache")
+    (data / ".DS_Store").write_bytes(b"finder")
+    (data / "example" / ".DS_Store").write_bytes(b"finder")
+
+    def inspect(cases, result):
+        snapshot = cases["example"].root
+        assert not list(snapshot.rglob("__pycache__"))
+        assert not list(snapshot.rglob(".DS_Store"))
+        assert cases["example"].source.is_file()
+
+    heldout.run_once(*gate, inspect)
+
+
+@pytest.mark.parametrize("name", [".DS_Store.bak", "other.pyc", "my__pycache__"])
+def test_similar_names_are_still_fingerprinted(gate, name):
+    (gate[0] / name).write_text("new")
+    with pytest.raises(ValueError, match="fingerprints differ"):
+        heldout.run_once(*gate, lambda *args: pytest.fail("unexpected run"))

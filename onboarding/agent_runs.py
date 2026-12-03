@@ -136,6 +136,7 @@ def run_series(cases, output, repeats, model_factory=LocalModel, heldout=False):
         **record_metadata(),
         "model": MODEL,
         "settings": SETTINGS,
+        "response_format": "JSON Schema saved in each request event",
         "prompt": system_prompt(),
         "implementation_sha256": {
             p.name: sha256(p) for p in sorted(PACKAGE.glob("*.py"))

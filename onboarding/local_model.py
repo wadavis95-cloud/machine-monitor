@@ -3,7 +3,6 @@
 MODEL = "qwen3:8b"
 SETTINGS = {
     "stream": False,
-    "format": "json",
     "think": False,
     "options": {"temperature": 0, "num_ctx": 16384, "num_predict": 8192},
 }
@@ -23,6 +22,8 @@ class LocalModel:
                 return entry.digest
         raise ValueError(f"local Ollama model {MODEL} is unavailable")
 
-    def reply(self, messages):
-        response = self.client.chat(model=MODEL, messages=messages, **SETTINGS)
+    def reply(self, messages, schema):
+        response = self.client.chat(
+            model=MODEL, messages=messages, format=schema, **SETTINGS
+        )
         return response.model_dump(mode="json", exclude_none=True)

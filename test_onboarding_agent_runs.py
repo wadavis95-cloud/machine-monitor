@@ -18,7 +18,7 @@ class Model:
     def digest(self):
         return "fixture-digest"
 
-    def reply(self, messages):
+    def reply(self, messages, schema):
         self.calls += 1
         if self.calls % 2 == 0:
             raise ConnectionError("lost local connection")
@@ -70,10 +70,10 @@ def test_three_runs_save_failures_score_missing_and_verify_offline(export, monke
 
 def test_partial_round_keeps_prior_receipt_and_raw_request(export):
     class Interrupted(Model):
-        def reply(self, messages):
+        def reply(self, messages, schema):
             if self.calls:
                 raise KeyboardInterrupt()
-            return super().reply(messages)
+            return super().reply(messages, schema)
 
     with pytest.raises(KeyboardInterrupt):
         agent_runs.development(export, Interrupted)
@@ -88,7 +88,7 @@ def test_digest_failure_is_saved_before_inference(export):
         def digest(self):
             raise ConnectionError("absent")
 
-        def reply(self, messages):
+        def reply(self, messages, schema):
             pytest.fail("inference without provenance")
 
     with pytest.raises(ConnectionError):
@@ -113,9 +113,9 @@ def test_cli_dispatches_development_agent_and_offline_verifier(
     from scripts import eval_onboarding as cli
 
     class Successful(Model):
-        def reply(self, messages):
+        def reply(self, messages, schema):
             self.calls = 0
-            return super().reply(messages)
+            return super().reply(messages, schema)
 
     monkeypatch.setattr(cli, "ROOT", export)
     monkeypatch.setattr(
@@ -138,3 +138,38 @@ def test_cli_dispatches_development_agent_and_offline_verifier(
     monkeypatch.setattr(cli.sys, "argv", ["eval_onboarding", "verify"])
     cli.main()
     assert "verified 3 repetitions" in capsys.readouterr().out
+
+
+def test_cli_completes_and_names_failed_datasets_each_run(export, monkeypatch, capsys):
+    from scripts import eval_onboarding as cli
+
+    # The second dataset loses its connection in each repetition.
+    manifest = load_json(export / "manifest.json")
+    manifest["second"] = manifest["example"]
+    shutil.copytree(export / "dev/example", export / "dev/second")
+    (export / "manifest.json").write_text(json.dumps(manifest))
+    monkeypatch.setattr(
+        cli, "development", lambda: agent_runs.development(export, Model)
+    )
+    monkeypatch.setattr(cli.sys, "argv", ["eval_onboarding", "agent"])
+    cli.main()
+    output = capsys.readouterr().out
+    assert "agent measurement complete" in output
+    (directory,) = (export / "results/development").iterdir()
+    assert load_json(directory / "summary.json")["failed_cases"] == [
+        [i, "second"] for i in (1, 2, 3)
+    ]
+    for i in (1, 2, 3):
+        assert f"Failed dataset in run {i}: 'second'" in output
+        assert (
+            load_json(directory / f"run-{i}/2.json")["score"]["counts"]["missing"] == 2
+        )
+
+
+def test_cli_still_refuses_unverified_model_identity():
+    from scripts.eval_onboarding import report_agent
+
+    with pytest.raises(ValueError, match="digest changed"):
+        report_agent(
+            {"variants": {}, "model_error": "digest changed", "failed_cases": []}
+        )

@@ -5,6 +5,7 @@ import pytest
 from onboarding.agent import propose
 from onboarding.agent_prompt import system_prompt
 from onboarding.local_model import LocalModel
+from onboarding.plan_format import plan_format
 from onboarding.schema import PlanError
 
 
@@ -40,9 +41,11 @@ class Scripted:
     def __init__(self, *replies):
         self.replies = iter(replies)
         self.requests = []
+        self.formats = []
 
-    def reply(self, messages):
+    def reply(self, messages, schema):
         self.requests.append(messages)
+        self.formats.append(schema)
         return next(self.replies)
 
 
@@ -135,9 +138,10 @@ def test_tables_then_links_with_one_shared_repair_budget():
             "left": "code",
             "right": "code",
             "table": "second",
-            "fields": {"title": "alias"},
+            "fields": {"title": "derived_1"},
         }
     ]
+    final["records"][0]["matches"].append(match("derived_1", None))
     wrong_scope = answer(draft("second"))
     bad = {"message": {"role": "assistant", "content": "broken"}}
     model = Scripted(
@@ -154,6 +158,12 @@ def test_tables_then_links_with_one_shared_repair_budget():
     ]
     assert "second secret" not in model.requests[0][1]["content"]
     assert payloads[-1]["links"] and len(payloads[-1]["drafts"]) == 2
+    fields = ["code", "title"]
+    assert model.formats == (
+        [plan_format({"first": fields})] * 2
+        + [plan_format({"second": fields})] * 2
+        + [plan_format({"first": fields, "second": fields})]
+    )
     model = Scripted(
         wrong_scope,
         answer(draft("first")),
@@ -185,11 +195,12 @@ def test_ollama_adapter_is_local_json_only_and_keeps_raw_reply(monkeypatch):
             }
 
     monkeypatch.setattr("ollama.Client", Client)
-    raw = LocalModel().reply([{"role": "system", "content": "fixed"}])
+    schema = {"type": "object", "properties": {"approved": {"const": False}}}
+    raw = LocalModel().reply([{"role": "system", "content": "fixed"}], schema)
     assert raw["eval_count"] == 123
     assert calls["host"] == "http://127.0.0.1:11434" and calls["trust_env"] is False
     assert (
-        calls["format"] == "json"
+        calls["format"] == schema
         and "tools" not in calls
         and calls["model"] == "qwen3:8b"
     )
