@@ -1,47 +1,164 @@
-"""Draft per table, integrate links, and share two validator-guided repairs per export."""
+"""Build an unsigned plan from separate, profile-grounded questions."""
 
-import json
+from collections import Counter
 from copy import deepcopy
-from time import perf_counter
 
-from .agent_fields import field_predictions
-from .agent_prompt import system_prompt
-from .plan_format import plan_format
+from .agent_layout import ask_join, ask_pivot
+from .agent_questions import Questions
+from .agent_values import ask_values
+from .layout import prepare_rows
+from .plan import require
+from .plan_format import enum, mapping_form, obj
 from .profile import profile
-from .readers import field_names, finite_float, unique_keys
 from .review import inspect_matches
-from .schema import PlanError
+from .schema import REQUIRED, PlanError
 
 
-def checked_reply(raw, tables):
-    if not isinstance(raw, dict) or not isinstance(raw.get("message"), dict):
-        raise PlanError("expected an Ollama chat message")
-    message = raw["message"]
-    if message.get("tool_calls") or message.get("role") != "assistant":
-        raise PlanError("expected an assistant message containing only a plan")
-    plan = json.loads(
-        message["content"],
-        object_pairs_hook=unique_keys,
-        parse_constant=finite_float,
-        parse_float=finite_float,
+def mappings(questions, table, kind, fields, **context):
+    if not fields:
+        return []
+
+    def consistent(decisions):
+        for decision in decisions.values():
+            confidence = decision["confidence"]
+            require(
+                confidence == "unsure"
+                or (confidence == "sure") == (decision["target"] is not None),
+                "a sure match needs a target and a no match needs null",
+            )
+            require(decision["evidence"].strip(), "missing match evidence")
+
+    reply = questions.ask(
+        "mapping",
+        {"table": table, "kind": kind, "fields": fields, **context},
+        mapping_form(kind, fields),
+        consistent,
     )
-    findings = inspect_matches(tables, plan)
-    if plan["approved"] or any(
-        m["approved"] for r in plan["records"] for m in r["matches"]
-    ):
-        raise PlanError("only a person can approve a plan or match")
-    decisions = field_predictions(tables, plan, findings)["fields"]
-    missing = {
-        name: sorted(set(field_names(rows)) - decisions.get(name, {}).keys())
-        for name, rows in tables.items()
+    return [
+        {"source": name, **reply[name], "steps": [], "approved": False}
+        for name in fields
+    ]
+
+
+def flag_conflicts(matches):
+    counts = Counter(m["target"] for m in matches if m["target"] is not None)
+    for m in matches:
+        target = m["target"]
+        if counts[target] > 1:
+            m.update(
+                target=None,
+                confidence="unsure",
+                steps=[],
+                evidence=f"Multiple columns proposed {target!r}. {m['evidence']}",
+            )
+
+
+def draft_table(questions, table, summary, tables):
+    kind = questions.ask(
+        "kind", {"table": table, "profile": summary}, obj({"kind": enum(REQUIRED)})
+    )["kind"]
+    fields = dict(summary["fields"])
+    recipe = {
+        "table": table,
+        "kind": kind,
+        "matches": mappings(questions, table, kind, fields),
     }
-    if any(missing.values()):
-        raise PlanError(f"missing source-field decisions: {missing}")
-    return plan, findings
+    pivot = ask_pivot(questions, table, summary, recipe)
+    if pivot:
+        reshaped = {**recipe, "steps": [pivot]}
+        failures = []
+        rows = prepare_rows(tables, reshaped, failures)
+        if not rows:
+            questions.log(
+                {
+                    "event": "validation",
+                    "error": "pivot produced no groups",
+                    "failures": failures,
+                }
+            )
+            return recipe, fields
+        # Profile the projection so each label gets its own sample values.
+        projection = profile({table: [r.values for r in rows]})["tables"][table][
+            "fields"
+        ]
+        by = pivot["group_by"]
+        added = {
+            alias: {**projection[alias], "label": label, "original": pivot["value"]}
+            for label, alias in pivot["columns"].items()
+            if alias in projection
+        }
+        kept = [m for m in recipe["matches"] if m["source"] in by]
+        try:
+            derived = mappings(questions, table, kind, added, pivot=pivot)
+        except PlanError:
+            return recipe, fields  # The direct answers are still usable.
+        if not any(m["target"] for m in derived):
+            questions.log(
+                {
+                    "event": "declined",
+                    "phase": "pivot",
+                    "reason": "no projected label maps to a target",
+                }
+            )
+            return recipe, fields
+        reshaped["matches"] = kept + derived
+        return reshaped, {**{name: fields[name] for name in by}, **added}
+    return recipe, fields
 
 
-def mark_doubts(plan, findings):
-    plan = deepcopy(plan)
+def checked_plan(questions, tables, plan, fields):
+    """Repair a disputed mapping in its own scope. Keep the last checked draft."""
+    findings = inspect_matches(tables, plan)
+    questions.log({"event": "validation", **findings})
+    for recipe in plan["records"]:
+        table, kind = recipe["table"], recipe["kind"]
+        issues = [
+            i
+            for i in findings["issues"]
+            if i["kind"] == kind and i.get("table", table) == table
+        ]
+        failures = [
+            f
+            for f in findings["failures"]
+            if any(name == table for name, _ in f["source_ref"])
+        ]
+        disputed = {i["target"] for i in issues}
+        affected = [
+            m
+            for m in recipe["matches"]
+            if m["target"] is not None and (m["target"] in disputed or failures)
+        ]
+        if not affected or not questions.repairs:
+            continue
+        questions.repairs -= 1
+        try:
+            replacements = mappings(
+                questions,
+                table,
+                kind,
+                {m["source"]: fields[table][m["source"]] for m in affected},
+                previous_reply=affected,
+                validator={"issues": issues, "failures": failures},
+            )
+            candidate = deepcopy(recipe)
+            changes = {m["source"]: m for m in replacements}
+            for i, old in enumerate(candidate["matches"]):
+                if new := changes.get(old["source"]):
+                    if new["target"] == old["target"]:
+                        new["steps"] = old["steps"]
+                    candidate["matches"][i] = new
+            flag_conflicts(candidate["matches"])
+            revised = {
+                "approved": False,
+                "records": [candidate if r is recipe else r for r in plan["records"]],
+            }
+            updated = inspect_matches(tables, revised)
+        except PlanError as exc:
+            questions.log({"event": "validation", "error": str(exc)})
+            continue
+        recipe.update(candidate)
+        findings = updated
+        questions.log({"event": "validation", **findings})
     for recipe in plan["records"]:
         doubtful = {
             i["target"]
@@ -56,93 +173,50 @@ def mark_doubts(plan, findings):
 
 
 def propose(tables, model, log):
-    """Return an unsigned, trial-checked plan. Log each request before inference."""
     description = profile(tables)
-    repairs = 2
-
-    def stage(payload, inputs, final):
-        nonlocal repairs
-        schema = plan_format(
-            {name: list(description["tables"][name]["fields"]) for name in inputs}
+    require(tables, "source contains no tables")
+    questions = Questions(model, log)
+    recipes, fields = {}, {}
+    summaries = description["tables"]
+    for table, summary in summaries.items():
+        recipes[table], fields[table] = draft_table(questions, table, summary, tables)
+    lookup_only = set()
+    for link in description["links"]:
+        table, lookup = link["from"][0], link["to"][0]
+        if table in lookup_only:
+            continue
+        recipe = recipes[table]
+        physical = summaries[lookup]["fields"]
+        step, omit = ask_join(
+            questions, link, recipe, recipes[lookup], physical, fields[table]
         )
-        data = payload.copy()
-        last_valid = None
-        while True:
-            messages = [
-                {"role": "system", "content": system_prompt()},
-                {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
-            ]
-            log({"event": "request", "messages": messages, "format": schema})
-            start = perf_counter()
+        if step:
+            added = {
+                alias: {**physical[name], "original": name}
+                for name, alias in step["fields"].items()
+            }
             try:
-                raw = model.reply(messages, schema)
-            except Exception as exc:
-                log(
+                imported = mappings(questions, table, recipe["kind"], added, link=link)
+            except PlanError:
+                continue  # Adopt the join only after its imported columns have decisions.
+            if not any(m["target"] for m in imported):
+                questions.log(
                     {
-                        "event": "model_error",
-                        "error": str(exc),
-                        "seconds": perf_counter() - start,
+                        "event": "declined",
+                        "phase": "join",
+                        "reason": "no lookup field maps to a target",
                     }
                 )
-                raise
-            log({"event": "reply", "raw": raw, "seconds": perf_counter() - start})
-            try:
-                plan, findings = checked_reply(raw, inputs)
-            except (
-                ValueError,
-                TypeError,
-                KeyError,
-                IndexError,
-                RecursionError,
-                OverflowError,
-            ) as exc:
-                feedback = {"error": str(exc)}
-                previous = (
-                    raw.get("message", {}).get("content")
-                    if isinstance(raw, dict) and isinstance(raw.get("message"), dict)
-                    else None
-                )
-            else:
-                feedback = {
-                    "issues": findings["issues"],
-                    "failures": findings["failures"],
-                }
-                previous = plan
-                candidate = mark_doubts(plan, findings)
-                unchanged = candidate == last_valid
-                last_valid = candidate
-                log({"event": "validation", **feedback})
-                if not final or unchanged or not any(feedback.values()):
-                    return candidate
-            if "error" in feedback:
-                log({"event": "validation", **feedback})
-            if repairs == 0:
-                if last_valid is not None:
-                    return last_valid
-                raise PlanError(f"no checked plan after repair budget: {feedback}")
-            repairs -= 1
-            data = {**payload, "previous_reply": previous, "validator": feedback}
-
-    drafts = []
-    summaries = description["tables"]
-    if not summaries:
-        raise PlanError("source contains no tables")
-    for name, summary in summaries.items():
-        plan = stage(
-            {"phase": "table", "table": name, "profile": summary},
-            {name: tables[name]},
-            len(summaries) == 1,
-        )
-        drafts.extend(plan["records"])
-    if len(summaries) == 1:
-        return plan
-    return stage(
-        {
-            "phase": "links",
-            "links": description["links"],
-            "columns": {n: list(t["fields"]) for n, t in summaries.items()},
-            "drafts": drafts,
-        },
-        tables,
-        True,
+                continue
+            recipe.setdefault("steps", []).append(step)
+            recipe["matches"].extend(imported)
+            fields[table].update(added)
+            if omit:
+                lookup_only.add(lookup)
+    records = [r for name, r in recipes.items() if name not in lookup_only]
+    for recipe in records:
+        flag_conflicts(recipe["matches"])
+        ask_values(questions, recipe, fields[recipe["table"]])
+    return checked_plan(
+        questions, tables, {"approved": False, "records": records}, fields
     )

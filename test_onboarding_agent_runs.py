@@ -6,7 +6,7 @@ import pytest
 from onboarding import agent_runs
 from onboarding.agent_verify import verify_development
 from onboarding.readers import load_json
-from test_onboarding_agent import answer, draft, match
+from test_onboarding_agent import answer, decision
 
 pytest_plugins = ("test_onboarding_benchmark",)
 
@@ -19,13 +19,17 @@ class Model:
         return "fixture-digest"
 
     def reply(self, messages, schema):
-        self.calls += 1
-        if self.calls % 2 == 0:
-            raise ConnectionError("lost local connection")
-        plan = draft("machines")
-        plan["records"][0]["matches"] = [match("id", "id"), match("name", "name")]
-        plan["records"][0]["matches"][0]["evidence"] = f"attempt {self.calls}"
-        return answer(plan)
+        if json.loads(messages[1]["content"])["phase"] == "kind":
+            self.calls += 1
+            if self.calls % 2 == 0:
+                raise ConnectionError("lost local connection")
+            return answer({"kind": "machine"})
+        return answer(
+            {
+                "id": decision("id", evidence=f"attempt {self.calls}"),
+                "name": decision("name"),
+            }
+        )
 
 
 def test_three_runs_save_failures_score_missing_and_verify_offline(export, monkeypatch):
@@ -71,7 +75,7 @@ def test_three_runs_save_failures_score_missing_and_verify_offline(export, monke
 def test_partial_round_keeps_prior_receipt_and_raw_request(export):
     class Interrupted(Model):
         def reply(self, messages, schema):
-            if self.calls:
+            if self.calls and json.loads(messages[1]["content"])["phase"] == "kind":
                 raise KeyboardInterrupt()
             return super().reply(messages, schema)
 

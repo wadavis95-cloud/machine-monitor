@@ -20,6 +20,12 @@ Each run covered 78 fields, including 24 keyed mappings. All five expressible re
 
 **Change and reason.** Constrain model output to a plan schema generated from the visible source profile and target format. Bind target names to their kind, lookup keys to their table and operators to their allowed positions. Flat mappings have a slot for each input. For combined fields, joins and pivots, the agent traces decisions back to physical inputs and asks for repair if any are missing. This directly addresses the name and coverage failures in round 0.
 
-**Scores.** Pending Claude's three development runs with `make eval-onboarding`.
+**Scores.** All three repetitions of commit `9d48d13` produced the same grades. Each returned 2/6 checked plans. Accuracy was 0/78, mapped recall 0/24, mapped precision 0/4, field coverage 8/78 (10.3%) and flagged share 2/78 (2.6%). Each repetition had three unflagged critical errors, two in press_archive and one in stores. Real and made-up accuracy were both 0%. All five expressible reference conversions still matched. [Run 1](results/development/round-m9ke_pu9/run-1/groups.json) · [Run 2](results/development/round-m9ke_pu9/run-2/groups.json) · [Run 3](results/development/round-m9ke_pu9/run-3/groups.json)
 
-**Decision.** Pending. Compare checked-plan counts, field scores and individual unflagged critical errors against round 0. Keep a change only if it improves development results and no critical match gets worse.
+**Decision.** Dropped. Twelve of 18 attempts failed, mapped recall fell to zero and unflagged critical errors rose from two to three per repetition. In the first repetition all six opening replies proposed self-joins. Fleet and service cards reused existing names as aliases, solar mapped two columns to `id`, and tag_log tried to join on a destination field. Repairs repeated these errors. [Fleet replies](results/development/round-m9ke_pu9/run-1/1.jsonl) · [Service cards](results/development/round-m9ke_pu9/run-1/3.jsonl) · [Solar](results/development/round-m9ke_pu9/run-1/4.jsonl) · [Tag log](results/development/round-m9ke_pu9/run-1/6.jsonl)
+
+## Round 2 — separate planning questions
+
+**Change and reason.** Starting from round 0, replace whole-plan generation with small questions. Ask for a kind, then a mapping for each column. Only evidence in the profile opens a separate question about a value change, pivot or cross-table join. Code assembles the answers, assigns aliases and flags every claimant to a duplicate target. This keeps an unnecessary layout out of an otherwise usable direct mapping. The full-plan grammar and coverage rejection from round 1 were removed. The scorer, full-data trial, model settings and shared budget of two repair attempts carry over from round 0.
+
+**Scores and decision.** Pending Claude’s three development repetitions with `make eval-onboarding`. Compare against round 0, including individual critical errors, before deciding whether to keep this change.

@@ -1,4 +1,3 @@
-import copy
 import json
 
 import httpx
@@ -8,105 +7,32 @@ from jsonschema import Draft202012Validator
 
 from onboarding.agent import propose
 from onboarding.local_model import LocalModel
-from onboarding.plan_format import plan_format
-from onboarding.schema import PlanError
-from test_onboarding_agent import Scripted, answer, draft, match
+from onboarding.plan_format import mapping_form
+from test_onboarding_agent import KIND, MAPPING, TABLE, answer, ask, decision
 
 
-def validator(columns):
-    schema = plan_format(columns)
+def test_mapping_form_only_accepts_complete_kind_specific_decisions():
+    schema = mapping_form("machine", TABLE["inventory"][0])
     Draft202012Validator.check_schema(schema)
-    return Draft202012Validator(schema)
-
-
-def test_direct_recipe_binds_each_column_kind_and_target():
-    v = validator({"inventory": ["code", "title"]})
-    good = draft()
-    assert v.is_valid(good)
-    for key, invalid in (
-        ("target", "stock"),
-        ("source", "id"),
-        ("steps", [{"op": "join_tables"}]),
-        ("confidence", "maybe"),
-        ("approved", True),
+    validate = Draft202012Validator(schema).is_valid
+    assert validate(MAPPING)
+    for wrong in (
+        {"code": decision("id")},
+        {**MAPPING, "steps": []},
+        {**MAPPING, "code": decision("cost")},
+        {**MAPPING, "title": {**decision("name"), "approved": True}},
     ):
-        plan = copy.deepcopy(good)
-        plan["records"][0]["matches"][0][key] = invalid
-        assert not v.is_valid(plan), (key, invalid)
-    for key, value in (
-        ("table", "other"),
-        ("kind", "inventory"),
-        ("steps", [{"op": "convert_unit", "from": "s", "to": "min"}]),
-    ):
-        plan = copy.deepcopy(good)
-        plan["records"][0][key] = value
-        assert not v.is_valid(plan)
-    for matches in (
-        good["records"][0]["matches"][:1],
-        [match("code", "id"), match("code", "name")],
-    ):
-        plan = copy.deepcopy(good)
-        plan["records"][0]["matches"] = matches
-        assert not v.is_valid(plan)
+        assert not validate(wrong)
 
 
-def test_compound_and_layout_recipes_keep_real_operands_and_lookup_scope():
-    cols = {"inventory": ["code", "title"], "labels": ["label", "ref"]}
-    v = validator(cols)
-    combined = draft()
-    combined["records"][0]["matches"] = [match(["code", "title"], "name")]
-    assert not v.is_valid(combined)
-    combined["records"][0]["matches"][0]["steps"] = [
-        {"op": "split_combine", "separator": " "}
-    ]
-    assert v.is_valid(combined)
-    plan = draft()
-    lookup = {
-        "op": "join_tables",
-        "table": "labels",
-        "left": "code",
-        "right": "ref",
-        "fields": {"label": "derived_1"},
-    }
-    plan["records"][0]["steps"] = [lookup]
-    plan["records"][0]["matches"].append(match("derived_1", "location"))
-    assert v.is_valid(plan)
-    for key, value in (
-        ("left", "label"),
-        ("right", "title"),
-        ("fields", {"title": "derived_1"}),
-        ("table", "absent"),
-    ):
-        wrong = copy.deepcopy(plan)
-        wrong["records"][0]["steps"][0][key] = value
-        assert not v.is_valid(wrong)
-    pivot = {
-        "op": "rows_to_columns",
-        "group_by": ["code"],
-        "key": "title",
-        "value": "code",
-        "columns": {"arbitrary": "derived_2"},
-    }
-    plan["records"][0]["steps"] = [pivot]
-    plan["records"][0]["matches"] = [match("code", "id"), match("derived_2", "name")]
-    assert v.is_valid(plan)
-
-
-def test_coverage_checked_on_real_fields_even_if_transport_ignores_schema():
-    plan = draft()
-    del plan["records"][0]["matches"][-1]
-    model = Scripted(*[answer(plan)] * 3)
-    with pytest.raises(PlanError, match="missing source-field decisions.*title"):
-        propose({"inventory": [{"code": 1, "title": "Spare"}]}, model, lambda e: None)
-    assert len(model.requests) == 3
-
-
-def test_actual_installed_ollama_client_serializes_per_call_schema(monkeypatch):
+def test_installed_ollama_client_sends_small_phase_specific_schemas(monkeypatch):
     seen = []
+    replies = iter([KIND, MAPPING])
 
     def capture(request):
+        assert request.url.host == "127.0.0.1" and request.url.port == 11434
         seen.append(json.loads(request.content))
-        return httpx.Response(200, json=answer(draft()))
+        return httpx.Response(200, json=answer(next(replies)) | {"eval_count": 17})
 
     original = ollama.Client
     monkeypatch.setattr(
@@ -115,18 +41,184 @@ def test_actual_installed_ollama_client_serializes_per_call_schema(monkeypatch):
         lambda **kw: original(**kw, transport=httpx.MockTransport(capture)),
     )
     journal = []
-    assert (
-        propose(
-            {"inventory": [{"code": "1", "title": "Motor"}]},
-            LocalModel(),
-            journal.append,
-        )
-        == draft()
+    plan = propose(TABLE, LocalModel(), journal.append)
+    assert plan["records"][0]["kind"] == "machine"
+    assert [r["format"] for r in seen] == [
+        e["format"] for e in journal if e["event"] == "request"
+    ]
+    assert all(e["raw"]["eval_count"] == 17 for e in journal if e["event"] == "reply")
+    assert list(seen[0]["format"]["properties"]) == ["kind"]
+    assert seen[1]["format"] == mapping_form("machine", MAPPING)
+    assert all(not r.get("tools") and r["model"] == "qwen3:8b" for r in seen)
+
+
+def test_link_question_only_for_profile_link_after_table_questions():
+    tables = {
+        "assets": [
+            {"asset": "a", "foreign": "1"},
+            {"asset": "b", "foreign": "2"},
+            {"asset": "c", "foreign": "2"},
+        ],
+        "reference": [{"key": "1", "asset": "Left"}, {"key": "2", "asset": "Right"}],
+    }
+    mapping = {"asset": decision("id"), "foreign": decision(None)}
+    lookup = {"key": decision("id"), "asset": decision("name")}
+    (recipe,), calls, _ = ask(
+        tables,
+        KIND,
+        mapping,
+        KIND,
+        lookup,
+        {"join": {"fields": ["asset"], "lookup_only": True}},
+        {"asset_2": decision("name")},
     )
-    (request,) = seen
-    assert (
-        request["format"]
-        == journal[0]["format"]
-        == plan_format({"inventory": ["code", "title"]})
+    assert [c["phase"] for c in calls] == [
+        "kind",
+        "mapping",
+        "kind",
+        "mapping",
+        "join",
+        "mapping",
+    ]
+    assert calls[0]["profile"]["fields"]["asset"]["samples"] == ["a", "b", "c"]
+    assert "Left" not in str(calls[:2])
+    step = recipe["steps"][0]
+    assert step == {
+        "op": "join_tables",
+        "table": "reference",
+        "left": "foreign",
+        "right": "key",
+        "fields": {"asset": "asset_2"},
+    }
+    from onboarding.converter import convert
+
+    for m in recipe["matches"]:
+        m["approved"] = True
+    result = convert(tables, {"approved": True, "records": [recipe]})
+    assert [r["name"] for r in result["records"]] == ["Left", "Right", "Right"]
+
+
+def test_unlinked_tables_do_not_prompt_for_a_join():
+    tables = {"a": [{"code": "1", "title": "A"}], "b": [{"code": "2", "title": "B"}]}
+    records, calls, _ = ask(tables, KIND, MAPPING, KIND, MAPPING)
+    assert len(records) == 2 and all(c["phase"] != "join" for c in calls)
+
+
+def test_pivot_choice_and_derived_column_mapping_are_separate():
+    rows = [
+        {"batch": g, "attr": a, "datum": v}
+        for g, n in (("1", "Red"), ("2", "Blue"))
+        for a, v in (("label", n), ("place", "North"))
+    ]
+    tables = {"events": rows}
+    physical = {
+        "batch": decision("id"),
+        "attr": decision(None),
+        "datum": decision(None),
+    }
+    layout = {"pivot": {"group_by": ["batch"], "key": "attr", "value": "datum"}}
+    (recipe,), calls, _ = ask(
+        tables,
+        KIND,
+        physical,
+        layout,
+        {"label": decision("name"), "place": decision("location")},
     )
-    assert not request.get("tools")
+    assert [c["phase"] for c in calls] == ["kind", "mapping", "pivot", "mapping"]
+    assert calls[-1]["fields"]["label"]["samples"] == ["Red", "Blue"]
+    assert recipe["steps"][0]["columns"] == {"label": "label", "place": "place"}
+    from onboarding.converter import convert
+
+    for m in recipe["matches"]:
+        m["approved"] = True
+    result = convert(tables, {"records": [recipe], "approved": True})
+    assert [(r["id"], r["name"]) for r in result["records"]] == [
+        ("1", "Red"),
+        ("2", "Blue"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "day, value_replies, expected",
+    [
+        ("2026-05-15", [], []),
+        ("15/05/2026", [{"choice": "1"}], [{"op": "read_date", "format": "dmy"}]),
+        ("15/05/2026", [{"choice": None}, {"when": decision("due_date")}], []),
+    ],
+)
+def test_value_question_requires_profile_reason_and_allows_no_step(
+    day, value_replies, expected
+):
+    tables = {"events": [{"who": "a", "task": "inspect", "when": day}]}
+    proposed = {
+        "who": decision("machine"),
+        "task": decision("task"),
+        "when": decision("due_date"),
+    }
+    (recipe,), calls, _ = ask(tables, {"kind": "schedule"}, proposed, *value_replies)
+    assert (
+        next(m for m in recipe["matches"] if m["source"] == "when")["steps"] == expected
+    )
+    assert ("value" in [c["phase"] for c in calls]) == ("/" in day)
+
+
+def test_invalid_optional_shape_uses_shared_repairs_then_keeps_direct_plan():
+    rows = [
+        {"batch": g, "attr": a, "datum": v}
+        for g, v in (("1", "Red"), ("2", "Blue"))
+        for a in ("label", "place")
+    ]
+    physical = {
+        "batch": decision(None),
+        "attr": decision("name"),
+        "datum": decision(None),
+    }
+    bad = {"pivot": {"key": "attr", "group_by": ["attr"], "value": "datum"}}
+    (recipe,), calls, journal = ask({"events": rows}, KIND, physical, bad, bad, bad)
+    assert not recipe.get("steps") and recipe["matches"][0]["target"] == "name"
+    assert [c["phase"] for c in calls] == ["kind", "mapping", "pivot", "pivot", "pivot"]
+    assert calls[-1]["validator"]["error"] == "pivot inputs must be distinct"
+    assert any(e["event"] == "declined" and e["phase"] == "pivot" for e in journal)
+
+
+def test_units_must_be_observed_before_an_operation_is_offered():
+    tables = {"objects": [{"key": "a", "caption": "bolt", "distance_mm": 20}]}
+    proposed = {
+        "key": decision("id"),
+        "caption": decision("name"),
+        "distance_mm": decision("stock"),
+    }
+    (recipe,), calls, _ = ask(tables, {"kind": "part"}, proposed, {"choice": "1"})
+    step = next(m for m in recipe["matches"] if m["target"] == "stock")["steps"][0]
+    assert step == {"op": "convert_unit", "from": "mm", "to": "cm"}
+    assert {s["to"] for s in calls[-1]["operations"].values()} == {"cm", "m"}
+    tables["objects"][0]["distance"] = tables["objects"][0].pop("distance_mm")
+    proposed["distance"] = proposed.pop("distance_mm")
+    _, calls, _ = ask(tables, {"kind": "part"}, proposed)
+    assert [c["phase"] for c in calls] == ["kind", "mapping"]
+
+
+def test_lookup_only_needs_a_usable_import_before_dropping_its_record():
+    tables = {
+        "entries": [
+            {"id": "e", "title": "Fan", "ref": 1},
+            {"id": "f", "title": "Pump", "ref": 2},
+        ],
+        "lookup": [{"key": 1, "title": "North"}, {"key": 2, "title": "South"}],
+    }
+    # The second directional link is declined. Neither lookup owns the other table.
+    entries = {"id": decision("id"), "title": decision("name"), "ref": decision(None)}
+    labels = {"key": decision("id"), "title": decision("name")}
+    recipes, _, journal = ask(
+        tables,
+        KIND,
+        entries,
+        KIND,
+        labels,
+        {"join": {"fields": ["title"], "lookup_only": True}},
+        {"title_2": decision(None)},
+        {"join": None},
+    )
+    assert [r["table"] for r in recipes] == ["entries", "lookup"]
+    assert all(not r.get("steps") for r in recipes)
+    assert any(e["event"] == "declined" and e["phase"] == "join" for e in journal)
