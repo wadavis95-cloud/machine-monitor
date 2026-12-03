@@ -1,0 +1,38 @@
+{
+  "fields": {
+    "presses": {
+      "serial": {
+        "machine.id": []
+      },
+      "label": {
+        "machine.name": []
+      },
+      "samples": {
+        "report": []
+      }
+    }
+  },
+  "critical_fields": [
+    [
+      "presses",
+      "serial"
+    ],
+    [
+      "presses",
+      "samples"
+    ]
+  ],
+  "needs_review": [
+    [
+      "presses",
+      "serial"
+    ]
+  ],
+  "expected_records": [],
+  "plan": null,
+  "limitations": [
+    "Distinct presses share the only serial number. A display name is not a stable ID.",
+    "The steps cannot expand a nested sample array into readings. Absolute times and units are absent."
+  ],
+  "expected_rejections": []
+}

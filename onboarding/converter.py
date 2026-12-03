@@ -7,7 +7,14 @@ from .accounting import extras_for, reconcile, source_refs
 from .layout import Row, prepare_rows
 from .plan import check_plan
 from .schema import OPTIONAL, REQUIRED, UNIT_QUANTITY, PlanError, Unsure, blank, typed
-from .steps import UNITS, header_units, source_cells, source_names, transform
+from .steps import (
+    UNITS,
+    canonical_unit,
+    header_units,
+    source_cells,
+    source_names,
+    transform,
+)
 
 
 @dataclass
@@ -44,6 +51,8 @@ def review_match(kind, match, candidates, quantity):
             ):
                 raise Unsure(f"status {value!r} requires an explicit codebook")
             value = typed(value, kind_of_value)
+            if target == "unit":
+                value = canonical_unit(value)
             if target == "unit" and value not in UNITS and "translate_code" not in ops:
                 raise Unsure(f"unrecognized unit {value!r} needs a reviewed codebook")
             if target == "unit" and quantity:
@@ -77,7 +86,7 @@ def review_match(kind, match, candidates, quantity):
         if target == UNIT_QUANTITY.get(kind) and value is not None:
             for step in match["steps"]:
                 if step["op"] == "convert_unit":
-                    candidate.record["unit"] = step["to"]
+                    candidate.record["unit"] = canonical_unit(step["to"])
     return issues
 
 

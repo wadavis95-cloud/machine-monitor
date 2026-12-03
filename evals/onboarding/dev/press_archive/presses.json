@@ -1,0 +1,4 @@
+[
+  {"serial":"007","label":"West press","samples":[{"offset_ms":0,"force":240},{"offset_ms":10,"force":250}]},
+  {"serial":"007","label":"East press","samples":[{"offset_ms":0,"force":185}]}
+]

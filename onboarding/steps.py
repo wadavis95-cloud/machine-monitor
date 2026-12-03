@@ -22,6 +22,35 @@ UNITS = {
 }
 
 
+# Symbols retain their case (Pa and pA denote different quantities).
+_UNIT_WORDS = {
+    "C": "celsius centigrade degc °c",
+    "F": "fahrenheit degf °f",
+    "K": "kelvin kelvins",
+    "Pa": "pascal pascals",
+    "kPa": "kilopascal kilopascals",
+    "bar": "bars",
+    "mm": "millimetre millimetres millimeter millimeters",
+    "cm": "centimetre centimetres centimeter centimeters",
+    "m": "metre metres meter meters",
+    "s": "second seconds sec secs",
+    "min": "minute minutes mins",
+    "h": "hour hours hr hrs",
+}
+_ALIASES = {
+    word: symbol for symbol, words in _UNIT_WORDS.items() for word in words.split()
+}
+
+
+def canonical_unit(label):
+    if isinstance(label, str):
+        symbol = label.strip()
+        if symbol in UNITS:
+            return symbol
+        return _ALIASES.get(symbol.casefold(), label)
+    return label
+
+
 def read_date(value, order, observations):
     if order == "iso":
         return iso_date(value)
@@ -71,8 +100,9 @@ def header_units(cells):
         if any(sign in name for sign in "/*^"):
             continue  # Compound units have no conversion in this vocabulary.
         tokens = re.split(r"[\s_(\[°]+", name.rstrip(")]"))
-        if tokens[-1] in UNITS:
-            labels.add(tokens[-1])
+        symbol = canonical_unit(tokens[-1])
+        if symbol in UNITS:
+            labels.add(symbol)
     return labels
 
 
@@ -99,18 +129,20 @@ def transform(match, row, observations):
             value = step["codes"][code]
             if (
                 match["target"] == "unit"
-                and code in UNITS
-                and value in UNITS
-                and value != code
+                and canonical_unit(code) in UNITS
+                and canonical_unit(value) in UNITS
+                and canonical_unit(value) != canonical_unit(code)
             ):
                 raise Unsure("changing the unit requires converting the quantity")
         elif op == "convert_unit":
-            old, new = step["from"], step["to"]
+            old, new = canonical_unit(step["from"]), canonical_unit(step["to"])
             # Original headers count as evidence. A plan-generated alias cannot.
             labels = header_units(cells)
             if "unit_field" in step:
                 field = step["unit_field"]
-                supported = row.values.get(field) == old and not (labels - {old})
+                supported = canonical_unit(row.values.get(field)) == old and not (
+                    labels - {old}
+                )
                 cells.update(row.origins.get(field, ()))
             else:
                 supported = labels == {old}

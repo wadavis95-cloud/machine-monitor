@@ -1,0 +1,6 @@
+# Preserve the exact source bytes pinned in manifest.json on all checkouts.
+dev/*/source/*.csv -text
+dev/fleet/2a8x-bxjm.json -text
+dev/service_cards/cards.json -text
+dev/press_archive/presses.json -text
+dev/stores/*.sqlite binary

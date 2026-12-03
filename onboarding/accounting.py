@@ -20,8 +20,10 @@ def counts(all_fields, matched, extras, reported):
     # giving a successful match precedence over an extra or a rejection.
     extras = extras - matched
     reported = reported - matched - extras
-    assert matched | extras | reported == all_fields, "unaccounted source fields"
-    assert len(matched) + len(extras) + len(reported) == len(all_fields)
+    if matched | extras | reported != all_fields or len(matched) + len(extras) + len(
+        reported
+    ) != len(all_fields):
+        raise AssertionError("unaccounted source fields")
     return {
         "source": len(all_fields),
         "matched": len(matched),
@@ -46,8 +48,10 @@ def reconcile(tables, roots, records, matched, failures):
             )
             failed.add(ref)
     rejected = failed - converted
-    assert converted | rejected == originals.keys(), "unaccounted source rows"
-    assert len(converted) + len(rejected) == len(originals)
+    if converted | rejected != originals.keys() or len(converted) + len(
+        rejected
+    ) != len(originals):
+        raise AssertionError("unaccounted source rows")
 
     cells = {(*ref, name) for ref, row in originals.items() for name in row}
     extras = {
@@ -62,10 +66,20 @@ def reconcile(tables, roots, records, matched, failures):
     def columns(addresses):
         return {(table, name) for table, _, name in addresses}
 
-    reported_only = columns(reported) - columns(matched) - columns(extras)
+    # A header-only export has named fields but no individual cells.
+    declared = {
+        (t, f) for t, rows in tables.items() for f in getattr(rows, "columns", ())
+    }
+    empty_columns = declared - columns(cells)
+    reported_only = (
+        (columns(reported) | empty_columns) - columns(matched) - columns(extras)
+    )
     return {
         "fields": counts(
-            columns(cells), columns(matched), columns(extras), columns(reported)
+            columns(cells) | declared,
+            columns(matched),
+            columns(extras),
+            columns(reported) | empty_columns,
         ),
         "reported_fields": [list(field) for field in sorted(reported_only)],
         "cells": cell_counts,
