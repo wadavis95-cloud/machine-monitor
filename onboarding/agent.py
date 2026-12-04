@@ -6,6 +6,7 @@ from copy import deepcopy
 from .accounting import source_refs
 from .agent_layout import ask_join, ask_pivot
 from .agent_questions import Questions
+from .agent_reconcile import reconcile_proposal
 from .agent_values import ask_values
 from .layout import prepare_rows
 from .plan import require
@@ -54,16 +55,20 @@ def flag_conflicts(matches):
             )
 
 
-def draft_table(questions, table, summary, tables):
+def draft_table(questions, table, summary):
     kind = questions.ask(
         "kind", {"table": table, "profile": summary}, obj({"kind": enum(REQUIRED)})
     )["kind"]
-    fields = dict(summary["fields"])
-    recipe = {
+    return {
         "table": table,
         "kind": kind,
-        "matches": mappings(questions, table, kind, fields),
+        "matches": mappings(questions, table, kind, summary["fields"]),
     }
+
+
+def try_pivot(questions, recipe, summary, tables):
+    table, kind = recipe["table"], recipe["kind"]
+    fields = dict(summary["fields"])
     pivot = ask_pivot(questions, table, summary, recipe)
     if pivot:
         reshaped = {**recipe, "steps": [pivot]}
@@ -109,7 +114,7 @@ def draft_table(questions, table, summary, tables):
     return recipe, fields
 
 
-def checked_plan(questions, tables, plan, fields):
+def checked_plan(questions, tables, plan, fields, summaries, drafts):
     """Repair a disputed mapping in its own scope. Keep the last checked draft."""
     findings = inspect_matches(tables, plan)
     questions.log({"event": "validation", **findings})
@@ -162,6 +167,13 @@ def checked_plan(questions, tables, plan, fields):
         recipe.update(candidate)
         findings = updated
         questions.log({"event": "validation", **findings})
+    recovered = reconcile_proposal(plan, findings, tables, summaries, drafts)
+    if recovered is not plan:
+        plan = recovered
+        findings = inspect_matches(tables, plan)
+        questions.log(
+            {"event": "validation", "stage": "independent field check", **findings}
+        )
     for recipe in plan["records"]:
         doubtful = {
             i["target"]
@@ -179,10 +191,13 @@ def propose(tables, model, log):
     description = profile(tables)
     require(tables, "source contains no tables")
     questions = Questions(model, log)
-    recipes, fields = {}, {}
+    recipes, fields, drafts = {}, {}, {}
     summaries = description["tables"]
     for table, summary in summaries.items():
-        recipes[table], fields[table] = draft_table(questions, table, summary, tables)
+        drafts[table] = draft_table(questions, table, summary)
+        recipes[table], fields[table] = try_pivot(
+            questions, deepcopy(drafts[table]), summary, tables
+        )
     lookup_only = set()
     for link in description["links"]:
         table, lookup = link["from"][0], link["to"][0]
@@ -221,5 +236,10 @@ def propose(tables, model, log):
         flag_conflicts(recipe["matches"])
         ask_values(questions, recipe, fields[recipe["table"]])
     return checked_plan(
-        questions, tables, {"approved": False, "records": records}, fields
+        questions,
+        tables,
+        {"approved": False, "records": records},
+        fields,
+        summaries,
+        drafts,
     )

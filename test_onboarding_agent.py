@@ -146,7 +146,13 @@ def test_duplicate_targets_flag_every_claimant_without_losing_other_fields():
             and m["confidence"] == "unsure"
             and "'id'" in m["evidence"]
         )
-    assert recipe["matches"][-1] == match("title", "name")
+    title = recipe["matches"][-1]
+    assert (title["source"], title["target"], title["confidence"]) == (
+        "title",
+        "name",
+        "unsure",
+    )
+    assert "Field definition" in title["evidence"]
 
 
 def test_full_source_validation_downgrades_machine_id_outside_samples():
