@@ -1,0 +1,92 @@
+{
+  "overall": {
+    "review": {
+      "to_check": 11,
+      "right_but_flagged": 5,
+      "caught": 6,
+      "slipped": 9,
+      "critical_slips": 4
+    },
+    "mapped_fields": {
+      "correct": 7,
+      "expected": 24,
+      "proposed": 12,
+      "recall": 0.2916666666666667,
+      "precision": 0.5833333333333334
+    },
+    "fields": 78,
+    "correct": 58,
+    "flagged": 11,
+    "accuracy": 0.7435897435897436,
+    "flagged_share": 0.14102564102564102,
+    "coverage": 1.0,
+    "unflagged_critical": 4,
+    "reference_cases": 5,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "made-up": {
+    "review": {
+      "to_check": 5,
+      "right_but_flagged": 2,
+      "caught": 3,
+      "slipped": 7,
+      "critical_slips": 4
+    },
+    "mapped_fields": {
+      "correct": 2,
+      "expected": 13,
+      "proposed": 7,
+      "recall": 0.15384615384615385,
+      "precision": 0.2857142857142857
+    },
+    "fields": 16,
+    "correct": 4,
+    "flagged": 5,
+    "accuracy": 0.25,
+    "flagged_share": 0.3125,
+    "coverage": 1.0,
+    "unflagged_critical": 4,
+    "reference_cases": 3,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "real": {
+    "review": {
+      "to_check": 6,
+      "right_but_flagged": 3,
+      "caught": 3,
+      "slipped": 2,
+      "critical_slips": 0
+    },
+    "mapped_fields": {
+      "correct": 5,
+      "expected": 11,
+      "proposed": 5,
+      "recall": 0.45454545454545453,
+      "precision": 1.0
+    },
+    "fields": 62,
+    "correct": 54,
+    "flagged": 6,
+    "accuracy": 0.8709677419354839,
+    "flagged_share": 0.0967741935483871,
+    "coverage": 1.0,
+    "unflagged_critical": 0,
+    "reference_cases": 2,
+    "marks": {
+      "accuracy_at_least_80pct": true,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  }
+}

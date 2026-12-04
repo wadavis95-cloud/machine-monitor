@@ -1,0 +1,210 @@
+{
+  "dataset": "tag_log",
+  "origin": "made-up",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "trace",
+        "kind": "reading",
+        "matches": [
+          {
+            "source": "G",
+            "target": "machine",
+            "confidence": "sure",
+            "evidence": "Sample 'P/01' resembles an ID",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "K",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'measurement'. Samples 'what', 'howmuch' suggest measurement names",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "T",
+            "target": "time",
+            "confidence": "sure",
+            "evidence": "Timestamp format matches date",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "V",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'measurement'. Samples include 'pressure' (a measurement name) but also numeric '2.5' and text 'after service' which may indicate mixed usage or data errors",
+            "steps": [],
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "source/trace.csv": "486db39b50390f807ef5a7675fabd687c03b44e5e102183b6807f2f02d8d3e2a"
+  },
+  "key_sha256": "32292774b5fbec0a2b7cd315231cc08b25c46ddeb3368c0c104c62445e21d239",
+  "validation": {
+    "approved": false,
+    "issues": [
+      {
+        "table": "trace",
+        "kind": "reading",
+        "target": "measurement",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "trace",
+        "kind": "reading",
+        "target": "value",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      }
+    ],
+    "layout_issues": [],
+    "failures": []
+  },
+  "prediction": {
+    "fields": {
+      "trace": {
+        "G": {
+          "uses": {
+            "reading.machine": []
+          },
+          "flagged": false
+        },
+        "K": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "T": {
+          "uses": {
+            "reading.time": []
+          },
+          "flagged": false
+        },
+        "V": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 4,
+      "correct": 0,
+      "unflagged_wrong": 2,
+      "flagged": 2,
+      "missing": 0
+    },
+    "review": {
+      "to_check": 2,
+      "right_but_flagged": 0,
+      "caught": 2,
+      "slipped": 2,
+      "critical_slips": 2
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 2,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "accuracy": 0.0,
+    "field_coverage": 1.0,
+    "flagged_share": 0.5,
+    "unflagged_critical": [
+      [
+        "trace",
+        "G"
+      ],
+      [
+        "trace",
+        "T"
+      ]
+    ],
+    "records_exact": null,
+    "grades": {
+      "trace": {
+        "G": "unflagged_wrong",
+        "K": "flagged",
+        "T": "unflagged_wrong",
+        "V": "flagged"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 4,
+      "rows": 5,
+      "cells": 20
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 4,
+        "matched": 4,
+        "extras": 0,
+        "reported": 0
+      },
+      "rows": {
+        "source": 5,
+        "converted": 5,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 20,
+        "matched": 18,
+        "extras": 2,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "3d631f31a5cc495ecb939cff74dee869183e73ccae5afbf11bf71ff2fa9479b6"
+  },
+  "metrics": {
+    "review": {
+      "to_check": 2,
+      "right_but_flagged": 0,
+      "caught": 2,
+      "slipped": 2,
+      "critical_slips": 2
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 2,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "fields": 4,
+    "correct": 0,
+    "flagged": 2,
+    "accuracy": 0.0,
+    "flagged_share": 0.5,
+    "coverage": 1.0,
+    "unflagged_critical": 2,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 427.5124727919465,
+  "replies_sha256": "602618c02b5a5e2cb134a719e88cd5ecfc4a498261d5c703b6fcc780fbc9a497",
+  "journal_sha256": "a1201efb7298c94ec6d8706d971b490327d9a95c97e27950771cab90c22f53f0"
+}
