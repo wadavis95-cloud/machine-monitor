@@ -1,0 +1,127 @@
+{
+  "dataset": "gauge_return",
+  "origin": "real",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "readings",
+        "kind": "reading",
+        "matches": [
+          {
+            "source": "date",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'time'. The 'date' field provides a date, which aligns with the 'time' field in the target. However, 'dateTime' offers more precision, but the target's 'time' is a date, so 'date' is sufficient.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "dateTime",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'time'. The 'dateTime' field contains ISO 8601 datetime values, which can be interpreted as the 'time' field in the target, even though the target specifies a date. This is a minor discrepancy but acceptable for mapping.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "datumType",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No corresponding field in the target for 'datumType'.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "label",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No corresponding field in the target for 'label'.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "measure",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No corresponding field in the target for 'measure'.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "parameter",
+            "target": "measurement",
+            "confidence": "sure",
+            "evidence": "The 'parameter' field describes the type of measurement, which maps directly to the 'measurement' field in the target.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "period",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No corresponding field in the target for 'period'.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "qualifier",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No corresponding field in the target for 'qualifier'.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "station",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No corresponding field in the target for 'station'.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "stationReference",
+            "target": "machine",
+            "confidence": "sure",
+            "evidence": "The 'stationReference' field provides an identifier for the station, which is assumed to correspond to the 'machine' field in the target, even though the context may differ.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "unitName",
+            "target": "unit",
+            "confidence": "unsure",
+            "evidence": "The 'unitName' field contains the value 'mASD', which is not a recognized unit and requires review of a codebook to confirm its meaning.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "value",
+            "target": "value",
+            "confidence": "sure",
+            "evidence": "The 'value' field contains numeric measurements, which align with the 'value' field in the target.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "valueType",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No corresponding field in the target for 'valueType'.",
+            "steps": [],
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "gauge_return/csv/readings.csv": "751fc6f2dedfbcebd128b477a806bde98ce7f7e7e1e502dc1353060ce837e23c"
+  },
+  "key_sha256": "90ab31c2ea283d2d296bdf66d6ed4bff23aaa2ca759b31506bef742db88b0456",
+  "evaluation_error": "ValueError: reference records mismatch",
+  "seconds": 189.86720633297227,
+  "replies_sha256": "481ef6465dcaa743b0052d26b4d34e9174c8744641fff30ce70fdf1d7806bf8e",
+  "journal_sha256": "296da92780c2e04853ad0bc887fb8ad102f1b395bf5e91cfd5a009eee176b159"
+}

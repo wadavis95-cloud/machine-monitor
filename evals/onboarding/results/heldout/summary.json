@@ -1,0 +1,90 @@
+{
+  "variants": {
+    "gauge_return": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "route_book": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "signal_desk": {
+      "replies_sha256": 2,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "stores_count": {
+      "replies_sha256": 2,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    }
+  },
+  "failed_cases": [
+    [
+      1,
+      "gauge_return"
+    ],
+    [
+      1,
+      "route_book"
+    ],
+    [
+      1,
+      "signal_desk"
+    ],
+    [
+      2,
+      "gauge_return"
+    ],
+    [
+      2,
+      "route_book"
+    ],
+    [
+      2,
+      "signal_desk"
+    ],
+    [
+      3,
+      "gauge_return"
+    ],
+    [
+      3,
+      "route_book"
+    ],
+    [
+      3,
+      "signal_desk"
+    ]
+  ]
+}

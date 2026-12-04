@@ -1,0 +1,109 @@
+{
+  "dataset": "route_book",
+  "origin": "synthetic",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "bay_book",
+        "kind": "machine",
+        "matches": [
+          {
+            "source": "CAPTION",
+            "target": "name",
+            "confidence": "sure",
+            "evidence": "CAPTION contains descriptive names of machines like 'Curd vat agitator'",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "DESK_NOTE",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "DESK_NOTE contains notes and messages not directly corresponding to machine attributes",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "LOCNO",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "LOCNO is a numeric identifier that doesn't map to any machine attribute requiring a number",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "PLATE",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "PLATE contains plate numbers not corresponding to any machine attribute",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "ROOM",
+            "target": "location",
+            "confidence": "sure",
+            "evidence": "ROOM contains room names like 'Wet room' that describe machine locations",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "TAGTXT",
+            "target": "id",
+            "confidence": "sure",
+            "evidence": "TAGTXT contains numeric strings like '0041' that serve as machine identifiers",
+            "steps": [],
+            "approved": false
+          }
+        ]
+      },
+      {
+        "table": "slip_boxes",
+        "kind": "schedule",
+        "matches": [
+          {
+            "source": "BOX",
+            "target": "interval",
+            "confidence": "unsure",
+            "evidence": "Samples like 'OP', 'BY', 'REP' might be abbreviations for intervals, but this is speculative. No clear evidence for machine identifier.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "ENTRY",
+            "target": "task",
+            "confidence": "unsure",
+            "evidence": "Sample 'Inspect gearbox oil sight glass' matches task description, but row 12 has blank value. Mixed data types (date, interval) in same column.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "LOCNO",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "Integer values don't align with any schedule field.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "SLIP",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "Slip numbers don't correspond to schedule fields.",
+            "steps": [],
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "route_book/routebook.sqlite": "d60f04137429752a2c4db3b874995cf7a4b5e332c1f0697bb08a92bc618dfa4f"
+  },
+  "key_sha256": "5ea8af7dcfc2cebe7cd8c4a33f7965ad9c35f44aaa75f396e186a7ccb996e454",
+  "evaluation_error": "ValueError: reference records mismatch",
+  "seconds": 372.0834233330097,
+  "replies_sha256": "af35bdadd420f75a79185000518b2aafb142a10d8141092b203394f8366da34f",
+  "journal_sha256": "0eb18565815ae606b504055720595dca6209ce8f5bec7051f6462d0aa2c2bdc6"
+}

@@ -1,0 +1,319 @@
+{
+  "dataset": "signal_desk",
+  "origin": "real",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "4qmj-36nv",
+        "kind": "work",
+        "matches": [
+          {
+            "source": ":@computed_region_8spj_utxs",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": ":@computed_region_a3it_2a2z",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": ":@computed_region_e9j2_6w3z",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": ":@computed_region_jcrc_4uuy",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": ":@computed_region_m2th_e4b7",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": ":@computed_region_q9nd_rr82",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": ":@computed_region_qwte_z96m",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": ":@computed_region_rxpj_nzrk",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "action_taken",
+            "target": "summary",
+            "confidence": "unsure",
+            "evidence": "Describes the work done, matching the summary field",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "asset_id",
+            "target": "machine",
+            "confidence": "unsure",
+            "evidence": "Identifies the machine the job concerns",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "asset_type",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "atd_location_id",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "atd_work_order_id",
+            "target": "id",
+            "confidence": "sure",
+            "evidence": "Unique identifier for the work order",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "child_work_order",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "closed_date",
+            "target": "closed",
+            "confidence": "sure",
+            "evidence": "Date when the job was closed",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "created_date",
+            "target": "opened",
+            "confidence": "sure",
+            "evidence": "Date when the job was created/opened",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "damage_report",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "fiscal_year",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "follow_up_needed",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "is_follow_up",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "job_description",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "location",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "location_latitude",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "location_longitude",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "location_name",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "modified_date",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "parent_work_order",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "problem_found",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "sr_number",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "submitted_date",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "tmc_issue_id",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "work_needed",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "work_order_status",
+            "target": "status",
+            "confidence": "unsure",
+            "evidence": "Status values require explicit codebook alignment",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "work_requested_by",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "work_type",
+            "target": "type",
+            "confidence": "sure",
+            "evidence": "Categorizes the type of work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "work_type_other",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "workgroup",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "No matching field in target work",
+            "steps": [],
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "signal_desk/csv/4qmj-36nv.csv": "1972e5489d8da805081aed69c6a720bc197fa9c7f5982ba59d25375cb74b299c"
+  },
+  "key_sha256": "bb8840c035cd155d73cc0f3d341bc0d5b56a2eb4a9fdd8ac77522145e5b95e5d",
+  "evaluation_error": "PlanError: work.status: status 'Assigned' requires an explicit codebook, status 'Closed' requires an explicit codebook, status 'Submitted' requires an explicit codebook",
+  "seconds": 549.0093605410075,
+  "replies_sha256": "bf8e73b61bc5166e83855e0d0028c273d19ba2b69bc7582fc897ac39be2eaee3",
+  "journal_sha256": "556010454a77518f3d5d94a055da405e3eae858cb69f062870f6d79036439d19"
+}
