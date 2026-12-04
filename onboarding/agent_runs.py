@@ -13,7 +13,7 @@ from .agent_fields import field_predictions
 from .agent_prompt import system_prompt
 from .benchmark import ROOT
 from .equivalence import canonical
-from .local_model import MODEL, SETTINGS, LocalModel
+from .local_model import EXPERIMENTS, ROUND_2, LocalModel
 from .measurement import PACKAGE, record_metadata, save_first, sha256
 from .metrics import display, groups, metrics
 from .profile import profile
@@ -53,7 +53,7 @@ def assess(plan, tables, key, reference, direct=False):
     return case
 
 
-def measure_case(spec, model, journal, include_baselines):
+def measure_case(spec, model, journal, include_baselines, prompt):
     started = perf_counter()
     result = {"origin": spec.origin, "plan": None}
     try:
@@ -61,7 +61,7 @@ def measure_case(spec, model, journal, include_baselines):
         result["key_sha256"] = sha256(spec.key)
         try:
             result["plan"] = agent.propose(
-                tables, model, lambda e: append_event(journal, e)
+                tables, model, lambda e: append_event(journal, e), prompt=prompt
             )
         except Exception as exc:  # noqa: BLE001 - score failed model attempts as missing
             result["error"] = f"{type(exc).__name__}: {exc}"
@@ -131,21 +131,24 @@ def reply_hash(journal):
     return hashlib.sha256(canonical(replies).encode()).hexdigest()
 
 
-def run_series(cases, output, repeats, model_factory=LocalModel, heldout=False):
+def run_series(cases, output, repeats, model_factory=None, heldout=False, *, test=None):
+    experiment = ROUND_2 if test is None else EXPERIMENTS[test]
     metadata = {
         **record_metadata(),
-        "model": MODEL,
-        "settings": SETTINGS,
+        "model": experiment.model,
+        "settings": experiment.chat_settings(),
         "response_format": "JSON Schema saved in each request event",
-        "prompt": system_prompt(),
+        "prompt": system_prompt(experiment.describe_targets),
         "implementation_sha256": {
             p.name: sha256(p) for p in sorted(PACKAGE.glob("*.py"))
         },
         "repetitions": repeats,
         "datasets": sorted(cases),
     }
+    if test is not None:
+        metadata["test"] = test
     try:
-        model = model_factory()
+        model = LocalModel(experiment) if model_factory is None else model_factory()
         metadata["digest"] = model.digest()
         check(metadata["digest"], "local model has no digest")
     except Exception as exc:
@@ -163,7 +166,7 @@ def run_series(cases, output, repeats, model_factory=LocalModel, heldout=False):
             {
                 "repeat": repeat,
                 "started_utc": datetime.now(UTC).isoformat(),
-                "model": MODEL,
+                "model": experiment.model,
                 "digest": metadata["digest"],
                 "measurement": "../measurement.json",
             },
@@ -172,7 +175,7 @@ def run_series(cases, output, repeats, model_factory=LocalModel, heldout=False):
         for index, (name, spec) in enumerate(sorted(cases.items()), 1):
             # Numeric file names keep untrusted case names out of paths.
             journal = folder / f"{index}.jsonl"
-            entry = measure_case(spec, model, journal, heldout)
+            entry = measure_case(spec, model, journal, heldout, metadata["prompt"])
             entry["replies_sha256"] = reply_hash(journal)
             entry["journal_sha256"] = sha256(journal) if journal.exists() else None
             save_first(folder / f"{index}.json", {"dataset": name, **entry})
@@ -182,7 +185,11 @@ def run_series(cases, output, repeats, model_factory=LocalModel, heldout=False):
         save_first(folder / "groups.json", totals)
         if totals:
             display(
-                {"method": f"{MODEL} run {repeat}", "cases": results, "groups": totals}
+                {
+                    "method": f"{experiment.model} run {repeat}",
+                    "cases": results,
+                    "groups": totals,
+                }
             )
     summary = {
         "variants": differences(runs),
@@ -214,9 +221,10 @@ def run_series(cases, output, repeats, model_factory=LocalModel, heldout=False):
     return summary
 
 
-def development(root=ROOT, model_factory=LocalModel):
+def development(root=ROOT, model_factory=None, *, test=None):
     target = root / "results" / "development"
     target.mkdir(exist_ok=True, parents=True)
-    output = Path(mkdtemp(dir=target, prefix="round-"))
+    prefix = f"round-{test}-" if test is not None else "round-"
+    output = Path(mkdtemp(dir=target, prefix=prefix))
     print(f"Saving development measurement to {output}", flush=True)
-    return run_series(datasets(root), output, 3, model_factory)
+    return run_series(datasets(root), output, 3, model_factory, test=test)

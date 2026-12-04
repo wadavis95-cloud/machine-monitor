@@ -123,7 +123,9 @@ def test_cli_dispatches_development_agent_and_offline_verifier(
 
     monkeypatch.setattr(cli, "ROOT", export)
     monkeypatch.setattr(
-        cli, "development", lambda: agent_runs.development(export, Successful)
+        cli,
+        "development",
+        lambda **kw: agent_runs.development(export, Successful, **kw),
     )
     monkeypatch.setattr(cli.sys, "argv", ["eval_onboarding", "agent"])
     cli.main()
@@ -153,7 +155,7 @@ def test_cli_completes_and_names_failed_datasets_each_run(export, monkeypatch, c
     shutil.copytree(export / "dev/example", export / "dev/second")
     (export / "manifest.json").write_text(json.dumps(manifest))
     monkeypatch.setattr(
-        cli, "development", lambda: agent_runs.development(export, Model)
+        cli, "development", lambda **kw: agent_runs.development(export, Model, **kw)
     )
     monkeypatch.setattr(cli.sys, "argv", ["eval_onboarding", "agent"])
     cli.main()

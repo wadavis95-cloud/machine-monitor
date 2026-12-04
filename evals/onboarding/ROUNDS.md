@@ -32,4 +32,20 @@ Each run covered 78 fields, including 24 keyed mappings. All five expressible re
 
 Each repetition recorded 20/78 correct fields (25.6%), mapped recall of 1/24 (4.2%), mapped precision of 1/6 (16.7%), coverage of 38/78 (48.7%), 11/78 flagged (14.1%) and three unflagged critical errors. Real-data accuracy was 19/62 (30.6%) with one critical error. Made-up accuracy was 1/16 (6.25%) with two. All five expressible reference plans matched their expected records. [Run 1](results/development/round-pn8eogwc/run-1/groups.json) · [Run 2](results/development/round-pn8eogwc/run-2/groups.json) · [Run 3](results/development/round-pn8eogwc/run-3/groups.json)
 
-**Decision.** Pending the round 2 rerun with `make eval-onboarding`. Compare that measurement with round 0, including individual critical errors.
+**Rerun and decision.** All three repetitions produced checked plans for 6/6 datasets. Each scored 20/78 correct, 1/24 mapped recall, 1/10 mapped precision, 78/78 field coverage and 47/78 flagged (60.3%). Unflagged critical errors rose from two per repetition in round 0 to five. Round 2 therefore failed the tuning keep rule. Its crash-fixed code is the control for the three tests below. [Rerun scores](results/development/round-up829fe3/run-1/groups.json) · [Differences across repetitions](results/development/round-up829fe3/summary.json)
+
+## Round 3 — shelved
+
+Round 3 was set aside untested on `shelf/onboarding-round3`. The following development tests replace tuning rounds 3–5.
+
+## Cumulative development tests
+
+Compare A with the round 2 rerun to see whether explaining the destination fields and showing one mapping helps. Compare B with A to measure the effect of enabling reasoning. Compare C with B to measure the effect of moving from eight to fourteen billion parameters in the same model family. Each comparison uses the same data, scoring, question schemas and three repetitions.
+
+Enter the three overall scores in run order in each cell after measurement.
+
+| Test | Checked plans | Accuracy | Mapped recall | Mapped precision | Field coverage | Flagged share | Unflagged critical errors |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A · field descriptions | | | | | | | |
+| B · A plus thinking | | | | | | | |
+| C · B with `qwen3:14b` | | | | | | | |

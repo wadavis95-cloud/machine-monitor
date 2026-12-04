@@ -75,9 +75,18 @@ Both new rates count each physical field once. A mapped field has a target or st
 
 ## Running the local agent
 
-With the repository environment installed, start Ollama with `qwen3:8b` available locally and run **`make eval-onboarding`** from the repository root. This reruns both baselines and measures the agent three times on the development manifest. `make eval-onboarding-baselines` runs just the two name matchers. `make verify-onboarding` regrades saved development results offline. The tuning log records the change, scores and decision for each round. [Development tuning rounds](ROUNDS.md)
+With the repository environment installed, start Ollama with the model for the test available locally. From the repository root, each command reruns both baselines and measures the agent three times on the same development manifest. [Development tuning rounds and test scores](ROUNDS.md)
 
-The local model first chooses a record kind from the target format, then gives a target or null, confidence and evidence for every column of that table. Each question has its own short JSON Schema. Code supplies the source column, empty steps and unsigned approvals. If multiple columns claim a target, each keeps its evidence and goes to review as `unsure` with the disputed target named. The system instructions are fixed. Source data, drafts and validator feedback travel in the JSON user message. Calls use temperature zero, reasoning off and no tools.
+| Command | Target instructions | Thinking | Local model |
+|---|---|---|---|
+| `make eval-onboarding` | Round 2 field names and types | Off | `qwen3:8b` |
+| `make eval-onboarding ONBOARDING_TEST=A` | Adds a meaning for each kind and field, plus one invented mapping | Off | `qwen3:8b` |
+| `make eval-onboarding ONBOARDING_TEST=B` | Same as A | On | `qwen3:8b` |
+| `make eval-onboarding ONBOARDING_TEST=C` | Same as A | On | `qwen3:14b` |
+
+Each named test writes to its own fresh `results/development/round-<test>-*` directory. The measurement records the test letter and the installed model's digest. With thinking enabled, the case journal preserves Ollama's raw `message.thinking` alongside `message.content`, including on failed answers. The agent validates the final content against the question's JSON Schema. Use `make eval-onboarding-baselines` for the two name matchers and `make verify-onboarding` to regrade saved results offline.
+
+The local model first chooses a record kind from the target format, then gives a target or null, confidence and evidence for every column of that table. Each question has its own short JSON Schema. Code supplies the source column, empty steps and unsigned approvals. If multiple columns claim a target, each keeps its evidence and goes to review as `unsure` with the disputed target named. The system instructions are fixed for each test. Source data, drafts and validator feedback travel in the JSON user message. Calls use temperature zero and no tools.
 
 The profile determines which further questions can be asked. Every optional question accepts null.
 

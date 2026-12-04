@@ -175,10 +175,10 @@ def checked_plan(questions, tables, plan, fields):
     return plan
 
 
-def propose(tables, model, log):
+def propose(tables, model, log, *, prompt=None):
     description = profile(tables)
     require(tables, "source contains no tables")
-    questions = Questions(model, log)
+    questions = Questions(model, log, prompt)
     recipes, fields = {}, {}
     summaries = description["tables"]
     for table, summary in summaries.items():

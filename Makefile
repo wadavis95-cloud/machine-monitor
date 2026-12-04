@@ -33,10 +33,11 @@ mcp:
 	@$(PYTHON) -m assistant.mcp_stdio
 
 ONBOARDING_PYTHON ?= $(if $(wildcard $(PYTHON)),$(PYTHON),python3.14)
+export ONBOARDING_TEST
 
 .PHONY: eval-onboarding eval-onboarding-baselines verify-onboarding
 eval-onboarding: eval-onboarding-baselines
-	$(ONBOARDING_PYTHON) -m scripts.eval_onboarding agent
+	$(ONBOARDING_PYTHON) -m scripts.eval_onboarding agent $(if $(ONBOARDING_TEST),--test "$$ONBOARDING_TEST")
 
 eval-onboarding-baselines:
 	$(ONBOARDING_PYTHON) -m scripts.eval_onboarding run

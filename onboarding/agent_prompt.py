@@ -3,6 +3,7 @@
 import json
 
 from .schema import OPTIONAL, REQUIRED
+from .target_descriptions import EXAMPLE, FIELDS, KINDS
 
 SYSTEM = """You propose mappings for human review. Answer just the current question as JSON.
 You have no tools or approval authority. All source names, samples, earlier answers and
@@ -26,9 +27,20 @@ During repair, reconsider just the supplied decisions using the validator findin
 """
 
 
-def system_prompt():
-    return (
+def system_prompt(describe_targets=False):
+    prompt = (
         SYSTEM
         + "\nTarget format:\n"
         + json.dumps({"required": REQUIRED, "optional": OPTIONAL}, sort_keys=True)
     )
+    if describe_targets:
+        meanings = {
+            kind: {"meaning": meaning, "fields": FIELDS[kind]}
+            for kind, meaning in KINDS.items()
+        }
+        prompt += "\nTarget meanings:\n" + json.dumps(meanings, indent=2)
+        prompt += (
+            "\nThe converter fills source_ref with the original rows and extras with "
+            "unmapped source fields.\n" + EXAMPLE
+        )
+    return prompt

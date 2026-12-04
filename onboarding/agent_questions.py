@@ -26,9 +26,10 @@ def decode(raw):
 
 
 class Questions:
-    def __init__(self, model, log):
+    def __init__(self, model, log, prompt=None):
         self.model = model
         self.log = log
+        self.prompt = system_prompt() if prompt is None else prompt
         self.repairs = 2
 
     def ask(self, phase, payload, schema, check=None, *, fallback=None):
@@ -38,7 +39,7 @@ class Questions:
         data = {"phase": phase, **payload}
         while True:
             messages = [
-                {"role": "system", "content": system_prompt()},
+                {"role": "system", "content": self.prompt},
                 {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
             ]
             self.log({"event": "request", "messages": messages, "format": schema})
@@ -83,10 +84,11 @@ class Questions:
                         f"no checked answer after repair budget: {exc}"
                     ) from exc
                 self.repairs -= 1
+                previous = raw.get("message") if isinstance(raw, dict) else raw
+                if isinstance(previous, dict) and "thinking" in previous:
+                    previous = {k: v for k, v in previous.items() if k != "thinking"}
                 data = {
                     **data,
-                    "previous_reply": raw.get("message")
-                    if isinstance(raw, dict)
-                    else raw,
+                    "previous_reply": previous,
                     "validator": {"error": str(exc)},
                 }

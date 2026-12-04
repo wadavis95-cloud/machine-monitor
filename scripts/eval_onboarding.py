@@ -12,6 +12,7 @@ from onboarding.agent_runs import development, run_series
 from onboarding.agent_verify import verify_development
 from onboarding.benchmark import ROOT, compare_methods, pinned_source
 from onboarding.heldout import run_once
+from onboarding.local_model import EXPERIMENTS
 from onboarding.metrics import display
 from onboarding.readers import load_json, read_source
 from onboarding.scorer import score
@@ -43,7 +44,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", nargs="+", metavar="COMMAND|KEY PREDICTION")
     parser.add_argument("--source", help="raw export for an ad hoc key")
+    parser.add_argument(
+        "--test", choices=EXPERIMENTS, help="development agent experiment"
+    )
     args = parser.parse_args()
+    if args.test and args.inputs != ["agent"]:
+        parser.error("--test is only available for the development agent")
     try:
         if args.inputs in (["run"], ["verify"]) and not args.source:
             mode = args.inputs[0]
@@ -56,7 +62,7 @@ def main():
                 f"{mode} passed: {len(results)} methods, {len(results[0]['cases'])} datasets"
             )
         elif args.inputs == ["agent"] and not args.source:
-            report_agent(development(), allow_failed_cases=True)
+            report_agent(development(test=args.test), allow_failed_cases=True)
         elif args.inputs[0] == "heldout" and len(args.inputs) == 2 and not args.source:
             summary = run_once(
                 Path(args.inputs[1]),
