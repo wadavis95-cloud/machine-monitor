@@ -17,6 +17,10 @@ from onboarding.metrics import display
 from onboarding.readers import load_json, read_source
 from onboarding.scorer import score
 
+# Frozen 2026-12-04 after development tests A-E; the user chose E.
+FROZEN_TEST = "E"
+HELDOUT_REPEATS = 3
+
 
 def source_tables(key_path, source):
     folder = Path(key_path).resolve().parent
@@ -69,7 +73,9 @@ def main():
                 ROOT.parents[1],
                 ROOT / "HELDOUT_SHA256.txt",
                 ROOT / "results" / "heldout",
-                lambda cases, path: run_series(cases, path, 1, heldout=True),
+                lambda cases, path: run_series(
+                    cases, path, HELDOUT_REPEATS, heldout=True, test=FROZEN_TEST
+                ),
             )
             report_agent(summary)
         elif len(args.inputs) == 2:
