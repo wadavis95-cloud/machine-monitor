@@ -1,0 +1,217 @@
+{
+  "dataset": "service_cards",
+  "origin": "made-up",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "rounds",
+        "kind": "work",
+        "matches": [
+          {
+            "source": "envelope",
+            "target": "codes",
+            "confidence": "sure",
+            "evidence": "The 'envelope' field contains object-like data that could represent classifications or codes for the work.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "job",
+            "target": "summary",
+            "confidence": "sure",
+            "evidence": "The 'job' field contains short descriptions of tasks, which aligns with the 'summary' field in the 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "next",
+            "target": "closed",
+            "confidence": "unsure",
+            "evidence": "The 'next' field contains dates that likely represent when the work was closed, matching the 'closed' field in the 'work' kind. However, the date format may contradict the expected dmy order.",
+            "steps": [
+              {
+                "op": "read_date",
+                "format": "dmy"
+              }
+            ],
+            "approved": false
+          },
+          {
+            "source": "tag",
+            "target": "type",
+            "confidence": "sure",
+            "evidence": "The 'tag' field contains identifiers like 'M-07' and 'M-08', which could represent types or categories of work.",
+            "steps": [],
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "cards.json": "ab90b7b96d2fde5ba97642bee1eee12d331a34630a49385ea484ea8ed282248f"
+  },
+  "key_sha256": "b193f9b9a088467a8574fe37d732834d6e0a89acbc2175b9fdaee08b502730d6",
+  "validation": {
+    "approved": false,
+    "issues": [
+      {
+        "table": "rounds",
+        "kind": "work",
+        "target": "id",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "rounds",
+        "kind": "work",
+        "target": "machine",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "rounds",
+        "kind": "work",
+        "target": "status",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "rounds",
+        "kind": "work",
+        "target": "closed",
+        "confidence": "unsure",
+        "required": false,
+        "reason": "source date contradicts dmy order, unsure"
+      }
+    ],
+    "failures": []
+  },
+  "prediction": {
+    "fields": {
+      "rounds": {
+        "envelope": {
+          "uses": {
+            "work.codes": []
+          },
+          "flagged": false
+        },
+        "job": {
+          "uses": {
+            "work.summary": []
+          },
+          "flagged": false
+        },
+        "next": {
+          "uses": {
+            "work.closed": [
+              {
+                "op": "read_date",
+                "format": "dmy"
+              }
+            ]
+          },
+          "flagged": true
+        },
+        "tag": {
+          "uses": {
+            "work.type": []
+          },
+          "flagged": false
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 4,
+      "correct": 0,
+      "unflagged_wrong": 3,
+      "flagged": 1,
+      "missing": 0
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 3,
+      "proposed": 3,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "accuracy": 0.0,
+    "field_coverage": 1.0,
+    "flagged_share": 0.25,
+    "unflagged_critical": [
+      [
+        "rounds",
+        "tag"
+      ]
+    ],
+    "records_exact": null,
+    "grades": {
+      "rounds": {
+        "envelope": "unflagged_wrong",
+        "job": "unflagged_wrong",
+        "next": "flagged",
+        "tag": "unflagged_wrong"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 4,
+      "rows": 3,
+      "cells": 11
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 4,
+        "matched": 2,
+        "extras": 2,
+        "reported": 0
+      },
+      "rows": {
+        "source": 3,
+        "converted": 3,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 11,
+        "matched": 6,
+        "extras": 5,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "7d9e75371873e3a8026abbf99b3e295df94167785e05b57c4593349ac9131742"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 3,
+      "proposed": 3,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "fields": 4,
+    "correct": 0,
+    "flagged": 1,
+    "accuracy": 0.0,
+    "flagged_share": 0.25,
+    "coverage": 1.0,
+    "unflagged_critical": 1,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 6.3584833750501275,
+  "replies_sha256": "3f68e28af2af2d4dde6db5c76a41e00034c0a7d8372c754241ee5d37cd4d362d",
+  "journal_sha256": "9a1eafc68e2a9e82676de17177854544da5dc2e9cd379a512b144a62af75d40c"
+}

@@ -1,0 +1,211 @@
+{
+  "dataset": "stores",
+  "origin": "made-up",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "catalog",
+        "kind": "part",
+        "matches": [
+          {
+            "source": "caption",
+            "target": "name",
+            "confidence": "sure",
+            "evidence": "Caption provides descriptive names like 'Return hose' matching part name",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "handling",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "Handling instructions not present in target part fields",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "tag",
+            "target": "id",
+            "confidence": "sure",
+            "evidence": "Tag codes like 'H-03' match part identifier format",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "length_cm",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "The 'unit' field in part records refers to stock measurement units (e.g., 'each', 'kg'), not dimensional units like 'cm'. The values 100 and 275 represent measurements, not units. No valid target field exists for dimensional attributes in part records.",
+            "steps": [],
+            "approved": false
+          }
+        ],
+        "steps": [
+          {
+            "op": "join_tables",
+            "left": "tag",
+            "right": "item",
+            "table": "tally",
+            "fields": {
+              "length_cm": "length_cm"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "stock.sqlite": "7720f07c35e14d81ed54f65adf3dea52f190a239b525d625608654daac595dcf"
+  },
+  "key_sha256": "dda2b2effbe42bc1d58948881913bf0e741599984d8c852fbca3b195ec8abe2a",
+  "validation": {
+    "approved": false,
+    "issues": [],
+    "failures": []
+  },
+  "prediction": {
+    "fields": {
+      "catalog": {
+        "tag": {
+          "uses": {
+            "join": [
+              {
+                "op": "join_tables",
+                "left": "tag",
+                "right": "item",
+                "table": "tally"
+              }
+            ],
+            "part.id": []
+          },
+          "flagged": false
+        },
+        "caption": {
+          "uses": {
+            "part.name": []
+          },
+          "flagged": false
+        },
+        "handling": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        }
+      },
+      "tally": {
+        "item": {
+          "uses": {
+            "join": [
+              {
+                "op": "join_tables",
+                "left": "tag",
+                "right": "item",
+                "table": "tally"
+              }
+            ]
+          },
+          "flagged": false
+        },
+        "length_cm": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 5,
+      "correct": 1,
+      "unflagged_wrong": 4,
+      "flagged": 0,
+      "missing": 0
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 3,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "accuracy": 0.2,
+    "field_coverage": 1.0,
+    "flagged_share": 0.0,
+    "unflagged_critical": [
+      [
+        "tally",
+        "length_cm"
+      ]
+    ],
+    "records_exact": null,
+    "grades": {
+      "catalog": {
+        "caption": "unflagged_wrong",
+        "handling": "correct",
+        "tag": "unflagged_wrong"
+      },
+      "tally": {
+        "item": "unflagged_wrong",
+        "length_cm": "unflagged_wrong"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 5,
+      "rows": 4,
+      "cells": 10
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 5,
+        "matched": 4,
+        "extras": 1,
+        "reported": 0
+      },
+      "rows": {
+        "source": 4,
+        "converted": 4,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 10,
+        "matched": 8,
+        "extras": 2,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "ebd41c2e9f09c43ec78d75134d90ebb0520ffd932bf830a908ba37d8041ab690"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 3,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "fields": 5,
+    "correct": 1,
+    "flagged": 0,
+    "accuracy": 0.2,
+    "flagged_share": 0.0,
+    "coverage": 1.0,
+    "unflagged_critical": 1,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 200.5835724590579,
+  "replies_sha256": "1db8166920592d1cdde1c5ae82d6933a1ae531283c18923885451c3f2aaee57b",
+  "journal_sha256": "5676a5e3d9785d4a26d906132864ba7decb9d2eb7c82522d655a69d3e0ed69e4"
+}

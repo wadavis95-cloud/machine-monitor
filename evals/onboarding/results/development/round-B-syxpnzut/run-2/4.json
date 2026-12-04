@@ -1,0 +1,521 @@
+{
+  "dataset": "solar",
+  "origin": "real",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "uspvdb_v4_0_20260414",
+        "kind": "work",
+        "matches": [
+          {
+            "source": "case_id",
+            "target": "id",
+            "confidence": "sure",
+            "evidence": "case_id appears as a unique identifier for each record, matching the 'id' field in the 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "eia_id",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "eia_id is another unique identifier, but it's unclear if it represents the same concept as 'id' in 'work'.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "multi_poly",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "multi_poly has binary values, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_agrivolt",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_agrivolt describes a category, but no direct target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_area",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_area contains numeric values, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_axis",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_axis has categorical values, but no direct target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_azimuth",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_azimuth contains numeric values, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_battery",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_battery is blank for most records and doesn't clearly map to any target.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_cap_ac",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_cap_ac contains numeric values, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_cap_dc",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_cap_dc has numeric values, but no direct target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_comm",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_comm describes a category, but no direct target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_county",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_county contains location data, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_dig_conf",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_dig_conf has numeric values, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_img_date",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. p_img_date contains dates that could correspond to 'closed' in 'work', but the exact relationship is unclear.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_name",
+            "target": "summary",
+            "confidence": "sure",
+            "evidence": "p_name provides a descriptive name for the project, matching the 'summary' field in 'work'.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_pwr_reg",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_pwr_reg describes a category, but no direct target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_state",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_state contains location data, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_sys_type",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_sys_type describes a category, but no direct target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_tech_pri",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_tech_pri describes a primary technology, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_tech_sec",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_tech_sec describes a secondary technology, but no direct target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_tilt",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_tilt contains numeric values, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_type",
+            "target": "type",
+            "confidence": "sure",
+            "evidence": "p_type explicitly describes the type of project, matching the 'type' field in 'work'.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_year",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. p_year contains a year that could correspond to 'closed' in 'work', but the exact relationship is unclear.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "p_zscore",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "p_zscore contains numeric values, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "xlong",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "xlong contains geographic coordinates, but no direct target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "ylat",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "ylat contains geographic coordinates, but no clear target in 'work' kind.",
+            "steps": [],
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "source/uspvdb_v4_0_20260414.csv": "2af547e8c2ff80bce554a9119e6c1a0c3ce5455d3292ac072232d3fb43e61cfd"
+  },
+  "key_sha256": "a95e67231932494eb10b13223bed5de86d544c0244c9a9c1baa084b238e05d77",
+  "validation": {
+    "approved": false,
+    "issues": [
+      {
+        "table": "uspvdb_v4_0_20260414",
+        "kind": "work",
+        "target": "machine",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "uspvdb_v4_0_20260414",
+        "kind": "work",
+        "target": "status",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      }
+    ],
+    "failures": []
+  },
+  "prediction": {
+    "fields": {
+      "uspvdb_v4_0_20260414": {
+        "case_id": {
+          "uses": {
+            "work.id": []
+          },
+          "flagged": false
+        },
+        "eia_id": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "multi_poly": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_agrivolt": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_area": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_axis": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_azimuth": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_battery": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_cap_ac": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_cap_dc": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_comm": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_county": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_dig_conf": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_img_date": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "p_name": {
+          "uses": {
+            "work.summary": []
+          },
+          "flagged": false
+        },
+        "p_pwr_reg": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_state": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_sys_type": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_tech_pri": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_tech_sec": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_tilt": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "p_type": {
+          "uses": {
+            "work.type": []
+          },
+          "flagged": false
+        },
+        "p_year": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "p_zscore": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "xlong": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "ylat": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 26,
+      "correct": 19,
+      "unflagged_wrong": 5,
+      "flagged": 2,
+      "missing": 0
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 3,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "accuracy": 0.7307692307692307,
+    "field_coverage": 1.0,
+    "flagged_share": 0.07692307692307693,
+    "unflagged_critical": [
+      [
+        "uspvdb_v4_0_20260414",
+        "case_id"
+      ]
+    ],
+    "records_exact": null,
+    "grades": {
+      "uspvdb_v4_0_20260414": {
+        "case_id": "unflagged_wrong",
+        "eia_id": "correct",
+        "multi_poly": "correct",
+        "p_agrivolt": "correct",
+        "p_area": "correct",
+        "p_axis": "correct",
+        "p_azimuth": "correct",
+        "p_battery": "correct",
+        "p_cap_ac": "correct",
+        "p_cap_dc": "correct",
+        "p_comm": "correct",
+        "p_county": "unflagged_wrong",
+        "p_dig_conf": "correct",
+        "p_img_date": "flagged",
+        "p_name": "unflagged_wrong",
+        "p_pwr_reg": "correct",
+        "p_state": "unflagged_wrong",
+        "p_sys_type": "correct",
+        "p_tech_pri": "correct",
+        "p_tech_sec": "correct",
+        "p_tilt": "correct",
+        "p_type": "unflagged_wrong",
+        "p_year": "flagged",
+        "p_zscore": "correct",
+        "xlong": "correct",
+        "ylat": "correct"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 26,
+      "rows": 50,
+      "cells": 1300
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 26,
+        "matched": 4,
+        "extras": 22,
+        "reported": 0
+      },
+      "rows": {
+        "source": 50,
+        "converted": 50,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 1300,
+        "matched": 200,
+        "extras": 1100,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "dcd27d9db5a7dbe1868bd929af9ea93064f5e817a43b4e5f8f4a0506a97d9233"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 4,
+      "proposed": 3,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "fields": 26,
+    "correct": 19,
+    "flagged": 2,
+    "accuracy": 0.7307692307692307,
+    "flagged_share": 0.07692307692307693,
+    "coverage": 1.0,
+    "unflagged_critical": 1,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 139.6473029999761,
+  "replies_sha256": "beae85798aefebf5e869e5ff0cde2d9271f6d8b141e4f6045b61ec34b8dd8152",
+  "journal_sha256": "a8b03adcf3cd7eae5ab23ba765eb3d3f8ccd2c222361cae929e2a37578767cb1"
+}

@@ -1,0 +1,95 @@
+{
+  "variants": {
+    "fleet": {
+      "replies_sha256": 2,
+      "plan": 2,
+      "prediction": 2,
+      "score": 2,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [
+          [
+            "2a8x-bxjm",
+            "comml_cost"
+          ],
+          [
+            "2a8x-bxjm",
+            "eq_equip_no"
+          ]
+        ],
+        "3": [
+          [
+            "2a8x-bxjm",
+            "comml_cost"
+          ],
+          [
+            "2a8x-bxjm",
+            "eq_equip_no"
+          ]
+        ]
+      }
+    },
+    "press_archive": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "service_cards": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "solar": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "stores": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    },
+    "tag_log": {
+      "replies_sha256": 1,
+      "plan": 1,
+      "prediction": 1,
+      "score": 1,
+      "error": 1,
+      "evaluation_error": 1,
+      "changed_fields_vs_first": {
+        "2": [],
+        "3": []
+      }
+    }
+  },
+  "failed_cases": []
+}

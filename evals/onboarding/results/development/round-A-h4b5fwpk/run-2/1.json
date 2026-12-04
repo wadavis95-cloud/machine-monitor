@@ -1,0 +1,469 @@
+{
+  "dataset": "fleet",
+  "origin": "real",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "2a8x-bxjm",
+        "kind": "work",
+        "matches": [
+          {
+            "source": "eq_equip_no",
+            "target": "machine",
+            "confidence": "sure",
+            "evidence": "The field contains alphanumeric values, which aligns with the 'id' field in the 'machine' target.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "PM",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'status'. The values 'CLOSED', 'OPEN', and 'WORK FINISHED' align with the 'status' field in the 'work' target, which tracks the job's status.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "REPAIR",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'status'. The values 'CLOSED', 'OPEN', and 'WORK FINISHED' align with the 'status' field in the 'work' target, which tracks the job's status.",
+            "steps": [],
+            "approved": false
+          }
+        ],
+        "steps": [
+          {
+            "op": "rows_to_columns",
+            "group_by": [
+              "eq_equip_no"
+            ],
+            "key": "job_type",
+            "value": "work_order_status",
+            "columns": {
+              "PM": "PM",
+              "REPAIR": "REPAIR"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "2a8x-bxjm.json": "b3dc4116147f63b8162c6cfb12fad454f15fae69e8a05597bff7575c59a5667d"
+  },
+  "key_sha256": "4e1ec0f28523ff38f595c2a36107348a2a68a56ab3ca8a2d0afe4d4da6183aad",
+  "validation": {
+    "approved": false,
+    "issues": [
+      {
+        "table": "2a8x-bxjm",
+        "kind": "work",
+        "target": "id",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "2a8x-bxjm",
+        "kind": "work",
+        "target": "type",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "2a8x-bxjm",
+        "kind": "work",
+        "target": "status",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "2a8x-bxjm",
+        "kind": "work",
+        "target": "summary",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      }
+    ],
+    "failures": [
+      {
+        "source_ref": [
+          [
+            "2a8x-bxjm",
+            20
+          ],
+          [
+            "2a8x-bxjm",
+            21
+          ]
+        ],
+        "reason": "duplicate pivot key 'REPAIR'"
+      }
+    ]
+  },
+  "prediction": {
+    "fields": {
+      "2a8x-bxjm": {
+        "eq_equip_no": {
+          "uses": {
+            "group": [
+              {
+                "op": "rows_to_columns",
+                "group_by": [
+                  "eq_equip_no"
+                ],
+                "key": "job_type",
+                "value": "work_order_status"
+              }
+            ],
+            "work.machine": []
+          },
+          "flagged": false
+        },
+        "downtime_hrs_user": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "create_date": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "labor_cost": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "dept_equip_dept": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "datetime_unit_in": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "datetime_open": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "loc_work_order_loc_name": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "work_order_no": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "datetime_first_labor": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "dept_equip_dept_name": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "downtime_hrs_shop": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "pri_priority_code": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "qty_est_hours": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "reas_for_repair_desc": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "unique_work_order_no": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "meter_1_reading": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "parts_cost": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "datetime_due": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "loc_work_order_loc": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "warranty": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "work_order_yr": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "total_cost": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "datetime_in_service": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "labor_hours": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "delay_hours": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "eq_parent_equip_no": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "datetime_closed": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "comml_cost": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "meter_1_life_total": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "datetime_pm_sched": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "reas_reas_for_repair": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "datetime_finished": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "datetime_out_service": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "job_type": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "work_order_status": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 36,
+      "correct": 29,
+      "unflagged_wrong": 5,
+      "flagged": 2,
+      "missing": 0
+    },
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 7,
+      "proposed": 1,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "accuracy": 0.8055555555555556,
+    "field_coverage": 1.0,
+    "flagged_share": 0.05555555555555555,
+    "unflagged_critical": [
+      [
+        "2a8x-bxjm",
+        "datetime_closed"
+      ],
+      [
+        "2a8x-bxjm",
+        "datetime_open"
+      ],
+      [
+        "2a8x-bxjm",
+        "eq_equip_no"
+      ]
+    ],
+    "records_exact": null,
+    "grades": {
+      "2a8x-bxjm": {
+        "comml_cost": "correct",
+        "create_date": "correct",
+        "datetime_closed": "unflagged_wrong",
+        "datetime_due": "correct",
+        "datetime_finished": "correct",
+        "datetime_first_labor": "correct",
+        "datetime_in_service": "correct",
+        "datetime_open": "unflagged_wrong",
+        "datetime_out_service": "correct",
+        "datetime_pm_sched": "correct",
+        "datetime_unit_in": "correct",
+        "delay_hours": "correct",
+        "dept_equip_dept": "correct",
+        "dept_equip_dept_name": "correct",
+        "downtime_hrs_shop": "correct",
+        "downtime_hrs_user": "correct",
+        "eq_equip_no": "unflagged_wrong",
+        "eq_parent_equip_no": "correct",
+        "job_type": "flagged",
+        "labor_cost": "correct",
+        "labor_hours": "correct",
+        "loc_work_order_loc": "correct",
+        "loc_work_order_loc_name": "correct",
+        "meter_1_life_total": "correct",
+        "meter_1_reading": "correct",
+        "parts_cost": "correct",
+        "pri_priority_code": "correct",
+        "qty_est_hours": "correct",
+        "reas_for_repair_desc": "unflagged_wrong",
+        "reas_reas_for_repair": "correct",
+        "total_cost": "correct",
+        "unique_work_order_no": "unflagged_wrong",
+        "warranty": "correct",
+        "work_order_no": "correct",
+        "work_order_status": "flagged",
+        "work_order_yr": "correct"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 36,
+      "rows": 50,
+      "cells": 1671
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 36,
+        "matched": 7,
+        "extras": 29,
+        "reported": 0
+      },
+      "rows": {
+        "source": 50,
+        "converted": 48,
+        "rejected": 2
+      },
+      "cells": {
+        "source": 1671,
+        "matched": 303,
+        "extras": 1304,
+        "reported": 64
+      }
+    },
+    "conversion_sha256": "a06e7517be7e7124b315a298df480c50f4f69ecd72262b31fa6eacc81d1e783d"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 7,
+      "proposed": 1,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "fields": 36,
+    "correct": 29,
+    "flagged": 2,
+    "accuracy": 0.8055555555555556,
+    "flagged_share": 0.05555555555555555,
+    "coverage": 1.0,
+    "unflagged_critical": 3,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": true,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 49.4601562920725,
+  "replies_sha256": "d2736494877e87478922ef826de3a866e3678eb95fb1b176dbaab75010c89b84",
+  "journal_sha256": "09b89481e035631b01e8140deb36be849fbe0c844bbf9d3a884a1c8730775799"
+}

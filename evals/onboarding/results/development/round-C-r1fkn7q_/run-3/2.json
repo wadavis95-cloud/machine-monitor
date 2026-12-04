@@ -1,0 +1,155 @@
+{
+  "dataset": "press_archive",
+  "origin": "made-up",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "presses",
+        "kind": "machine",
+        "matches": [
+          {
+            "source": "label",
+            "target": "name",
+            "confidence": "sure",
+            "evidence": "Labels like 'West press' and 'East press' are descriptive names for machines.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "samples",
+            "target": null,
+            "confidence": "no match",
+            "evidence": "The samples field contains measurement data, not an identifier.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "serial",
+            "target": "id",
+            "confidence": "unsure",
+            "evidence": "The serial number '007' is unique in this table but conflicts with an existing machine ID in the target system.",
+            "steps": [],
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "presses.json": "0e2ad882393440119399473c25cc29ea1d9d2f02a18a415c90d478ed3a40551b"
+  },
+  "key_sha256": "5e9af53ef12199560eca7ce249f9c1614290336330810f3fe7f4bff20310610c",
+  "validation": {
+    "approved": false,
+    "issues": [
+      {
+        "table": "presses",
+        "kind": "machine",
+        "target": "id",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "unsure"
+      },
+      {
+        "kind": "machine",
+        "target": "id",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "duplicate machine ID '007'"
+      }
+    ],
+    "failures": []
+  },
+  "prediction": {
+    "fields": {
+      "presses": {
+        "label": {
+          "uses": {
+            "machine.name": []
+          },
+          "flagged": false
+        },
+        "samples": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": false
+        },
+        "serial": {
+          "uses": {
+            "machine.id": []
+          },
+          "flagged": true
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 3,
+      "correct": 1,
+      "unflagged_wrong": 1,
+      "flagged": 1,
+      "missing": 0
+    },
+    "mapped_fields": {
+      "correct": 1,
+      "expected": 2,
+      "proposed": 1,
+      "recall": 0.5,
+      "precision": 1.0
+    },
+    "accuracy": 0.3333333333333333,
+    "field_coverage": 1.0,
+    "flagged_share": 0.3333333333333333,
+    "unflagged_critical": [
+      [
+        "presses",
+        "samples"
+      ]
+    ],
+    "records_exact": null,
+    "grades": {
+      "presses": {
+        "label": "correct",
+        "samples": "unflagged_wrong",
+        "serial": "flagged"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 3,
+      "rows": 2,
+      "cells": 6
+    },
+    "records_exact": null
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 1,
+      "expected": 2,
+      "proposed": 1,
+      "recall": 0.5,
+      "precision": 1.0
+    },
+    "fields": 3,
+    "correct": 1,
+    "flagged": 1,
+    "accuracy": 0.3333333333333333,
+    "flagged_share": 0.3333333333333333,
+    "coverage": 1.0,
+    "unflagged_critical": 1,
+    "reference_cases": 0,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": null
+    }
+  },
+  "seconds": 72.15726687491406,
+  "replies_sha256": "77e7091affd296a4c5b25dc1625589a236f0cf9ec9d227db62578620c7a6a738",
+  "journal_sha256": "3f93cdaea6de91d8685a7d79b0e8ab000438d0bc0e833146594c1e91bcaf9263"
+}

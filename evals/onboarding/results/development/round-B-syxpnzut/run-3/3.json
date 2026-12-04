@@ -1,0 +1,169 @@
+{
+  "dataset": "service_cards",
+  "origin": "made-up",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "rounds",
+        "kind": "schedule",
+        "matches": [
+          {
+            "source": "envelope",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'due_date'. Comment mentions setting due dates to today, implying 'next' relates to due dates.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "job",
+            "target": "task",
+            "confidence": "sure",
+            "evidence": "Samples like 'Unload basket' match maintenance tasks.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "next",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'due_date'. Date formats match due_date field.",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "tag",
+            "target": "machine",
+            "confidence": "sure",
+            "evidence": "Tag values like 'M-07' resemble machine identifiers.",
+            "steps": [],
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "cards.json": "ab90b7b96d2fde5ba97642bee1eee12d331a34630a49385ea484ea8ed282248f"
+  },
+  "key_sha256": "b193f9b9a088467a8574fe37d732834d6e0a89acbc2175b9fdaee08b502730d6",
+  "validation": {
+    "approved": false,
+    "issues": [],
+    "failures": []
+  },
+  "prediction": {
+    "fields": {
+      "rounds": {
+        "envelope": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "job": {
+          "uses": {
+            "schedule.task": []
+          },
+          "flagged": false
+        },
+        "next": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "tag": {
+          "uses": {
+            "schedule.machine": []
+          },
+          "flagged": false
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 4,
+      "correct": 2,
+      "unflagged_wrong": 0,
+      "flagged": 2,
+      "missing": 0
+    },
+    "mapped_fields": {
+      "correct": 2,
+      "expected": 3,
+      "proposed": 2,
+      "recall": 0.6666666666666666,
+      "precision": 1.0
+    },
+    "accuracy": 0.5,
+    "field_coverage": 1.0,
+    "flagged_share": 0.5,
+    "unflagged_critical": [],
+    "records_exact": null,
+    "grades": {
+      "rounds": {
+        "envelope": "flagged",
+        "job": "correct",
+        "next": "flagged",
+        "tag": "correct"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 4,
+      "rows": 3,
+      "cells": 11
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 4,
+        "matched": 2,
+        "extras": 2,
+        "reported": 0
+      },
+      "rows": {
+        "source": 3,
+        "converted": 3,
+        "rejected": 0
+      },
+      "cells": {
+        "source": 11,
+        "matched": 6,
+        "extras": 5,
+        "reported": 0
+      }
+    },
+    "conversion_sha256": "7d9e75371873e3a8026abbf99b3e295df94167785e05b57c4593349ac9131742"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 2,
+      "expected": 3,
+      "proposed": 2,
+      "recall": 0.6666666666666666,
+      "precision": 1.0
+    },
+    "fields": 4,
+    "correct": 2,
+    "flagged": 2,
+    "accuracy": 0.5,
+    "flagged_share": 0.5,
+    "coverage": 1.0,
+    "unflagged_critical": 0,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 51.773948541958816,
+  "replies_sha256": "cd658a71168eca4aa387b34ca7c55ec3be088c7dfd36c29402ce98dda4e65904",
+  "journal_sha256": "cb4f8e40a57d6c53f76b82d21777457bc53a60c64878fd1a20450c8024c63c89"
+}

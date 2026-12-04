@@ -1,0 +1,71 @@
+{
+  "overall": {
+    "mapped_fields": {
+      "correct": 1,
+      "expected": 24,
+      "proposed": 12,
+      "recall": 0.041666666666666664,
+      "precision": 0.08333333333333333
+    },
+    "fields": 78,
+    "correct": 48,
+    "flagged": 11,
+    "accuracy": 0.6153846153846154,
+    "flagged_share": 0.14102564102564102,
+    "coverage": 1.0,
+    "unflagged_critical": 7,
+    "reference_cases": 5,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "made-up": {
+    "mapped_fields": {
+      "correct": 1,
+      "expected": 13,
+      "proposed": 11,
+      "recall": 0.07692307692307693,
+      "precision": 0.09090909090909091
+    },
+    "fields": 16,
+    "correct": 1,
+    "flagged": 5,
+    "accuracy": 0.0625,
+    "flagged_share": 0.3125,
+    "coverage": 1.0,
+    "unflagged_critical": 3,
+    "reference_cases": 3,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "real": {
+    "mapped_fields": {
+      "correct": 0,
+      "expected": 11,
+      "proposed": 1,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "fields": 62,
+    "correct": 47,
+    "flagged": 6,
+    "accuracy": 0.7580645161290323,
+    "flagged_share": 0.0967741935483871,
+    "coverage": 1.0,
+    "unflagged_critical": 4,
+    "reference_cases": 2,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": false,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  }
+}

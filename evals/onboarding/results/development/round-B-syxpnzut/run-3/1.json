@@ -1,0 +1,674 @@
+{
+  "dataset": "fleet",
+  "origin": "real",
+  "plan": {
+    "approved": false,
+    "records": [
+      {
+        "table": "2a8x-bxjm",
+        "kind": "work",
+        "matches": [
+          {
+            "source": "comml_cost",
+            "target": "parts",
+            "confidence": "unsure",
+            "evidence": "Cost-related field but target part's cost is a numeric value, not a string",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "create_date",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. Date field but target closed is a date, not a creation date",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "datetime_closed",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. Direct match for when the job was closed",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "datetime_due",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. Date field but target closed is a date, not a due date",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "datetime_finished",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. Date field but target closed is a date, not a finish date",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "datetime_first_labor",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. Date field but target closed is a date, not a labor start date",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "datetime_in_service",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. Date field but target closed is a date, not an in-service date",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "datetime_open",
+            "target": "opened",
+            "confidence": "sure",
+            "evidence": "Direct match for when the job was opened",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "datetime_out_service",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. Date field but target closed is a date, not an out-service date",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "datetime_pm_sched",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. Date field but target closed is a date, not a PM schedule date",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "datetime_unit_in",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. Date field but target closed is a date, not a unit in date",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "delay_hours",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'closed'. Numeric field but target closed is a date, not a delay duration",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "dept_equip_dept",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Department code but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "dept_equip_dept_name",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'summary'. Direct description of the department",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "downtime_hrs_shop",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'summary'. Downtime duration but target summary is a description",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "downtime_hrs_user",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'summary'. Downtime duration but target summary is a description",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "eq_equip_no",
+            "target": "machine",
+            "confidence": "sure",
+            "evidence": "Direct match for the machine identifier",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "eq_parent_equip_no",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Parent equipment code but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "job_type",
+            "target": "type",
+            "confidence": "sure",
+            "evidence": "Direct match for the job type (PM/REPAIR)",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "labor_cost",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Cost-related field but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "labor_hours",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Duration field but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "loc_work_order_loc",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Location code but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "loc_work_order_loc_name",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'summary'. Direct description of the location",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "meter_1_life_total",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Meter life total but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "meter_1_reading",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Meter reading but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "parts_cost",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Cost-related field but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "pri_priority_code",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Direct match for priority code",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "qty_est_hours",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Estimated hours but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "reas_for_repair_desc",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'summary'. Direct description of the repair reason",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "reas_reas_for_repair",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Direct match for repair reason code",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "total_cost",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Cost-related field but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "unique_work_order_no",
+            "target": "id",
+            "confidence": "sure",
+            "evidence": "Direct match for the work order identifier",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "warranty",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Warranty status but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "work_order_no",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'codes'. Work order number but target codes are classifications",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "work_order_status",
+            "target": "status",
+            "confidence": "unsure",
+            "evidence": "Direct match for the work order status but requires an explicit codebook",
+            "steps": [],
+            "approved": false
+          },
+          {
+            "source": "work_order_yr",
+            "target": null,
+            "confidence": "unsure",
+            "evidence": "Multiple columns proposed 'summary'. Year field but target summary is a description",
+            "steps": [],
+            "approved": false
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "2a8x-bxjm.json": "b3dc4116147f63b8162c6cfb12fad454f15fae69e8a05597bff7575c59a5667d"
+  },
+  "key_sha256": "4e1ec0f28523ff38f595c2a36107348a2a68a56ab3ca8a2d0afe4d4da6183aad",
+  "validation": {
+    "approved": false,
+    "issues": [
+      {
+        "table": "2a8x-bxjm",
+        "kind": "work",
+        "target": "status",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "status 'CLOSED' requires an explicit codebook, status 'OPEN' requires an explicit codebook, status 'PENDING' requires an explicit codebook, status 'WORK FINISHED' requires an explicit codebook, unsure"
+      },
+      {
+        "table": "2a8x-bxjm",
+        "kind": "work",
+        "target": "summary",
+        "confidence": "unsure",
+        "required": true,
+        "reason": "missing required match"
+      },
+      {
+        "table": "2a8x-bxjm",
+        "kind": "work",
+        "target": "parts",
+        "confidence": "unsure",
+        "required": false,
+        "reason": "unsure"
+      }
+    ],
+    "failures": []
+  },
+  "prediction": {
+    "fields": {
+      "2a8x-bxjm": {
+        "comml_cost": {
+          "uses": {
+            "work.parts": []
+          },
+          "flagged": true
+        },
+        "create_date": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "datetime_closed": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "datetime_due": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "datetime_finished": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "datetime_first_labor": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "datetime_in_service": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "datetime_open": {
+          "uses": {
+            "work.opened": []
+          },
+          "flagged": false
+        },
+        "datetime_out_service": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "datetime_pm_sched": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "datetime_unit_in": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "delay_hours": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "dept_equip_dept": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "dept_equip_dept_name": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "downtime_hrs_shop": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "downtime_hrs_user": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "eq_equip_no": {
+          "uses": {
+            "work.machine": []
+          },
+          "flagged": false
+        },
+        "eq_parent_equip_no": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "job_type": {
+          "uses": {
+            "work.type": []
+          },
+          "flagged": false
+        },
+        "labor_cost": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "labor_hours": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "loc_work_order_loc": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "loc_work_order_loc_name": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "meter_1_life_total": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "meter_1_reading": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "parts_cost": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "pri_priority_code": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "qty_est_hours": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "reas_for_repair_desc": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "reas_reas_for_repair": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "total_cost": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "unique_work_order_no": {
+          "uses": {
+            "work.id": []
+          },
+          "flagged": false
+        },
+        "warranty": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "work_order_no": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        },
+        "work_order_status": {
+          "uses": {
+            "work.status": []
+          },
+          "flagged": true
+        },
+        "work_order_yr": {
+          "uses": {
+            "extra": []
+          },
+          "flagged": true
+        }
+      }
+    }
+  },
+  "score": {
+    "counts": {
+      "source": 36,
+      "correct": 4,
+      "unflagged_wrong": 0,
+      "flagged": 32,
+      "missing": 0
+    },
+    "mapped_fields": {
+      "correct": 4,
+      "expected": 7,
+      "proposed": 4,
+      "recall": 0.5714285714285714,
+      "precision": 1.0
+    },
+    "accuracy": 0.1111111111111111,
+    "field_coverage": 1.0,
+    "flagged_share": 0.8888888888888888,
+    "unflagged_critical": [],
+    "records_exact": null,
+    "grades": {
+      "2a8x-bxjm": {
+        "comml_cost": "flagged",
+        "create_date": "flagged",
+        "datetime_closed": "flagged",
+        "datetime_due": "flagged",
+        "datetime_finished": "flagged",
+        "datetime_first_labor": "flagged",
+        "datetime_in_service": "flagged",
+        "datetime_open": "correct",
+        "datetime_out_service": "flagged",
+        "datetime_pm_sched": "flagged",
+        "datetime_unit_in": "flagged",
+        "delay_hours": "flagged",
+        "dept_equip_dept": "flagged",
+        "dept_equip_dept_name": "flagged",
+        "downtime_hrs_shop": "flagged",
+        "downtime_hrs_user": "flagged",
+        "eq_equip_no": "correct",
+        "eq_parent_equip_no": "flagged",
+        "job_type": "correct",
+        "labor_cost": "flagged",
+        "labor_hours": "flagged",
+        "loc_work_order_loc": "flagged",
+        "loc_work_order_loc_name": "flagged",
+        "meter_1_life_total": "flagged",
+        "meter_1_reading": "flagged",
+        "parts_cost": "flagged",
+        "pri_priority_code": "flagged",
+        "qty_est_hours": "flagged",
+        "reas_for_repair_desc": "flagged",
+        "reas_reas_for_repair": "flagged",
+        "total_cost": "flagged",
+        "unique_work_order_no": "correct",
+        "warranty": "flagged",
+        "work_order_no": "flagged",
+        "work_order_status": "flagged",
+        "work_order_yr": "flagged"
+      }
+    }
+  },
+  "reference": {
+    "source": {
+      "fields": 36,
+      "rows": 50,
+      "cells": 1671
+    },
+    "records_exact": true,
+    "accounting": {
+      "fields": {
+        "source": 36,
+        "matched": 7,
+        "extras": 29,
+        "reported": 0
+      },
+      "rows": {
+        "source": 50,
+        "converted": 48,
+        "rejected": 2
+      },
+      "cells": {
+        "source": 1671,
+        "matched": 303,
+        "extras": 1304,
+        "reported": 64
+      }
+    },
+    "conversion_sha256": "a06e7517be7e7124b315a298df480c50f4f69ecd72262b31fa6eacc81d1e783d"
+  },
+  "metrics": {
+    "mapped_fields": {
+      "correct": 4,
+      "expected": 7,
+      "proposed": 4,
+      "recall": 0.5714285714285714,
+      "precision": 1.0
+    },
+    "fields": 36,
+    "correct": 4,
+    "flagged": 32,
+    "accuracy": 0.1111111111111111,
+    "flagged_share": 0.8888888888888888,
+    "coverage": 1.0,
+    "unflagged_critical": 0,
+    "reference_cases": 1,
+    "marks": {
+      "accuracy_at_least_80pct": false,
+      "zero_unflagged_critical": true,
+      "all_fields_accounted": true,
+      "correct_plan_exact": true
+    }
+  },
+  "seconds": 116.25034487491939,
+  "replies_sha256": "67496b07922cc7529ee2eab59cf3e28dd7c74ac70a9cc41077f9084611df72be",
+  "journal_sha256": "1474d68743703a8400994098eb8ef7e86c8e2df3f1f16c70dea67633522d361b"
+}
