@@ -8,6 +8,7 @@ class Experiment:
     model: str = "qwen3:8b"
     think: bool = False
     describe_targets: bool = False
+    narrow_flags: bool = False
 
     def chat_settings(self):
         return {
@@ -20,7 +21,8 @@ class Experiment:
 ROUND_2 = Experiment()
 A = replace(ROUND_2, describe_targets=True)
 B = replace(A, think=True)
-EXPERIMENTS = {"A": A, "B": B, "C": replace(B, model="qwen3:14b")}
+C = replace(B, model="qwen3:14b")
+EXPERIMENTS = {"A": A, "B": B, "C": C, "E": replace(C, narrow_flags=True)}
 
 
 class LocalModel:

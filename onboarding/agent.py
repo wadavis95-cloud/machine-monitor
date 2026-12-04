@@ -1,10 +1,10 @@
 """Build an unsigned plan from separate, profile-grounded questions."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from copy import deepcopy
 
 from .accounting import source_refs
-from .agent_layout import ask_join, ask_pivot
+from .agent_layout import ask_join, ask_pivot, disputed_columns
 from .agent_questions import Questions
 from .agent_values import ask_values
 from .layout import prepare_rows
@@ -54,7 +54,7 @@ def flag_conflicts(matches):
             )
 
 
-def draft_table(questions, table, summary, tables):
+def draft_table(questions, table, summary, tables, rejected):
     kind = questions.ask(
         "kind", {"table": table, "profile": summary}, obj({"kind": enum(REQUIRED)})
     )["kind"]
@@ -64,12 +64,14 @@ def draft_table(questions, table, summary, tables):
         "kind": kind,
         "matches": mappings(questions, table, kind, fields),
     }
-    pivot = ask_pivot(questions, table, summary, recipe)
+    pivot = ask_pivot(questions, table, summary, recipe, rejected[table])
     if pivot:
+        operands = {*pivot["group_by"], pivot["key"], pivot["value"]}
         reshaped = {**recipe, "steps": [pivot]}
         failures = []
         rows = prepare_rows(tables, reshaped, failures)
         if not rows:
+            rejected[table].update(operands)
             questions.log(
                 {
                     "event": "validation",
@@ -94,8 +96,10 @@ def draft_table(questions, table, summary, tables):
         try:
             derived = mappings(questions, table, kind, added, pivot=pivot)
         except PlanError:
+            rejected[table].update(operands)
             return recipe, fields  # The direct answers are still usable.
         if not any(m["target"] for m in derived):
+            rejected[table].update(operands)
             questions.log(
                 {
                     "event": "declined",
@@ -109,9 +113,9 @@ def draft_table(questions, table, summary, tables):
     return recipe, fields
 
 
-def checked_plan(questions, tables, plan, fields):
+def checked_plan(questions, tables, plan, fields, rejected, narrow):
     """Repair a disputed mapping in its own scope. Keep the last checked draft."""
-    findings = inspect_matches(tables, plan)
+    findings = inspect_matches(tables, plan, narrow=narrow)
     questions.log({"event": "validation", **findings})
     for recipe in plan["records"]:
         table, kind = recipe["table"], recipe["kind"]
@@ -129,7 +133,8 @@ def checked_plan(questions, tables, plan, fields):
         affected = [
             m
             for m in recipe["matches"]
-            if m["target"] is not None and (m["target"] in disputed or failures)
+            if m["target"] is not None
+            and (m["target"] in disputed or (failures and not narrow))
         ]
         if not affected or not questions.repairs:
             continue
@@ -155,14 +160,21 @@ def checked_plan(questions, tables, plan, fields):
                 "approved": False,
                 "records": [candidate if r is recipe else r for r in plan["records"]],
             }
-            updated = inspect_matches(tables, revised)
+            updated = inspect_matches(tables, revised, narrow=narrow)
         except PlanError as exc:
             questions.log({"event": "validation", "error": str(exc)})
             continue
         recipe.update(candidate)
         findings = updated
         questions.log({"event": "validation", **findings})
+    disputed_layouts = (
+        disputed_columns(plan["records"], findings["layout_issues"], rejected)
+        if narrow
+        else {}
+    )
     for recipe in plan["records"]:
+        table = recipe["table"]
+        layout_fields = disputed_layouts.get(table, ())
         doubtful = {
             i["target"]
             for i in findings["issues"]
@@ -170,19 +182,25 @@ def checked_plan(questions, tables, plan, fields):
             and i.get("table", recipe["table"]) == recipe["table"]
         }
         for match in recipe["matches"]:
-            if match["target"] in doubtful:
+            if match["source"] in layout_fields:
+                match["evidence"] += " This column participated in a disputed layout."
+                match["confidence"] = "unsure"
+            elif match["target"] is not None and match["target"] in doubtful:
                 match["confidence"] = "unsure"
     return plan
 
 
-def propose(tables, model, log, *, prompt=None):
+def propose(tables, model, log, *, prompt=None, narrow=True):
     description = profile(tables)
     require(tables, "source contains no tables")
     questions = Questions(model, log, prompt)
     recipes, fields = {}, {}
+    rejected = defaultdict(set)
     summaries = description["tables"]
     for table, summary in summaries.items():
-        recipes[table], fields[table] = draft_table(questions, table, summary, tables)
+        recipes[table], fields[table] = draft_table(
+            questions, table, summary, tables, rejected
+        )
     lookup_only = set()
     for link in description["links"]:
         table, lookup = link["from"][0], link["to"][0]
@@ -201,8 +219,10 @@ def propose(tables, model, log, *, prompt=None):
             try:
                 imported = mappings(questions, table, recipe["kind"], added, link=link)
             except PlanError:
-                continue  # Adopt the join only after its imported columns have decisions.
+                imported = []
             if not any(m["target"] for m in imported):
+                rejected[table].add(step["left"])
+                rejected[lookup].update([step["right"], *step["fields"]])
                 questions.log(
                     {
                         "event": "declined",
@@ -221,5 +241,10 @@ def propose(tables, model, log, *, prompt=None):
         flag_conflicts(recipe["matches"])
         ask_values(questions, recipe, fields[recipe["table"]])
     return checked_plan(
-        questions, tables, {"approved": False, "records": records}, fields
+        questions,
+        tables,
+        {"approved": False, "records": records},
+        fields,
+        rejected,
+        narrow,
     )

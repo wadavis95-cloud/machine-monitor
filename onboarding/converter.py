@@ -1,6 +1,6 @@
 """Review a plan on the full input, then materialize approved records."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
 from .accounting import extras_for, reconcile, source_refs
@@ -25,7 +25,7 @@ class Candidate:
     errors: list = field(default_factory=list)
 
 
-def review_match(kind, match, candidates, quantity):
+def review_match(kind, match, candidates, quantity, *, narrow=False):
     """Trial one mapping on every row so one example cannot hide a conflict."""
     target = match["target"]
     kind_of_value = (REQUIRED[kind] | OPTIONAL[kind])[target]
@@ -76,7 +76,7 @@ def review_match(kind, match, candidates, quantity):
         if error:
             if target in REQUIRED[kind]:
                 candidate.errors.append(error)
-            else:
+            if narrow or target not in REQUIRED[kind]:
                 issues.append(
                     {"source_ref": source_refs(candidate.row.refs), "reason": error}
                 )
@@ -90,7 +90,7 @@ def review_match(kind, match, candidates, quantity):
     return issues
 
 
-def trial(tables, plan):
+def trial(tables, plan, *, layout_issues=None):
     check_plan(tables, plan)
     issues, outputs = [], []
     failures = [
@@ -100,10 +100,17 @@ def trial(tables, plan):
         if not isinstance(row, dict)
     ]
     machine_ids = Counter()
+    id_tables = defaultdict(set)
+    narrow = layout_issues is not None
     for recipe in plan["records"]:
         kind, table = recipe["kind"], recipe["table"]
         required = REQUIRED[kind]
-        rows = prepare_rows(tables, recipe, failures)
+        failed_steps = []
+        rows = prepare_rows(tables, recipe, failures, failed_steps if narrow else None)
+        if narrow:
+            layout_issues.extend(
+                {"table": table, "kind": kind, "step": i} for i in failed_steps
+            )
         fields = dict.fromkeys(required | OPTIONAL[kind])
         candidates = [
             Candidate(row, {"kind": kind, **fields}, set(row.keys)) for row in rows
@@ -112,7 +119,7 @@ def trial(tables, plan):
         quantity = matches.get(UNIT_QUANTITY.get(kind))
         for target in dict.fromkeys([*required, *matches]):
             findings = (
-                review_match(kind, matches[target], candidates, quantity)
+                review_match(kind, matches[target], candidates, quantity, narrow=narrow)
                 if target in matches
                 else [{"reason": "missing required match"}]
             )
@@ -128,33 +135,39 @@ def trial(tables, plan):
                     }
                 )
         if kind == "machine":
-            machine_ids.update(
-                c.record["id"] for c in candidates if c.record["id"] is not None
-            )
+            for c in candidates:
+                if (id_ := c.record["id"]) is not None:
+                    machine_ids[id_] += 1
+                    if narrow:
+                        id_tables[id_].add(table)
         outputs.extend(candidates)
     for id_, count in machine_ids.items():
         if count > 1:
-            issues.append(
-                {
-                    "kind": "machine",
-                    "target": "id",
-                    "confidence": "unsure",
-                    "required": True,
-                    "reason": f"duplicate machine ID {id_!r}",
-                }
-            )
+            for table in sorted(id_tables[id_]) if narrow else [None]:
+                issues.append(
+                    {
+                        **({"table": table} if table is not None else {}),
+                        "kind": "machine",
+                        "target": "id",
+                        "confidence": "unsure",
+                        "required": True,
+                        "reason": f"duplicate machine ID {id_!r}",
+                    }
+                )
     for candidate in outputs:
         if candidate.errors:
             failures.append((candidate.row.refs, ", ".join(candidate.errors)))
     return issues, failures, outputs
 
 
-def validate_plan(tables, plan):
+def validate_plan(tables, plan, *, narrow=False):
     """Raise PlanError for malformed JSON plans. Otherwise return the trial findings."""
-    issues, failures, _ = trial(tables, plan)
+    layout_issues = [] if narrow else None
+    issues, failures, _ = trial(tables, plan, layout_issues=layout_issues)
     return {
         "approved": plan["approved"],
         "issues": issues,
+        **({"layout_issues": layout_issues} if narrow else {}),
         "failures": [
             {"source_ref": source_refs(refs), "reason": reason}
             for refs, reason in failures

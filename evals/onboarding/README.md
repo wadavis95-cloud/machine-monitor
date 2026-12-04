@@ -25,6 +25,14 @@ Run `python -m scripts.eval_onboarding KEY.json PREDICTION.json` from the reposi
 
 Supply `flagged` from the pre-approval review outcome. A flagged field may omit its uses. A missing field is one with no entry. Extra input addresses are rejected. Accuracy is the number of correct unflagged decisions divided by all keyed fields. Flagged share and field coverage use that same denominator. Coverage includes explicit decisions and flags. A flagged decision earns no automatic-match credit, even when the candidate proposed the right target. A wrong, confident assignment to a critical target counts as a critical error even if the source was expected to be an extra.
 
+### What a reviewer must check
+
+Each dataset, origin and overall row reports the number of physical fields a person must **check**. This equals **right but flagged** plus **caught**. Right but flagged means the proposed uses agree with the key under the same target, step and value comparison used for accuracy. It includes a matching candidate on a field that requires human review. Caught counts flagged fields with wrong or absent uses. For example, if eight fields need review and four candidates match the key, four decisions need correction.
+
+**Slipped** counts wrong unflagged decisions, including a confident proposal on a field that requires review. **Critical slips** is the subset that fails the existing critical checks. Missing decisions count against coverage and accuracy and are outside these workload counts. These are counts of fields, not an estimate of minutes. Pass marks still use the original rules.
+
+`make verify-onboarding` prints the workload beside accuracy and flagged share for both baselines and every saved development repetition. It replays the recorded decisions and cross-checks the right-but-flagged count by grading the flagged candidates' uses in isolation. Historical figures describe the decisions recorded at the time. New measurements also store the counts for verification.
+
 ### What counts as the same match
 
 Source address, destination, combine operands, lookup keys, selected pivot attribute, slash-date convention and unit endpoints must agree. A coincidental zero cannot establish a unit conversion. An explicit rename is harmless, and known unit spellings use the same symbol in validation, scoring and conversion (for example, centimetres and cm). Symbol case remains significant. Pivot group keys may be listed in either order.
@@ -83,6 +91,9 @@ With the repository environment installed, start Ollama with the model for the t
 | `make eval-onboarding ONBOARDING_TEST=A` | Adds a meaning for each kind and field, plus one invented mapping | Off | `qwen3:8b` |
 | `make eval-onboarding ONBOARDING_TEST=B` | Same as A | On | `qwen3:8b` |
 | `make eval-onboarding ONBOARDING_TEST=C` | Same as A | On | `qwen3:14b` |
+| `make eval-onboarding ONBOARDING_TEST=E` | Same as C, with field-specific review flags | On | `qwen3:14b` |
+
+E uses C's prompt, model and decoding settings. The checker identifies the target responsible for a row failure, keeps duplicate-ID findings with the affected tables, and traces a disputed layout to its participating columns. Competing claims still flag every claimant. A confident extra outside a conflict keeps its original decision. A missing required destination remains a blocking validator finding even when no source column claims it.
 
 Each named test writes to its own fresh `results/development/round-<test>-*` directory. The measurement records the test letter and the installed model's digest. With thinking enabled, the case journal preserves Ollama's raw `message.thinking` alongside `message.content`, including on failed answers. The agent validates the final content against the question's JSON Schema. Use `make eval-onboarding-baselines` for the two name matchers and `make verify-onboarding` to regrade saved results offline.
 

@@ -3,6 +3,58 @@ import pytest
 from onboarding.scorer import score
 
 
+def test_review_cost_uses_field_equivalence_and_preserves_required_review():
+    key = {
+        "fields": {
+            "t": {
+                "qty": {"part.stock": []},
+                "note": {"extra": []},
+                "day": {"work.opened": [{"op": "read_date", "format": "dmy"}]},
+                "unresolved": {"report": []},
+                "identity": {"machine.id": []},
+                "memo": {"extra": []},
+                "omitted": {"extra": []},
+            }
+        },
+        "needs_review": [["t", "qty"]],
+        "critical_fields": [["t", "identity"]],
+    }
+    guess = {
+        "fields": {
+            "t": {
+                "qty": {
+                    "flagged": True,
+                    "uses": {"part.stock": [{"op": "change_type", "to": "number"}]},
+                },
+                "note": {"flagged": True, "uses": {"extra": []}},
+                "day": {
+                    "flagged": True,
+                    "uses": {"work.opened": [{"op": "read_date", "format": "mdy"}]},
+                },
+                "unresolved": {"flagged": True},
+                "identity": {"flagged": False, "uses": {"extra": []}},
+                "memo": {"flagged": False, "uses": {"extra": []}},
+            }
+        }
+    }
+    tables = {"t": [{"qty": "01", "day": "04/05/2026"}]}
+    result = score(key, guess, tables)
+    assert result["review"] == {
+        "to_check": 4,
+        "right_but_flagged": 2,
+        "caught": 2,
+        "slipped": 1,
+        "critical_slips": 1,
+    }
+    assert result["counts"]["missing"] == 1 and result["accuracy"] == 1 / 7
+    from onboarding.review_replay import verify_workload
+
+    verify_workload(key, guess, tables, result)
+    result["review"]["right_but_flagged"] -= 1
+    with pytest.raises(ValueError, match="review workload"):
+        verify_workload(key, guess, tables, result)
+
+
 def test_wrong_flagged_and_missing_are_distinct():
     key = {
         "fields": {

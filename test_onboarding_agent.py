@@ -135,9 +135,19 @@ def test_two_repairs_shared_across_questions_and_tables(tmp_path):
 
 
 def test_duplicate_targets_flag_every_claimant_without_losing_other_fields():
-    tables = {"inventory": [{"a": "01", "b": "02", "c": "03", "title": "Motor"}]}
-    (recipe,), calls, _ = ask(
-        tables, KIND, {**{k: decision("id") for k in "abc"}, "title": decision("name")}
+    tables = {
+        "inventory": [
+            {"a": "01", "b": "02", "c": "03", "note": "memo", "title": "Motor"}
+        ]
+    }
+    (recipe,), calls, events = ask(
+        tables,
+        KIND,
+        {
+            **{k: decision("id") for k in "abc"},
+            "title": decision("name"),
+            "note": decision(None),
+        },
     )
     assert len(calls) == 2
     for m in recipe["matches"][:3]:
@@ -147,6 +157,11 @@ def test_duplicate_targets_flag_every_claimant_without_losing_other_fields():
             and "'id'" in m["evidence"]
         )
     assert recipe["matches"][-1] == match("title", "name")
+    assert recipe["matches"][-2] == match("note", None)
+    assert any(
+        i["target"] == "id" and i["reason"] == "missing required match"
+        for i in events[-1]["issues"]
+    )
 
 
 def test_full_source_validation_downgrades_machine_id_outside_samples():
@@ -168,8 +183,10 @@ def test_invalid_semantic_repair_keeps_last_checked_flagged_plan():
 
 def test_row_trial_failures_reach_scoped_repair():
     tables = {"inventory": [{"code": "1", "title": ["nested"]}]}
-    revised = {**MAPPING, "title": decision(None, "unsure", "Source contains an array")}
+    revised = {"title": decision(None, "unsure", "Source contains an array")}
     (recipe,), calls, journal = ask(tables, KIND, MAPPING, revised)
+    assert list(calls[-1]["fields"]) == ["title"]
+    assert recipe["matches"][0] == match("code", "id")
     assert calls[-1]["validator"]["failures"] == [
         {"source_ref": [["inventory", 1]], "reason": "name: expected text"}
     ]

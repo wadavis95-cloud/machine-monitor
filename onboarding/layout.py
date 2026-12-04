@@ -98,16 +98,19 @@ def pivot(rows, step, failures):
     return result
 
 
-def prepare_rows(tables, recipe, failures):
+def prepare_rows(tables, recipe, failures, failed_steps=None):
     table = recipe["table"]
     rows = [
         source_row(table, i, values)
         for i, values in enumerate(tables[table], 1)
         if isinstance(values, dict)
     ]
-    for step in recipe.get("steps", []):
+    for index, step in enumerate(recipe.get("steps", [])):
+        before = len(failures)
         if step["op"] == "join_tables":
             rows = join(rows, tables, step, failures)
         else:
             rows = pivot(rows, step, failures)
+        if failed_steps is not None and len(failures) > before:
+            failed_steps.append(index)
     return rows

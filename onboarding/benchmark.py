@@ -10,6 +10,7 @@ from .metrics import groups, metrics
 from .profile import profile
 from .readers import load_json, read_source
 from .review import field_decisions, inspect_matches
+from .review_replay import historical, verify_workload
 from .scorer import score
 from .verification import check, same, verify_reference
 
@@ -20,6 +21,7 @@ RESULT_FILES = {
     "name parts": Path("results/baseline_name_parts.json"),
 }
 ORIGINAL_SHA256 = "1d9e455c8d33c035479f2fefaff00c4223114fdfaf66dd6302d3aa98131db3bc"
+NAME_PARTS_SHA256 = "3fec24358a8e44e6763179625720eb550537ceeec9164b1aa8c2934220d123f5"
 
 
 def implementation_hashes():
@@ -40,6 +42,7 @@ def implementation_hashes():
             "steps.py",
             "layout.py",
             "review.py",
+            "review_replay.py",
             "equivalence.py",
             "scorer.py",
             "metrics.py",
@@ -90,6 +93,7 @@ def grade(folder, case, tables, plan):
         "reference": verify_reference(tables, key),
     }
     result["metrics"] = metrics([result])
+    verify_workload(key, decisions, tables, result["score"])
     return result
 
 
@@ -99,6 +103,7 @@ def benchmark(mode, root=ROOT, method="exact names", exact_supplement=None):
     saved = load_json(path) if mode == "verify" or path.exists() else None
     frozen = implementation_hashes()
     legacy = saved is not None and "method" not in saved
+    archived = saved is not None and "review_version" not in saved
     if saved is not None:
         check_metadata(saved)
         if legacy:
@@ -106,12 +111,27 @@ def benchmark(mode, root=ROOT, method="exact names", exact_supplement=None):
                 method == "exact names" and sha256(path) == ORIGINAL_SHA256,
                 "original exact names measurement checksum mismatch",
             )
-            # Only the scorer, metrics and runner acquired new reporting code.
-            for name, digest in saved["implementation_sha256"].items():
-                if name not in ("scorer.py", "metrics.py", "benchmark.py"):
-                    same(frozen[name], digest, f"frozen {name}")
         else:
             same(saved["method"], method, "method")
+        if archived:
+            if not legacy:
+                check(
+                    method == "name parts" and sha256(path) == NAME_PARTS_SHA256,
+                    "original name parts measurement checksum mismatch",
+                )
+            # Frozen receipts authenticate the original implementation hashes. Replay
+            # still checks every decision with the historical validator settings.
+            for name, digest in saved["implementation_sha256"].items():
+                if name not in (
+                    "scorer.py",
+                    "metrics.py",
+                    "benchmark.py",
+                    "review.py",
+                    "converter.py",
+                    "layout.py",
+                ):
+                    same(frozen[name], digest, f"frozen {name}")
+        else:
             same(saved["implementation_sha256"], frozen, "frozen implementation")
         same(sorted(saved["cases"]), sorted(manifest), "saved dataset list")
 
@@ -131,9 +151,13 @@ def benchmark(mode, root=ROOT, method="exact names", exact_supplement=None):
         if saved is not None:
             prior = saved["cases"][name]
             compared = result
-            if legacy:
+            if archived:
                 compared = result | {
-                    k: without_mapped_fields(result[k]) for k in ("score", "metrics")
+                    k: historical(result[k]) for k in ("score", "metrics")
+                }
+            if legacy:
+                compared = compared | {
+                    k: without_mapped_fields(compared[k]) for k in ("score", "metrics")
                 }
             same(
                 compared,
@@ -147,6 +171,7 @@ def benchmark(mode, root=ROOT, method="exact names", exact_supplement=None):
     summary = groups(cases)
     same(implementation_hashes(), frozen, "implementation changed during run")
     measured = {
+        "review_version": 1,
         "method": method,
         "base_commit": metadata["base_commit"],
         "started_utc": metadata["started_utc"],
@@ -160,10 +185,10 @@ def benchmark(mode, root=ROOT, method="exact names", exact_supplement=None):
         save_first(path, measured)
     else:
         compared = (
-            {n: without_mapped_fields(m) for n, m in summary.items()}
-            if legacy
-            else summary
+            {n: historical(m) for n, m in summary.items()} if archived else summary
         )
+        if legacy:
+            compared = {n: without_mapped_fields(m) for n, m in compared.items()}
         same(compared, saved["groups"], "saved group scores")
         if exact_supplement is not None:
             same(

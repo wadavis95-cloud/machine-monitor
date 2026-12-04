@@ -42,10 +42,19 @@ Round 3 was set aside untested on `shelf/onboarding-round3`. The following devel
 
 Compare A with the round 2 rerun to see whether explaining the destination fields and showing one mapping helps. Compare B with A to measure the effect of enabling reasoning. Compare C with B to measure the effect of moving from eight to fourteen billion parameters in the same model family. Each comparison uses the same data, scoring, question schemas and three repetitions.
 
-Enter the three overall scores in run order in each cell after measurement.
+Every repetition returned 6/6 checked plans, covered all 78 fields, and reproduced all five expressible reference conversions. Counts below are per repetition. Accuracy uses 78 source fields and mapped recall uses 24 keyed mappings. Critical slips are included in slipped.
 
-| Test | Checked plans | Accuracy | Mapped recall | Mapped precision | Field coverage | Flagged share | Unflagged critical errors |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| A · field descriptions | | | | | | | |
-| B · A plus thinking | | | | | | | |
-| C · B with `qwen3:14b` | | | | | | | |
+| Test | Runs | Accuracy | Mapped recall | Mapped precision | Flagged share | To check | Right but flagged | Caught | Slipped | Critical slips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | 1–3 | 48/78 (61.5%) | 1/24 (4.2%) | 1/12 (8.3%) | 14.1% | 11 | 4 | 7 | 19 | 7 |
+| B | 1 | 24/78 (30.8%) | 5/24 (20.8%) | 5/16 (31.2%) | 52.6% | 41 | 33 | 8 | 13 | 5 |
+| B | 2–3 | 25/78 (32.1%) | 6/24 (25.0%) | 6/17 (35.3%) | 51.3% | 40 | 32 | 8 | 13 | 5 |
+| C | 1–3 | 59/78 (75.6%) | 8/24 (33.3%) | 8/14 (57.1%) | 10.3% | 8 | 4 | 4 | 11 | 4 |
+
+The workload counts come from offline replay of the archived field decisions. The verification report includes each dataset and separate real and made-up totals. [A measurement](results/development/round-A-h4b5fwpk/measurement.json) · [B measurement](results/development/round-B-syxpnzut/measurement.json) · [C measurement](results/development/round-C-r1fkn7q_/measurement.json)
+
+## Test E — narrower review flags
+
+C won on mapped recall in every repetition. It also had the fewest unflagged critical errors, four per run. E therefore uses C's field descriptions, thinking and `qwen3:14b` with the field-specific checker. Test D is deferred. E scores are pending. Run `make eval-onboarding ONBOARDING_TEST=E`.
+
+In the round 2 fleet journal, the model assigned all 36 columns to three targets. Seventeen claimed parts, ten claimed the closing date and nine claimed the machine ID. All 36 participated in collisions. The checked plan kept them as flagged extras, of which 29 agreed with the fleet key. Across the six datasets, 32 of the 47 flagged decisions matched the key, including 31 extras and one machine ID that required review. Narrow flags preserve genuine collisions and allow unrelated confident extras to pass. [Fleet replies](results/development/round-up829fe3/run-1/1.jsonl)

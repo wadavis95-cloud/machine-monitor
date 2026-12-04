@@ -15,7 +15,7 @@ from test_onboarding_agent import KIND, Scripted, answer, decision
 
 def test_all_pivot_groups_rejected_journals_sorted_rows_and_resumes(tmp_path):
     rows = [
-        {"batch": group, "attr": tag, "day": f"{day}/03/2025"}
+        {"batch": group, "attr": tag, "day": f"{day}/03/2025", "memo": "misc"}
         for day, (group, tag) in enumerate(
             [("X", "a"), ("Y", "b"), ("Y", "b"), ("X", "a")], 13
         )
@@ -24,6 +24,7 @@ def test_all_pivot_groups_rejected_journals_sorted_rows_and_resumes(tmp_path):
         "batch": decision("machine"),
         "attr": decision("task"),
         "day": decision("due_date"),
+        "memo": decision(None),
     }
     pivot = {"pivot": {"group_by": ["batch"], "key": "attr", "value": "day"}}
     journal = tmp_path / "case.jsonl"
@@ -43,6 +44,13 @@ def test_all_pivot_groups_rejected_journals_sorted_rows_and_resumes(tmp_path):
         [[["events", 2], ["events", 3]], "duplicate pivot key 'b'"],
     ]
     assert not plan["records"][0].get("steps")
+    matches = plan["records"][0]["matches"]
+    assert {m["source"] for m in matches if m["confidence"] == "unsure"} == {
+        "batch",
+        "attr",
+        "day",
+    }
+    assert next(m for m in matches if m["source"] == "memo")["confidence"] == "no match"
     assert next(m for m in plan["records"][0]["matches"] if m["source"] == "day")[
         "steps"
     ] == [{"op": "read_date", "format": "dmy"}]

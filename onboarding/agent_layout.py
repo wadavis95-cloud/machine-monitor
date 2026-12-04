@@ -1,7 +1,48 @@
 """Ask about a layout only when the profile contains possible operands for it."""
 
+from collections import Counter
+
 from .plan import require
 from .plan_format import enum, obj, optional, selection
+
+
+def disputed_columns(records, layout_issues, rejected):
+    """Carry disputes on physical columns through the aliases used by the final plan."""
+    failed = {(i["table"], i["kind"], i["step"]) for i in layout_issues}
+    physical = {table: set(names) for table, names in rejected.items()}
+    for recipe in records:
+        for i, step in enumerate(recipe.get("steps", [])):
+            disputed = (recipe["table"], recipe["kind"], i) in failed
+            if disputed and step["op"] == "join_tables":
+                physical.setdefault(step["table"], set()).update(
+                    [step["right"], *step["fields"]]
+                )
+
+    result = {}
+    for recipe in records:
+        table = recipe["table"]
+        columns = set(physical.get(table, ()))
+        for i, step in enumerate(recipe.get("steps", [])):
+            disputed = (table, recipe["kind"], i) in failed
+            if step["op"] == "join_tables":
+                if disputed:
+                    columns.add(step["left"])
+                columns.update(
+                    alias
+                    for field, alias in step["fields"].items()
+                    if field in physical.get(step["table"], ())
+                )
+            else:
+                value_disputed = disputed or bool(
+                    {step["key"], step["value"]} & columns
+                )
+                columns.intersection_update(step["group_by"])
+                if disputed:
+                    columns.update(step["group_by"])
+                if value_disputed:
+                    columns.update(step["columns"].values())
+        result[table] = columns
+    return result
 
 
 def aliases(names, occupied):
@@ -18,7 +59,7 @@ def aliases(names, occupied):
     return result
 
 
-def ask_pivot(questions, table, summary, recipe):
+def ask_pivot(questions, table, summary, recipe, rejected):
     fields = summary["fields"]
     groups = [
         name
@@ -40,21 +81,28 @@ def ask_pivot(questions, table, summary, recipe):
         {"group_by": selection(groups), "key": enum(labels), "value": enum(values)}
     )
 
+    conflicts = set()
+    fallback = {"pivot": None}
+
     def distinct(reply):
         if choice := reply["pivot"]:
             operands = [*choice["group_by"], choice["key"], choice["value"]]
-            require(
-                len(set(operands)) == len(operands), "pivot inputs must be distinct"
-            )
+            duplicates = {
+                name for name, count in Counter(operands).items() if count > 1
+            }
+            conflicts.update(duplicates)
+            require(not duplicates, "pivot inputs must be distinct")
 
-    answer = questions.ask(
+    reply = questions.ask(
         "pivot",
         {"table": table, "profile": summary, "draft": recipe},
         obj({"pivot": optional(form)}),
         distinct,
-        fallback={"pivot": None},
-    )["pivot"]
-    if answer:
+        fallback=fallback,
+    )
+    if reply is fallback:
+        rejected.update(conflicts)
+    if answer := reply["pivot"]:
         columns = aliases(fields[answer["key"]]["samples"], answer["group_by"])
         return {"op": "rows_to_columns", **answer, "columns": columns}
     return None

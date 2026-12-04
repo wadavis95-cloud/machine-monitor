@@ -1,5 +1,6 @@
 """Trace a checked plan back to the physical columns the field scorer grades."""
 
+from .agent_layout import disputed_columns
 from .readers import field_names
 from .schema import UNIT_QUANTITY
 from .steps import source_names
@@ -7,6 +8,10 @@ from .steps import source_names
 
 def field_predictions(tables, plan, findings):
     fields = {}
+    layout_issues = findings.get("layout_issues", [])
+    disputed_fields = (
+        disputed_columns(plan["records"], layout_issues, {}) if layout_issues else {}
+    )
 
     def record(origins, role, steps, unsure=False):
         for (table, column), prefix in origins:
@@ -32,13 +37,17 @@ def field_predictions(tables, plan, findings):
         # Trace arguments also use original names, so changing a local alias
         # does not change the proposed meaning of a combine, join or conversion.
         physical_names = {name: name for name in origins}
-        for step in recipe.get("steps", []):
+        failed_steps = {
+            i["step"] for i in layout_issues if (i["table"], i["kind"]) == (table, kind)
+        }
+        for index, step in enumerate(recipe.get("steps", [])):
+            disputed = index in failed_steps
             if step["op"] == "join_tables":
                 lookup, right = step["table"], step["right"]
                 trace = {k: v for k, v in step.items() if k != "fields"}
                 trace["left"] = physical_names[step["left"]]
-                record(origins[step["left"]], "join", [trace])
-                record([((lookup, right), [])], "join", [trace])
+                record(origins[step["left"]], "join", [trace], disputed)
+                record([((lookup, right), [])], "join", [trace], disputed)
                 for name, alias in step["fields"].items():
                     origins[alias] = [((lookup, name), [trace])]
                     physical_names[alias] = name
@@ -56,7 +65,7 @@ def field_predictions(tables, plan, findings):
                 )
                 new_names = {name: physical_names[name] for name in by}
                 for name in by:
-                    record(origins[name], "group", [trace])
+                    record(origins[name], "group", [trace], disputed)
                 reshaped = {name: origins[name] for name in by}
                 for label, alias in step["columns"].items():
                     selected = trace | {"select": label}
@@ -79,7 +88,11 @@ def field_predictions(tables, plan, findings):
             sources = source_names(match)
             lineage = [entry for name in sources for entry in origins[name]]
             target, steps = match["target"], match["steps"]
-            unsure = match["confidence"] == "unsure" or target in doubts
+            unsure = (
+                match["confidence"] == "unsure"
+                or (target is not None and target in doubts)
+                or any(name in disputed_fields.get(table, ()) for name in sources)
+            )
             if target is None:
                 record(lineage, "extra", [], unsure)
                 continue

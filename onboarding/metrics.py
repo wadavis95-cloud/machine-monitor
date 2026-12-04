@@ -11,6 +11,16 @@ def mapped_fields(correct, expected, proposed):
     }
 
 
+def review_counts(counts, right, critical):
+    return {
+        "to_check": counts["flagged"],
+        "right_but_flagged": right,
+        "caught": counts["flagged"] - right,
+        "slipped": counts["unflagged_wrong"],
+        "critical_slips": critical,
+    }
+
+
 def metrics(cases):
     scores = [case["score"] for case in cases]
     source = sum(s["counts"]["source"] for s in scores)
@@ -30,6 +40,7 @@ def metrics(cases):
         "correct_plan_exact": all(exact) if exact else None,
     }
     return {
+        "review": {k: sum(s["review"][k] for s in scores) for k in scores[0]["review"]},
         "mapped_fields": mapped_fields(
             **{
                 key: sum(s["mapped_fields"][key] for s in scores)
@@ -68,16 +79,19 @@ def display(result):
     rows = {name: case["metrics"] for name, case in result["cases"].items()}
     rows.update(result["groups"])
     print(
-        "dataset          accuracy   recall  precision   flagged  critical  coverage  reference exact   marks*"
+        "dataset          accuracy   flagged  to check  right but flagged  caught  slipped  critical slips   recall  precision  coverage  reference exact   marks*"
     )
     for name, row in rows.items():
         marks = row["marks"]
         exact = marks["correct_plan_exact"]
         verdict = "fail" if False in marks.values() else "pass"
+        review = row["review"]
         print(
-            f"{name:<16} {row['accuracy']:7.1%}  {percentage(row['mapped_fields']['recall']):>6}"
-            f"  {percentage(row['mapped_fields']['precision']):>9}  {row['flagged_share']:7.1%}"
-            f"  {row['unflagged_critical']:8}  {row['coverage']:8.1%}"
+            f"{name:<16} {row['accuracy']:7.1%}  {row['flagged_share']:7.1%}"
+            f"  {review['to_check']:8}  {review['right_but_flagged']:17}  {review['caught']:6}"
+            f"  {review['slipped']:7}  {review['critical_slips']:14}"
+            f"  {percentage(row['mapped_fields']['recall']):>6}"
+            f"  {percentage(row['mapped_fields']['precision']):>9}  {row['coverage']:8.1%}"
             f"  {'n/a' if exact is None else str(exact):>15}   {verdict}"
         )
     print(

@@ -28,10 +28,10 @@ def append_event(path, event):
         stream.write(json.dumps(event, allow_nan=False) + "\n")
 
 
-def assess(plan, tables, key, reference, direct=False):
+def assess(plan, tables, key, reference, direct=False, *, narrow=False):
     prediction, findings = {"fields": {}}, None
     if plan is not None:
-        findings = inspect_matches(tables, plan)
+        findings = inspect_matches(tables, plan, narrow=narrow)
         check(
             not plan["approved"]
             and not any(m["approved"] for r in plan["records"] for m in r["matches"]),
@@ -53,7 +53,7 @@ def assess(plan, tables, key, reference, direct=False):
     return case
 
 
-def measure_case(spec, model, journal, include_baselines, prompt):
+def measure_case(spec, model, journal, include_baselines, prompt, narrow):
     started = perf_counter()
     result = {"origin": spec.origin, "plan": None}
     try:
@@ -61,13 +61,17 @@ def measure_case(spec, model, journal, include_baselines, prompt):
         result["key_sha256"] = sha256(spec.key)
         try:
             result["plan"] = agent.propose(
-                tables, model, lambda e: append_event(journal, e), prompt=prompt
+                tables,
+                model,
+                lambda e: append_event(journal, e),
+                prompt=prompt,
+                narrow=narrow,
             )
         except Exception as exc:  # noqa: BLE001 - score failed model attempts as missing
             result["error"] = f"{type(exc).__name__}: {exc}"
         key = load_json(spec.key)
         reference = verify_reference(tables, key)
-        result.update(assess(result["plan"], tables, key, reference))
+        result.update(assess(result["plan"], tables, key, reference, narrow=narrow))
         if include_baselines:
             description = profile(tables)
             result["baselines"] = {
@@ -137,6 +141,8 @@ def run_series(cases, output, repeats, model_factory=None, heldout=False, *, tes
         **record_metadata(),
         "model": experiment.model,
         "settings": experiment.chat_settings(),
+        "narrow_flags": experiment.narrow_flags,
+        "review_version": 1,
         "response_format": "JSON Schema saved in each request event",
         "prompt": system_prompt(experiment.describe_targets),
         "implementation_sha256": {
@@ -175,7 +181,14 @@ def run_series(cases, output, repeats, model_factory=None, heldout=False, *, tes
         for index, (name, spec) in enumerate(sorted(cases.items()), 1):
             # Numeric file names keep untrusted case names out of paths.
             journal = folder / f"{index}.jsonl"
-            entry = measure_case(spec, model, journal, heldout, metadata["prompt"])
+            entry = measure_case(
+                spec,
+                model,
+                journal,
+                heldout,
+                metadata["prompt"],
+                experiment.narrow_flags,
+            )
             entry["replies_sha256"] = reply_hash(journal)
             entry["journal_sha256"] = sha256(journal) if journal.exists() else None
             save_first(folder / f"{index}.json", {"dataset": name, **entry})

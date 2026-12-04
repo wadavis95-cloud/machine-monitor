@@ -5,7 +5,9 @@ import json
 from .agent_data import datasets
 from .agent_runs import assess, differences, reply_hash, summarize
 from .measurement import sha256
+from .metrics import display
 from .readers import load_json
+from .review_replay import historical, verify_workload
 from .verification import check, same, verify_reference
 
 
@@ -16,6 +18,7 @@ def verify_development(root):
     specs = datasets(root)
     for directory in sorted(parent.glob("round-*")):
         metadata = load_json(directory / "measurement.json")
+        archived = "review_version" not in metadata
         same(metadata["datasets"], sorted(specs), "recorded dataset names")
         if "error" in metadata:
             check(
@@ -39,6 +42,7 @@ def verify_development(root):
                     "run identity",
                 )
             results = {}
+            measured = {}
             for index, (name, spec) in enumerate(sorted(specs.items()), 1):
                 receipt = folder / f"{index}.json"
                 if not receipt.exists() and not complete:
@@ -67,17 +71,36 @@ def verify_development(root):
                 same(case["key_sha256"], sha256(spec.key), "measured key checksum")
                 key = load_json(spec.key)
                 values = assess(
-                    case["plan"], tables, key, verify_reference(tables, key)
+                    case["plan"],
+                    tables,
+                    key,
+                    verify_reference(tables, key),
+                    narrow=metadata.get("narrow_flags", False),
                 )
+                verify_workload(key, case["prediction"], tables, values["score"])
                 for field, value in values.items():
+                    if archived and field in {"score", "metrics"}:
+                        value = historical(value)
                     same(case[field], value, f"{name} saved {field}")
                 results[name] = case
+                measured[name] = case | values
             if (folder / "groups.json").exists() or complete:
+                totals = summarize(measured)
                 same(
                     load_json(folder / "groups.json"),
-                    summarize(results),
+                    {k: historical(v) for k, v in totals.items()}
+                    if archived and totals
+                    else totals,
                     "agent group scores",
                 )
+                if totals:
+                    display(
+                        {
+                            "method": f"{directory.name} run {repeat}",
+                            "cases": measured,
+                            "groups": totals,
+                        }
+                    )
             runs.append(results)
         if not complete:
             print(

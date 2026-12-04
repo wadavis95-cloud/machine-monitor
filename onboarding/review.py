@@ -12,7 +12,7 @@ from .profile import profile
 from .readers import load_json, read_source
 
 
-def inspect_matches(tables, plan):
+def inspect_matches(tables, plan, *, narrow=False):
     # A trial needs to see optional values too. Ignore pending signatures only in
     # this validation copy. Conversion always checks the actual file's approvals.
     check_plan(tables, plan)
@@ -20,7 +20,7 @@ def inspect_matches(tables, plan):
     for recipe in trial["records"]:
         for match in recipe["matches"]:
             match["approved"] = True
-    return validate_plan(tables, trial)
+    return validate_plan(tables, trial, narrow=narrow)
 
 
 def field_decisions(plan, findings):
@@ -43,7 +43,8 @@ def field_decisions(plan, findings):
             uses = {f"{kind}.{target}": match["steps"]} if target else {"extra": []}
             fields[table][source] = {
                 "uses": uses,
-                "flagged": match["confidence"] == "unsure" or target in doubts,
+                "flagged": match["confidence"] == "unsure"
+                or (target is not None and target in doubts),
             }
     return {"fields": fields}
 
@@ -89,7 +90,7 @@ def main(argv=None):
         if args.convert:
             print(json.dumps(convert(tables, plan), indent=2, ensure_ascii=False))
         else:
-            print(summary(plan, inspect_matches(tables, plan)))
+            print(summary(plan, inspect_matches(tables, plan, narrow=True)))
     except (OSError, ValueError) as exc:
         parser.exit(2, f"cannot review: {exc}\n")
 

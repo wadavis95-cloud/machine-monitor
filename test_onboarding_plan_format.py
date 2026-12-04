@@ -178,6 +178,9 @@ def test_invalid_optional_shape_uses_shared_repairs_then_keeps_direct_plan():
     assert not recipe.get("steps") and recipe["matches"][0]["target"] == "name"
     assert [c["phase"] for c in calls] == ["kind", "mapping", "pivot", "pivot", "pivot"]
     assert calls[-1]["validator"]["error"] == "pivot inputs must be distinct"
+    assert {m["source"] for m in recipe["matches"] if m["confidence"] == "unsure"} == {
+        "attr"
+    }
     assert any(e["event"] == "declined" and e["phase"] == "pivot" for e in journal)
 
 
@@ -221,4 +224,10 @@ def test_lookup_only_needs_a_usable_import_before_dropping_its_record():
     )
     assert [r["table"] for r in recipes] == ["entries", "lookup"]
     assert all(not r.get("steps") for r in recipes)
+    assert {
+        (r["table"], m["source"])
+        for r in recipes
+        for m in r["matches"]
+        if m["confidence"] == "unsure"
+    } == {("entries", "ref"), ("lookup", "key"), ("lookup", "title")}
     assert any(e["event"] == "declined" and e["phase"] == "join" for e in journal)

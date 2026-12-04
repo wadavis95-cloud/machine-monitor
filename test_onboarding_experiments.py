@@ -23,6 +23,7 @@ pytest_plugins = ("test_onboarding_benchmark",)
         ("A", "qwen3:8b", False),
         ("B", "qwen3:8b", True),
         ("C", "qwen3:14b", True),
+        ("E", "qwen3:14b", True),
     ],
 )
 def test_development_request_and_saved_replies(export, monkeypatch, test, model, think):
@@ -71,6 +72,7 @@ def test_development_request_and_saved_replies(export, monkeypatch, test, model,
     (folder,) = (export / "results/development").iterdir()
     meta = load_json(folder / "measurement.json")
     assert meta.get("test") == test
+    assert meta["narrow_flags"] is (test == "E")
     assert (meta["model"], meta["digest"]) == (model, digests[model])
     assert meta["settings"] == control["settings"] | {"think": think}
     prompt = meta["prompt"]
@@ -108,6 +110,13 @@ def test_development_request_and_saved_replies(export, monkeypatch, test, model,
         assert len(replies) == 3
         assert all(m.get("thinking") == (thinking if think else None) for m in replies)
     verify_development(export)
+    if test == "E":
+        receipt = folder / "run-1/1.json"
+        altered = load_json(receipt)
+        altered["score"]["review"]["right_but_flagged"] += 1
+        receipt.write_text(json.dumps(altered))
+        with pytest.raises(ValueError, match="saved score"):
+            verify_development(export)
 
 
 @pytest.mark.parametrize("args", [["agent", "--test", "D"], ["verify", "--test", "A"]])

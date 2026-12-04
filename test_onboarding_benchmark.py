@@ -150,6 +150,13 @@ def test_pass_marks_weight_fields_and_separate_origins():
         return {
             "origin": origin,
             "score": {
+                "review": {
+                    "to_check": flagged,
+                    "right_but_flagged": 0,
+                    "caught": flagged,
+                    "slipped": critical,
+                    "critical_slips": critical,
+                },
                 "counts": {
                     "source": correct + flagged + critical,
                     "correct": correct,
@@ -181,6 +188,13 @@ def test_pass_marks_weight_fields_and_separate_origins():
         "precision": 4 / 5,
     }
     assert totals["overall"]["flagged_share"] == 1 / 6
+    assert totals["overall"]["review"] == {
+        "to_check": 1,
+        "right_but_flagged": 0,
+        "caught": 1,
+        "slipped": 1,
+        "critical_slips": 1,
+    }
     assert totals["overall"]["marks"] == {
         "accuracy_at_least_80pct": False,
         "zero_unflagged_critical": False,
@@ -237,6 +251,8 @@ def test_both_methods_replay_without_predictors_and_preserve_files(export, monke
             "saved results",
         ),
         (("groups", "made-up", "mapped_fields", "recall"), "saved group scores"),
+        (("groups", "made-up", "review", "caught"), "saved group scores"),
+        (("cases", "example", "metrics", "review", "slipped"), "saved results"),
         (
             ("exact_names_supplement", "datasets", "example", "precision"),
             "exact names mapped metrics",
